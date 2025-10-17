@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact Holidaylandia</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
+    />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
+    </style>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              "gray-600": "#4b5563",
+              "blue-900": "#1e3a8a",
+              "blue-500": "#3b82f6",
+              "blue-100": "#dbeafe",
+              "orange-500": "#f97316",
+              "orange-600": "#ea580c",
+              "orange-100": "#fed7aa",
+              "gray-200": "#e5e7eb",
+              "gray-300": "#d1d5db",
+            },
+          },
+        },
+      };
+    </script>
+  </head>
+  <nav class="bg-white shadow-sm fixed w-full top-0 z-50">
+    <div class="bg-blue-900 text-white py-2 hidden md:block">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center">
+          <div class="flex items-center space-x-6">
+            <div class="flex items-center space-x-2">
+              <i class="fas fa-phone h-4 w-4"></i>
+              <span class="text-sm">+1 (555) 123-4567</span>
+            </div>
+            <div class="flex items-center space-x-2">
+              <i class="fas fa-envelope h-4 w-4"></i>
+              <span class="text-sm">info@holidaytours.com</span>
+            </div>
+          </div>
+          <div class="text-sm animate-pulse">
+            Special Offer: 20% off summer packages!
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-16">
+        <!-- Logo -->
+        <div class="flex items-center">
+          <span class="ml-2 text-xl">
+            <span class="text-orange-500 font-normal">HOLIDAY</span
+            ><span class="text-blue-500 font-bold">LANDIA</span>
+          </span>
+        </div>
+
+        <!-- Desktop Navigation -->
+        <div class="hidden md:block">
+          <div class="ml-10 flex items-baseline space-x-8">
+            <a
+              href="index.html"
+              class="text-gray-900 hover:text-blue-600 px-3 py-2 transition-colors"
+              >Home</a
+            >
+            <a
+              href="destinations.html"
+              class="text-gray-900 hover:text-blue-600 px-3 py-2 transition-colors"
+              >Destinations</a
+            >
+            <a
+              href="tours.html"
+              class="text-gray-900 hover:text-blue-600 px-3 py-2 transition-colors"
+              >Tours</a
+            >
+            <a
+              href="about.html"
+              class="text-gray-900 hover:text-blue-600 px-3 py-2 transition-colors"
+              >About</a
+            >
+            <a
+              href="contact.html"
+              class="text-gray-900 hover:text-blue-600 px-3 py-2 transition-colors"
+              >Contact</a
+            >
+          </div>
+        </div>
+
+        <!-- Desktop CTA -->
+        <div class="hidden md:block">
+          <button
+            class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg transition-colors font-medium"
+          >
+            <a href="book-now.html">Book Now</a>
+          </button>
+        </div>
+
+        <!-- Mobile menu button -->
+        <div class="md:hidden">
+          <button
+            id="mobile-menu-toggle"
+            class="text-gray-900 hover:text-blue-600 p-2"
+          >
+            <i class="fas fa-bars text-xl" id="menu-icon"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation -->
+      <div id="mobile-menu" class="md:hidden hidden">
+        <div class="px-2 pt-2 pb-3 space-y-1 bg-white border-t">
+          <a
+            href="index.html"
+            class="block px-3 py-2 text-gray-900 hover:text-blue-600 mobile-link"
+            >Home</a
+          >
+          <a
+            href="destinations.html"
+            class="block px-3 py-2 text-gray-900 hover:text-blue-600 mobile-link"
+            >Destinations</a
+          >
+          <a
+            href="tours.html"
+            class="block px-3 py-2 text-gray-900 hover:text-blue-600 mobile-link"
+            >Tours</a
+          >
+          <a
+            href="about.html"
+            class="block px-3 py-2 text-gray-900 hover:text-blue-600 mobile-link"
+            >About</a
+          >
+          <a
+            href="contact.html"
+            class="block px-3 py-2 text-gray-900 hover:text-blue-600 mobile-link"
+            >Contact</a
+          >
+          <div class="px-3 py-2">
+            <button
+              class="w-full bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg transition-colors font-medium"
+            >
+              <a href="book-now.html">Book Now</a>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+  <body class="min-h-screen bg-white">
+    <!-- Hero Section -->
+    <div class="relative h-96 overflow-hidden">
+      <img
+        src="img/logo.png"
+        alt="Contact us"
+        class="w-full h-full object-cover"
+      />
+      <div class="absolute inset-0 bg-black/40"></div>
+      <div class="absolute inset-0 flex items-center justify-center">
+        <div class="text-center text-white max-w-2xl px-4">
+          <h1 class="text-4xl font-bold mb-4 text-white">
+            Contact Holidaylandia
+          </h1>
+          <p class="text-lg opacity-90 text-white">
+            Ready to plan your dream vacation? Get in touch with our travel
+            experts
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container mx-auto px-4 py-16 max-w-6xl">
+      <div class="grid lg:grid-cols-2 gap-12">
+        <!-- Contact Form -->
+        <div>
+          <div class="bg-white border border-gray-200 rounded-lg shadow-sm">
+            <div class="p-6 border-b border-gray-200">
+              <h2
+                class="flex items-center gap-2 text-blue-900 text-lg font-semibold"
+              >
+                <!-- Send Icon -->
+                <svg
+                  class="h-5 w-5 text-orange-500"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="m22 2-7 20-4-9-9-4 20-7z"
+                  />
+                </svg>
+                Send us a Message
+              </h2>
+            </div>
+            <div class="p-6">
+              <form id="contactForm" class="space-y-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div class="space-y-2">
+                    <label for="firstName" class="text-gray-600 font-medium"
+                      >First Name</label
+                    >
+                    <input
+                      id="firstName"
+                      type="text"
+                      placeholder="Enter your first name"
+                      class="w-full px-3 py-2 border border-gray-300 rounded-md focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 focus:outline-none"
+                      required
+                    />
+                  </div>
+                  <div class="space-y-2">
+                    <label for="lastName" class="text-gray-600 font-medium"
+                      >Last Name</label
+                    >
+                    <input
+                      id="lastName"
+                      type="text"
+                      placeholder="Enter your last name"
+                      class="w-full px-3 py-2 border border-gray-300 rounded-md focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 focus:outline-none"
+                      required
+                    />
+                  </div>
+                </div>
+
+                <div class="space-y-2">
+                  <label for="email" class="text-gray-600 font-medium"
+                    >Email Address</label
+                  >
+                  <input
+                    id="email"
+                    type="email"
+                    placeholder="Enter your email"
+                    class="w-full px-3 py-2 border border-gray-300 rounded-md focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 focus:outline-none"
+                    required
+                  />
+                </div>
+
+                <div class="space-y-2">
+                  <label for="phone" class="text-gray-600 font-medium"
+                    >Phone Number</label
+                  >
+                  <input
+                    id="phone"
+                    type="tel"
+                    placeholder="Enter your phone number"
+                    class="w-full px-3 py-2 border border-gray-300 rounded-md focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 focus:outline-none"
+                  />
+                </div>
+
+                <div class="space-y-2">
+                  <label for="destination" class="text-gray-600 font-medium"
+                    >Interested Destination</label
+                  >
+                  <input
+                    id="destination"
+                    type="text"
+                    placeholder="Where would you like to go?"
+                    class="w-full px-3 py-2 border border-gray-300 rounded-md focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 focus:outline-none"
+                  />
+                </div>
+
+                <div class="space-y-2">
+                  <label for="message" class="text-gray-600 font-medium"
+                    >Message</label
+                  >
+                  <textarea
+                    id="message"
+                    placeholder="Tell us about your dream vacation..."
+                    class="w-full px-3 py-2 border border-gray-300 rounded-md focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 focus:outline-none min-h-32 resize-y"
+                    required
+                  ></textarea>
+                </div>
+
+                <button
+                  type="submit"
+                  class="w-full bg-orange-500 hover:bg-orange-600 text-white font-medium py-2 px-4 rounded-md transition-colors duration-200"
+                >
+                  Send Message
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <!-- Contact Information -->
+        <div class="space-y-8">
+          <div>
+            <h2 class="text-2xl font-semibold mb-6 text-blue-900">
+              Get in Touch
+            </h2>
+            <p class="text-gray-600 mb-8">
+              Our experienced travel consultants are here to help you plan the
+              perfect getaway. Whether you're looking for adventure, relaxation,
+              or cultural experiences, we've got you covered.
+            </p>
+          </div>
+
+          <div class="space-y-6">
+            <!-- Phone -->
+            <div class="bg-white border border-gray-200 rounded-lg shadow-sm">
+              <div class="flex items-center gap-4 p-6">
+                <div class="bg-orange-100 p-3 rounded-lg">
+                  <!-- Phone Icon -->
+                  <svg
+                    class="h-6 w-6 text-orange-500"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"
+                    />
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="font-semibold text-blue-900">Phone</h3>
+                  <p class="text-gray-600">+1 (555) 123-4567</p>
+                  <p class="text-sm text-gray-600">
+                    Available 24/7 for emergencies
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Email -->
+            <div class="bg-white border border-gray-200 rounded-lg shadow-sm">
+              <div class="flex items-center gap-4 p-6">
+                <div class="bg-blue-100 p-3 rounded-lg">
+                  <!-- Mail Icon -->
+                  <svg
+                    class="h-6 w-6 text-blue-500"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
+                    />
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="font-semibold text-blue-900">Email</h3>
+                  <p class="text-gray-600">hello@holidaylandia.com</p>
+                  <p class="text-sm text-gray-600">
+                    We'll respond within 24 hours
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Office -->
+            <div class="bg-white border border-gray-200 rounded-lg shadow-sm">
+              <div class="flex items-center gap-4 p-6">
+                <div class="bg-orange-100 p-3 rounded-lg">
+                  <!-- MapPin Icon -->
+                  <svg
+                    class="h-6 w-6 text-orange-500"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
+                    />
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
+                    />
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="font-semibold text-blue-900">Office</h3>
+                  <p class="text-gray-600">123 Travel Street</p>
+                  <p class="text-gray-600">Adventure City, AC 12345</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Hours -->
+            <div class="bg-white border border-gray-200 rounded-lg shadow-sm">
+              <div class="flex items-center gap-4 p-6">
+                <div class="bg-blue-100 p-3 rounded-lg">
+                  <!-- Clock Icon -->
+                  <svg
+                    class="h-6 w-6 text-blue-500"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <circle cx="12" cy="12" r="10" />
+                    <polyline points="12,6 12,12 16,14" />
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="font-semibold text-blue-900">Business Hours</h3>
+                  <p class="text-gray-600">
+                    Monday - Friday: 9:00 AM - 7:00 PM
+                  </p>
+                  <p class="text-gray-600">Saturday: 10:00 AM - 5:00 PM</p>
+                  <p class="text-gray-600">Sunday: 12:00 PM - 4:00 PM</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Why Choose Us -->
+          <div class="bg-white border border-gray-200 rounded-lg shadow-sm">
+            <div class="p-6 border-b border-gray-200">
+              <h3 class="text-lg font-semibold text-blue-900">
+                Why Choose Holidaylandia?
+              </h3>
+            </div>
+            <div class="p-6">
+              <ul class="space-y-3 text-sm">
+                <li class="flex items-start gap-2">
+                  <div
+                    class="w-2 h-2 bg-orange-500 rounded-full mt-2 flex-shrink-0"
+                  ></div>
+                  <span class="text-gray-600"
+                    >Expert travel consultants with 15+ years of
+                    experience</span
+                  >
+                </li>
+                <li class="flex items-start gap-2">
+                  <div
+                    class="w-2 h-2 bg-blue-500 rounded-full mt-2 flex-shrink-0"
+                  ></div>
+                  <span class="text-gray-600"
+                    >Personalized itineraries tailored to your preferences</span
+                  >
+                </li>
+                <li class="flex items-start gap-2">
+                  <div
+                    class="w-2 h-2 bg-orange-500 rounded-full mt-2 flex-shrink-0"
+                  ></div>
+                  <span class="text-gray-600"
+                    >24/7 customer support during your travels</span
+                  >
+                </li>
+                <li class="flex items-start gap-2">
+                  <div
+                    class="w-2 h-2 bg-blue-500 rounded-full mt-2 flex-shrink-0"
+                  ></div>
+                  <span class="text-gray-600"
+                    >Best price guarantee on all bookings</span
+                  >
+                </li>
+                <li class="flex items-start gap-2">
+                  <div
+                    class="w-2 h-2 bg-orange-500 rounded-full mt-2 flex-shrink-0"
+                  ></div>
+                  <span class="text-gray-600"
+                    >Partnerships with top hotels and airlines worldwide</span
+                  >
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div
+      id="successModal"
+      class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden"
+    >
+      <div class="bg-white rounded-lg p-8 max-w-md mx-4">
+        <div class="text-center">
+          <div
+            class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4"
+          >
+            <svg
+              class="w-8 h-8 text-green-500"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M5 13l4 4L19 7"
+              ></path>
+            </svg>
+          </div>
+          <h3 class="text-xl font-semibold text-blue-900 mb-2">
+            Message Sent!
+          </h3>
+          <p class="text-gray-600 mb-6">
+            Thank you for contacting us. We'll get back to you within 24 hours.
+          </p>
+          <button
+            onclick="closeModal()"
+            class="bg-orange-500 hover:bg-orange-600 text-white font-medium py-2 px-6 rounded-md transition-colors duration-200"
+          >
+            Close
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Form submission handling
+      document
+        .getElementById("contactForm")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+
+          // Get form data
+          const formData = new FormData(this);
+          const firstName = document.getElementById("firstName").value;
+          const lastName = document.getElementById("lastName").value;
+          const email = document.getElementById("email").value;
+          const phone = document.getElementById("phone").value;
+          const destination = document.getElementById("destination").value;
+          const message = document.getElementById("message").value;
+
+          // Basic validation
+          if (!firstName || !lastName || !email || !message) {
+            alert("Please fill in all required fields.");
+            return;
+          }
+
+          // Email validation
+          const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+          if (!emailRegex.test(email)) {
+            alert("Please enter a valid email address.");
+            return;
+          }
+
+          // Simulate form submission
+          console.log("Form submitted with data:", {
+            firstName,
+            lastName,
+            email,
+            phone,
+            destination,
+            message,
+          });
+
+          // Show success modal
+          document.getElementById("successModal").classList.remove("hidden");
+
+          // Reset form
+          this.reset();
+        });
+
+      // Close modal function
+      function closeModal() {
+        document.getElementById("successModal").classList.add("hidden");
+      }
+
+      // Close modal when clicking outside
+      document
+        .getElementById("successModal")
+        .addEventListener("click", function (e) {
+          if (e.target === this) {
+            closeModal();
+          }
+        });
+
+      // Close modal with escape key
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") {
+          closeModal();
+        }
+      });
+
+      // Add smooth scrolling for better UX
+      document.addEventListener("DOMContentLoaded", function () {
+        // Add focus styles for better accessibility
+        const inputs = document.querySelectorAll("input, textarea");
+        inputs.forEach((input) => {
+          input.addEventListener("focus", function () {
+            this.classList.add("ring-2", "ring-blue-500/20");
+          });
+
+          input.addEventListener("blur", function () {
+            this.classList.remove("ring-2", "ring-blue-500/20");
+          });
+        });
+      });
+    </script>
+    <footer class="bg-gray-900 text-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+          <!-- Company Info -->
+          <div>
+            <div class="flex items-center">
+              <span class="ml-2 text-xl">
+                <span class="text-orange-500 font-normal">HOLIDAY</span
+                ><span class="text-blue-500 font-bold">LANDIA</span>
+              </span>
+            </div>
+            <p class="text-gray-400 mb-6">
+              Spain's premier travel company offering unforgettable journeys
+              from the Mediterranean to Turkey's stunning coast. Navigate your
+              next adventure with our expert guides and personalized
+              experiences.
+            </p>
+            <div class="flex space-x-4">
+              <i
+                class="fab fa-facebook text-gray-400 hover:text-blue-400 cursor-pointer transition-colors"
+              ></i>
+              <i
+                class="fab fa-instagram text-gray-400 hover:text-orange-400 cursor-pointer transition-colors"
+              ></i>
+              <i
+                class="fab fa-twitter text-gray-400 hover:text-blue-400 cursor-pointer transition-colors"
+              ></i>
+              <i
+                class="fab fa-youtube text-gray-400 hover:text-red-400 cursor-pointer transition-colors"
+              ></i>
+            </div>
+          </div>
+
+          <!-- Quick Links -->
+          <div>
+            <h3 class="text-lg font-semibold mb-4">Quick Links</h3>
+            <ul class="space-y-2">
+              <li>
+                <a
+                  href="index.html"
+                  class="text-gray-400 hover:text-orange-400 transition-colors"
+                  >Home</a
+                >
+              </li>
+              <li>
+                <a
+                  href="destinations.html"
+                  class="text-gray-400 hover:text-orange-400 transition-colors"
+                  >Destinations</a
+                >
+              </li>
+              <li>
+                <a
+                  href="tours.html"
+                  class="text-gray-400 hover:text-orange-400 transition-colors"
+                  >Tours</a
+                >
+              </li>
+              <li>
+                <a
+                  href="about.html"
+                  class="text-gray-400 hover:text-orange-400 transition-colors"
+                  >About Us</a
+                >
+              </li>
+
+              <li>
+                <a
+                  href="contact.html"
+                  class="text-gray-400 hover:text-orange-400 transition-colors"
+                  >Contact</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <!-- Services -->
+          <div>
+            <h3 class="text-lg font-semibold mb-4">Tour Categories</h3>
+            <ul class="space-y-2">
+              <li>
+                <a
+                  href="tours.html"
+                  class="text-gray-400 hover:text-orange-400 transition-colors"
+                  >Cultural Tours</a
+                >
+              </li>
+              <li>
+                <a
+                  href="tours.html"
+                  class="text-gray-400 hover:text-orange-400 transition-colors"
+                  >Beach Holidays</a
+                >
+              </li>
+              <li>
+                <a
+                  href="tours.html"
+                  class="text-gray-400 hover:text-orange-400 transition-colors"
+                  >Adventure Packages</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-gray-400 hover:text-orange-400 transition-colors"
+                  >Custom Itineraries</a
+                >
+              </li>
+              <li>
+                <a
+                  href="contact.html"
+                  class="text-gray-400 hover:text-orange-400 transition-colors"
+                  >24/7 Support</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <!-- Contact Info -->
+          <div>
+            <h3 class="text-lg font-semibold mb-4">Contact Info</h3>
+            <div class="space-y-4">
+              <div class="flex items-center">
+                <i class="fas fa-phone text-blue-400 mr-3"></i>
+                <span class="text-gray-400">+34 91 123 4567</span>
+              </div>
+              <div class="flex items-center">
+                <i class="fas fa-envelope text-orange-400 mr-3"></i>
+                <span class="text-gray-400">hello@holidaylandia.es</span>
+              </div>
+              <div class="flex items-start">
+                <i class="fas fa-map-marker-alt text-green-400 mr-3 mt-1"></i>
+                <span class="text-gray-400"
+                  >Calle Gran Vía 123<br />Madrid 28013, Spain</span
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="border-t border-gray-800 mt-12 pt-8">
+          <div class="flex flex-col md:flex-row justify-between items-center">
+            <p class="text-gray-400 text-sm">
+              © 2025 Holidaylandia. All rights reserved.
+            </p>
+            <div class="flex space-x-6 mt-4 md:mt-0">
+              <a
+                href="#"
+                class="text-gray-400 hover:text-orange-400 text-sm transition-colors"
+                >Privacy Policy</a
+              >
+              <a
+                href="#"
+                class="text-gray-400 hover:text-orange-400 text-sm transition-colors"
+                >Terms of Service</a
+              >
+              <a
+                href="#"
+                class="text-gray-400 hover:text-orange-400 text-sm transition-colors"
+                >Cookie Policy</a
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

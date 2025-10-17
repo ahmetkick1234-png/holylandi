@@ -1,0 +1,2275 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Holidaylandia - Travel Tours & Adventures</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
+    />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
+
+      /* Custom animations */
+      @keyframes slideInUp {
+        from {
+          opacity: 0;
+          transform: translateY(20px) scale(0.95);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+      }
+
+      @keyframes routeLine {
+        from {
+          height: 0%;
+        }
+        to {
+          height: 100%;
+        }
+      }
+
+      .animate-slide-in {
+        animation: slideInUp 0.5s ease-out forwards;
+      }
+
+      .route-line-animate {
+        animation: routeLine 1s ease-out forwards;
+      }
+
+      /* Hide cards initially */
+      .destination-card {
+        opacity: 0;
+        transform: translateY(20px) scale(0.95);
+        transition: all 0.5s ease-out;
+      }
+
+      .destination-card.show {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+
+      /* Image fallback handling */
+      .destination-image {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      }
+      .beach-button {
+        background: #f97316;
+        border: none;
+        color: white;
+        padding: 8px 32px;
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+        transform: scale(1);
+      }
+
+      .beach-button:hover {
+        background: #ea580c;
+        transform: scale(1.05);
+      }
+
+      .beach-button-outline {
+        background: transparent;
+        border: 2px solid #2563eb;
+        color: #2563eb;
+        padding: 6px 30px;
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+
+      .beach-button-outline:hover {
+        background: #2563eb;
+        color: white;
+      }
+
+      .backdrop-blur-sm {
+        backdrop-filter: blur(4px);
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0.5;
+        }
+      }
+
+      .animate-pulse {
+        animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+      }
+      html {
+        font-size: var(--font-size);
+        scroll-behavior: smooth;
+      }
+      .card-hover {
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      .card-hover:hover {
+        transform: translateY(-8px) scale(1.02);
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+      }
+
+      .image-hover {
+        transition: transform 0.6s ease;
+      }
+
+      .image-hover:hover {
+        transform: scale(1.1);
+      }
+
+      .fade-in {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: opacity 0.8s ease, transform 0.8s ease;
+      }
+
+      .fade-in.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .filter-btn.active {
+        background: linear-gradient(135deg, #3b82f6, #f97316);
+        color: white;
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(59, 130, 246, 0.3);
+      }
+
+      .price-tag {
+        background: linear-gradient(135deg, #10b981, #059669);
+        color: white;
+        padding: 8px 16px;
+        border-radius: 20px;
+        font-weight: 600;
+        font-size: 0.9rem;
+      }
+
+      .rating-stars {
+        color: #f59e0b;
+      }
+
+      .destination-category {
+        display: inline-block;
+        padding: 4px 12px;
+        border-radius: 12px;
+        font-size: 0.75rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+
+      .category-beach {
+        background: rgba(59, 130, 246, 0.1);
+        color: #3b82f6;
+      }
+
+      .category-culture {
+        background: rgba(249, 115, 22, 0.1);
+        color: #f97316;
+      }
+
+      .category-adventure {
+        background: rgba(16, 185, 129, 0.1);
+        color: #10b981;
+      }
+
+      .gallery-container {
+        position: relative;
+        overflow: hidden;
+        border-radius: 16px;
+      }
+
+      .gallery-nav {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        background: rgba(255, 255, 255, 0.9);
+        border: none;
+        border-radius: 50%;
+        width: 40px;
+        height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        z-index: 10;
+      }
+
+      .gallery-nav:hover {
+        background: white;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      }
+
+      .gallery-nav.prev {
+        left: 10px;
+      }
+
+      .gallery-nav.next {
+        right: 10px;
+      }
+
+      .modal {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.8);
+        z-index: 1000;
+        backdrop-filter: blur(4px);
+      }
+
+      .modal.active {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        animation: fadeIn 0.3s ease;
+      }
+
+      .modal-content {
+        background: white;
+        border-radius: 20px;
+        max-width: 90vw;
+        max-height: 90vh;
+        overflow-y: auto;
+        position: relative;
+        animation: slideIn 0.3s ease;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+
+      @keyframes slideIn {
+        from {
+          transform: scale(0.9) translateY(20px);
+          opacity: 0;
+        }
+        to {
+          transform: scale(1) translateY(0);
+          opacity: 1;
+        }
+      }
+
+      .highlight-tag {
+        background: linear-gradient(135deg, #f59e0b, #d97706);
+        color: white;
+        padding: 2px 8px;
+        border-radius: 8px;
+        font-size: 0.7rem;
+        font-weight: 600;
+      }
+    </style>
+  </head>
+  <body class="bg-white">
+    <nav class="bg-white shadow-sm fixed w-full top-0 z-50">
+      <div class="bg-blue-900 text-white py-2 hidden md:block">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="flex justify-between items-center">
+            <div class="flex items-center space-x-6">
+              <div class="flex items-center space-x-2">
+                <i class="fas fa-phone h-4 w-4"></i>
+                <span class="text-sm">+1 (555) 123-4567</span>
+              </div>
+              <div class="flex items-center space-x-2">
+                <i class="fas fa-envelope h-4 w-4"></i>
+                <span class="text-sm">info@holidaytours.com</span>
+              </div>
+            </div>
+            <div class="text-sm animate-pulse">
+              Special Offer: 20% off summer packages!
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-16">
+          <!-- Logo -->
+          <div class="flex items-center">
+            <span class="ml-2 text-xl">
+              <span class="text-orange-500 font-normal">HOLIDAY</span
+              ><span class="text-blue-500 font-bold">LANDIA</span>
+            </span>
+          </div>
+
+          <!-- Desktop Navigation -->
+          <div class="hidden md:block">
+            <div class="ml-10 flex items-baseline space-x-8">
+              <a
+                href="home.html"
+                class="text-gray-900 hover:text-blue-600 px-3 py-2 transition-colors"
+                >Home</a
+              >
+              <a
+                href="destinations.html"
+                class="text-gray-900 hover:text-blue-600 px-3 py-2 transition-colors"
+                >Destinations</a
+              >
+              <a
+                href="tours.html"
+                class="text-gray-900 hover:text-blue-600 px-3 py-2 transition-colors"
+                >Tours</a
+              >
+              <a
+                href="about.html"
+                class="text-gray-900 hover:text-blue-600 px-3 py-2 transition-colors"
+                >About</a
+              >
+              <a
+                href="contact.html"
+                class="text-gray-900 hover:text-blue-600 px-3 py-2 transition-colors"
+                >Contact</a
+              >
+            </div>
+          </div>
+
+          <!-- Desktop CTA -->
+          <div class="hidden md:block">
+            <button
+              class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg transition-colors font-medium"
+            >
+              <a href="book-now.html">Book Now</a>
+            </button>
+          </div>
+
+          <!-- Mobile menu button -->
+          <div class="md:hidden">
+            <button
+              id="mobile-menu-toggle"
+              class="text-gray-900 hover:text-blue-600 p-2"
+            >
+              <i class="fas fa-bars text-xl" id="menu-icon"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Mobile Navigation -->
+        <div id="mobile-menu" class="md:hidden hidden">
+          <div class="px-2 pt-2 pb-3 space-y-1 bg-white border-t">
+            <a
+              href="index.html"
+              class="block px-3 py-2 text-gray-900 hover:text-blue-600 mobile-link"
+              >Home</a
+            >
+            <a
+              href="destinations.html"
+              class="block px-3 py-2 text-gray-900 hover:text-blue-600 mobile-link"
+              >Destinations</a
+            >
+            <a
+              href="tours.html"
+              class="block px-3 py-2 text-gray-900 hover:text-blue-600 mobile-link"
+              >Tours</a
+            >
+            <a
+              href="about.html"
+              class="block px-3 py-2 text-gray-900 hover:text-blue-600 mobile-link"
+              >About</a
+            >
+            <a
+              href="contact.html"
+              class="block px-3 py-2 text-gray-900 hover:text-blue-600 mobile-link"
+              >Contact</a
+            >
+            <div class="px-3 py-2">
+              <button
+                class="w-full bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg transition-colors font-medium"
+              >
+                <a href="book-now.html">Book Now</a>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </nav>
+    <section
+      class="relative bg-cover bg-center bg-no-repeat h-screen flex items-center justify-center text-white hero-destinations"
+      style="background-image: url('img/hero.png')"
+    >
+      <div class="absolute inset-0 bg-black/60"></div>
+
+      <div class="relative z-10 max-w-4xl text-center px-4">
+        <h1 class="text-4xl md:text-6xl font-bold leading-tight">
+          Explore Breathtaking <span class="text-orange-400">Destinations</span>
+        </h1>
+        <p class="mt-4 text-lg md:text-xl text-gray-100">
+          From golden beaches to ancient ruins – discover Antalya’s wonders with
+          Holidaylandia.
+        </p>
+
+        <div class="mt-8 flex flex-col sm:flex-row gap-4 justify-center">
+          <a
+            href="#plan-trip"
+            class="bg-orange-500 hover:bg-blue-900 text-white px-6 py-3 rounded-lg text-lg font-medium shadow-lg transition-all duration-300"
+          >
+            Plan My Trip
+          </a>
+          <a
+            href="#experiences"
+            class="border border-white hover:border-orange-500 hover:text-orange-500 px-6 py-3 rounded-lg text-lg font-medium transition-all duration-300"
+          >
+            View Experiences
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-gradient-to-r from-blue-50 to-blue-50 py-16">
+      <div class="max-w-6xl mx-auto px-4">
+        <div class="text-center mb-12">
+          <h2 class="text-3xl md:text-4xl font-bold text-blue-900">
+            Discover More in Antalya
+          </h2>
+          <p class="mt-4 text-gray-600 text-lg max-w-2xl mx-auto">
+            Dive deeper into Antalya’s iconic attractions and vibrant
+            experiences.
+          </p>
+        </div>
+
+        <div class="grid gap-8 md:grid-cols-3">
+          <!-- Night Life Card -->
+          <div
+            class="bg-white rounded-xl shadow hover:shadow-xl overflow-hidden transition-all duration-300"
+          >
+            <div class="relative group">
+              <img
+                src="img/nl.png"
+                alt="Night Life"
+                class="w-full h-56 object-cover transition-transform duration-300 group-hover:scale-105"
+              />
+              <div
+                class="absolute top-4 left-4 bg-white rounded-full p-2 shadow"
+              >
+                <i class="fas fa-moon text-purple-600 text-xl"></i>
+              </div>
+            </div>
+            <div class="p-6">
+              <h3 class="text-xl font-semibold text-orange-500">
+                Nightlife in Antalya
+              </h3>
+              <p class="mt-2 text-gray-600">
+                Explore lively bars, beach clubs, and night events that light up
+                Antalya after sunset.
+              </p>
+            </div>
+          </div>
+
+          <!-- Aquarium Card -->
+          <div
+            class="bg-white rounded-xl shadow hover:shadow-xl overflow-hidden transition-all duration-300"
+          >
+            <div class="relative group">
+              <img
+                src="img/Aqua.png"
+                alt="Antalya Aquarium"
+                class="w-full h-56 object-cover transition-transform duration-300 group-hover:scale-105"
+              />
+              <div
+                class="absolute top-4 left-4 bg-white rounded-full p-2 shadow"
+              >
+                <i class="fas fa-fish text-cyan-600 text-xl"></i>
+              </div>
+            </div>
+            <div class="p-6">
+              <h3 class="text-xl font-semibold text-blue-900">
+                Visit Antalya Aquarium
+              </h3>
+              <p class="mt-2 text-gray-600">
+                Discover one of the world’s largest tunnel aquariums with
+                immersive marine experiences.
+              </p>
+            </div>
+          </div>
+
+          <!-- Tahtalı Mountain Card -->
+          <div
+            class="bg-white rounded-xl shadow hover:shadow-xl overflow-hidden transition-all duration-300"
+          >
+            <div class="relative group">
+              <img
+                src="img/tahtali.jpg"
+                alt="Tahtali Mountain"
+                class="w-full h-56 object-cover transition-transform duration-300 group-hover:scale-105"
+              />
+              <div
+                class="absolute top-4 left-4 bg-white rounded-full p-2 shadow"
+              >
+                <i class="fas fa-mountain text-green-600 text-xl"></i>
+              </div>
+            </div>
+            <div class="p-6">
+              <h3 class="text-xl font-semibold text-orange-500">
+                Tahtali Mountain
+              </h3>
+              <p class="mt-2 text-gray-600">
+                Take a cable car to the summit for panoramic views of Antalya
+                and the surrounding coast.
+              </p>
+            </div>
+          </div>
+
+          <!-- Horse Riding -->
+          <div
+            class="bg-white rounded-xl shadow hover:shadow-xl overflow-hidden transition-all duration-300"
+          >
+            <div class="relative group">
+              <img
+                src="img/hors.jpg"
+                alt="Horse Riding"
+                class="w-full h-56 object-cover transition-transform duration-300 group-hover:scale-105"
+              />
+              <div
+                class="absolute top-4 left-4 bg-white rounded-full p-2 shadow"
+              >
+                <i class="fas fa-horse text-orange-900 text-xl"></i>
+              </div>
+            </div>
+            <div class="p-6">
+              <h3 class="text-xl font-semibold text-orange-500">
+                Go Horseback Riding
+              </h3>
+              <p class="mt-2 text-gray-600">
+                Ride through forests, beaches, or ancient ruins, perfect for
+                nature and adventure lovers.
+              </p>
+            </div>
+          </div>
+
+          <!-- Boat Tours -->
+          <div
+            class="bg-white rounded-xl shadow hover:shadow-xl overflow-hidden transition-all duration-300"
+          >
+            <div class="relative group">
+              <img
+                src="img/Boat.png"
+                alt="Boat Tours"
+                class="w-full h-56 object-cover transition-transform duration-300 group-hover:scale-105"
+              />
+              <div
+                class="absolute top-4 left-4 bg-white rounded-full p-2 shadow"
+              >
+                <i class="fas fa-anchor text-blue-900 text-xl"></i>
+              </div>
+            </div>
+            <div class="p-6">
+              <h3 class="text-xl font-semibold text-blue-900">Boat Tours</h3>
+              <p class="mt-2 text-gray-600">
+                Explore hidden coves and crystal-clear waters on a relaxing
+                Mediterranean cruise.
+              </p>
+            </div>
+          </div>
+
+          <!-- Turkish Baths -->
+          <div
+            class="bg-white rounded-xl shadow hover:shadow-xl overflow-hidden transition-all duration-300"
+          >
+            <div class="relative group">
+              <img
+                src="img/bath.jpg"
+                alt="Turkish Baths"
+                class="w-full h-56 object-cover transition-transform duration-300 group-hover:scale-105"
+              />
+              <div
+                class="absolute top-4 left-4 bg-white rounded-full p-2 shadow"
+              >
+                <i class="fas fa-water text-blue-500 text-xl"></i>
+              </div>
+            </div>
+            <div class="p-6">
+              <h3 class="text-xl font-semibold text-orange-500">
+                Turkish Baths
+              </h3>
+              <p class="mt-2 text-gray-600">
+                Indulge in traditional Turkish spa treatments and ancient
+                wellness rituals.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="bg-orange-50 py-16">
+      <div class="max-w-7xl mx-auto px-4">
+        <div class="text-center mb-10">
+          <h2 class="text-4xl font-bold text-blue-900">Uncover History</h2>
+          <p class="mt-2 text-gray-500 text-lg">
+            Step back in time and explore the remarkable ancient civilizations
+            that shaped this magical region.
+          </p>
+        </div>
+
+        <!-- Swiper -->
+        <div class="swiper autoSwiper">
+          <div class="swiper-wrapper">
+            <!-- Card 1 -->
+            <div class="swiper-slide">
+              <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+                <img
+                  src="/img/hadrian.jpg"
+                  alt="Hadrian's Gate"
+                  class="w-full h-48 object-cover"
+                />
+                <div class="p-4">
+                  <h3 class="text-lg font-semibold text-gray-800">
+                    Hadrian's Gate
+                  </h3>
+                  <p class="text-sm text-gray-600 mt-1">
+                    A Roman triumphal arch built in honor of Emperor Hadrian's
+                    visit in 130 AD.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="swiper-slide">
+              <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+                <img
+                  src="/img/perge.jpg"
+                  alt="Perge"
+                  class="w-full h-48 object-cover"
+                />
+                <div class="p-4">
+                  <h3 class="text-lg font-semibold text-gray-800">Perge</h3>
+                  <p class="text-sm text-gray-600 mt-1">
+                    Ancient Greek city with well-preserved stadium, theater, and
+                    Roman baths.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="swiper-slide">
+              <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+                <img
+                  src="/img/aspendos.jpg"
+                  alt="Aspendos"
+                  class="w-full h-48 object-cover"
+                />
+                <div class="p-4">
+                  <h3 class="text-lg font-semibold text-gray-800">Aspendos</h3>
+                  <p class="text-sm text-gray-600 mt-1">
+                    Home to the world's best-preserved Roman theater.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="swiper-slide">
+              <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+                <img
+                  src="/img/termessos.jpg"
+                  alt="Termessos"
+                  class="w-full h-48 object-cover"
+                />
+                <div class="p-4">
+                  <h3 class="text-lg font-semibold text-gray-800">Termessos</h3>
+                  <p class="text-sm text-gray-600 mt-1">
+                    Mountain-top city with stunning views and ancient ruins.
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="swiper-slide">
+              <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+                <img
+                  src="/img/termessos.jpg"
+                  alt="Termessos"
+                  class="w-full h-48 object-cover"
+                />
+                <div class="p-4">
+                  <h3 class="text-lg font-semibold text-gray-800">Termessos</h3>
+                  <p class="text-sm text-gray-600 mt-1">
+                    Mountain-top city with stunning views and ancient ruins.
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="swiper-slide">
+              <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+                <img
+                  src="/img/termessos.jpg"
+                  alt="Termessos"
+                  class="w-full h-48 object-cover"
+                />
+                <div class="p-4">
+                  <h3 class="text-lg font-semibold text-gray-800">Termessos</h3>
+                  <p class="text-sm text-gray-600 mt-1">
+                    Mountain-top city with stunning views and ancient ruins.
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="swiper-slide">
+              <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+                <img
+                  src="/img/termessos.jpg"
+                  alt="Termessos"
+                  class="w-full h-48 object-cover"
+                />
+                <div class="p-4">
+                  <h3 class="text-lg font-semibold text-gray-800">Termessos</h3>
+                  <p class="text-sm text-gray-600 mt-1">
+                    Mountain-top city with stunning views and ancient ruins.
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="swiper-slide">
+              <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+                <img
+                  src="/img/termessos.jpg"
+                  alt="Termessos"
+                  class="w-full h-48 object-cover"
+                />
+                <div class="p-4">
+                  <h3 class="text-lg font-semibold text-gray-800">Termessos</h3>
+                  <p class="text-sm text-gray-600 mt-1">
+                    Mountain-top city with stunning views and ancient ruins.
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="swiper-slide">
+              <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+                <img
+                  src="/img/termessos.jpg"
+                  alt="Termessos"
+                  class="w-full h-48 object-cover"
+                />
+                <div class="p-4">
+                  <h3 class="text-lg font-semibold text-gray-800">Termessos</h3>
+                  <p class="text-sm text-gray-600 mt-1">
+                    Mountain-top city with stunning views and ancient ruins.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="max-w-4xl mx-auto px-4 py-16">
+      <h2 class="text-4xl text-blue-900 font-bold text-center mb-10">
+        Antalya Travel Blog
+      </h2>
+
+      <div
+        id="blogContainer"
+        class="grid gap-6 md:grid-cols-2 lg:grid-cols-3"
+      ></div>
+    </section>
+
+    <div
+      id="modal"
+      class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50"
+    >
+      <div class="bg-white max-w-xl w-full p-6 rounded-lg relative shadow-lg">
+        <button
+          id="closeModal"
+          class="absolute top-3 right-3 text-gray-600 hover:text-black text-xl"
+        >
+          &times;
+        </button>
+        <h3 id="modalTitle" class="text-2xl font-semibold mb-4"></h3>
+        <p id="modalContent" class="text-gray-700"></p>
+      </div>
+    </div>
+    <section>
+      <div class="py-8 md:py-12 px-4 bg-orange-50">
+        <div class="max-w-7xl mx-auto">
+          <!-- Header -->
+          <div class="text-center mb-8 md:mb-12">
+            <h1
+              class="text-4xl md:text-4xl lg:text-5xl font-bold text-blue-900 mb-4"
+            >
+              Discover Antalya Beaches
+            </h1>
+            <p
+              class="text-base md:text-lg text-gray-600 max-w-2xl mx-auto px-4"
+            >
+              Explore the stunning coastline of Antalya with our curated
+              collection of the most beautiful beaches
+            </p>
+          </div>
+
+          <!-- Main Carousel Container -->
+          <div class="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+            <!-- Left Side - Video Player -->
+            <div class="relative order-2 lg:order-1">
+              <!-- Clean Video Container -->
+              <div
+                class="relative rounded-2xl shadow-2xl overflow-hidden aspect-video bg-gray-900"
+              >
+                <!-- Video Container with Crossfade -->
+                <div class="relative w-full h-full">
+                  <!-- Videos -->
+                  <video
+                    id="video-0"
+                    class="beach-video absolute inset-0 w-full h-full object-cover transition-opacity duration-500 opacity-100"
+                    muted
+                    loop
+                    playsinline
+                    preload="metadata"
+                  >
+                    <source
+                      src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4"
+                      type="video/mp4"
+                    />
+                  </video>
+
+                  <video
+                    id="video-1"
+                    class="beach-video absolute inset-0 w-full h-full object-cover transition-opacity duration-500 opacity-0"
+                    muted
+                    loop
+                    playsinline
+                    preload="metadata"
+                  >
+                    <source
+                      src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4"
+                      type="video/mp4"
+                    />
+                  </video>
+
+                  <video
+                    id="video-2"
+                    class="beach-video absolute inset-0 w-full h-full object-cover transition-opacity duration-500 opacity-0"
+                    muted
+                    loop
+                    playsinline
+                    preload="metadata"
+                  >
+                    <source
+                      src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4"
+                      type="video/mp4"
+                    />
+                  </video>
+                  <video
+                    id="video-1"
+                    class="beach-video absolute inset-0 w-full h-full object-cover transition-opacity duration-500 opacity-0"
+                    muted
+                    loop
+                    playsinline
+                    preload="metadata"
+                  >
+                    <source
+                      src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4"
+                      type="video/mp4"
+                    /></video
+                  ><video
+                    id="video-2"
+                    class="beach-video absolute inset-0 w-full h-full object-cover transition-opacity duration-500 opacity-0"
+                    muted
+                    loop
+                    playsinline
+                    preload="metadata"
+                  >
+                    <source
+                      src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4"
+                      type="video/mp4"
+                    />
+                  </video>
+                  <video
+                    id="video-0"
+                    class="beach-video absolute inset-0 w-full h-full object-cover transition-opacity duration-500 opacity-100"
+                    muted
+                    loop
+                    playsinline
+                    preload="metadata"
+                  >
+                    <source
+                      src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4"
+                      type="video/mp4"
+                    />
+                  </video>
+                  <!-- Loading Overlay -->
+                  <div
+                    id="loading-overlay"
+                    class="absolute inset-0 flex items-center justify-center bg-gray-800 opacity-0"
+                  >
+                    <div
+                      class="w-8 h-8 border-2 border-white border-t-transparent rounded-full animate-spin"
+                    ></div>
+                  </div>
+
+                  <!-- Video Overlay Controls -->
+                  <div
+                    class="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent opacity-0 hover:opacity-100 transition-opacity duration-300"
+                  >
+                    <div class="absolute bottom-4 left-4">
+                      <button
+                        id="play-pause-btn"
+                        class="bg-white/20 backdrop-blur-sm text-white p-2 rounded-full hover:bg-white/30 transition-all duration-200"
+                      >
+                        <svg
+                          id="pause-icon"
+                          class="w-4 h-4"
+                          fill="none"
+                          stroke="currentColor"
+                          viewBox="0 0 24 24"
+                        >
+                          <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            d="M6 4h4v16H6V4zM14 4h4v16h-4V4z"
+                          />
+                        </svg>
+                        <svg
+                          id="play-icon"
+                          class="w-4 h-4 hidden"
+                          fill="none"
+                          stroke="currentColor"
+                          viewBox="0 0 24 24"
+                        >
+                          <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            d="M8 5v14l11-7z"
+                          />
+                        </svg>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Navigation Arrows -->
+                <button
+                  id="prev-btn"
+                  class="absolute left-2 md:left-4 top-1/2 transform -translate-y-1/2 bg-black/30 hover:bg-black/50 text-white p-2 md:p-3 rounded-full transition-all duration-200 backdrop-blur-sm group"
+                >
+                  <svg
+                    class="w-4 h-4 md:w-6 md:h-6 group-hover:scale-110 transition-transform"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M15 19l-7-7 7-7"
+                    />
+                  </svg>
+                </button>
+
+                <button
+                  id="next-btn"
+                  class="absolute right-2 md:right-4 top-1/2 transform -translate-y-1/2 bg-black/30 hover:bg-black/50 text-white p-2 md:p-3 rounded-full transition-all duration-200 backdrop-blur-sm group"
+                >
+                  <svg
+                    class="w-4 h-4 md:w-6 md:h-6 group-hover:scale-110 transition-transform"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M9 5l7 7-7 7"
+                    />
+                  </svg>
+                </button>
+              </div>
+
+              <!-- Video Indicators -->
+              <div class="flex justify-center space-x-2 mt-4 md:mt-6">
+                <button
+                  class="indicator-dot w-2 h-2 md:w-3 md:h-3 rounded-full transition-all duration-200 bg-blue-600 scale-125"
+                  data-index="0"
+                ></button>
+                <button
+                  class="indicator-dot w-2 h-2 md:w-3 md:h-3 rounded-full transition-all duration-200 bg-gray-300 hover:bg-gray-400"
+                  data-index="1"
+                ></button>
+                <button
+                  class="indicator-dot w-2 h-2 md:w-3 md:h-3 rounded-full transition-all duration-200 bg-gray-300 hover:bg-gray-400"
+                  data-index="2"
+                ></button>
+                <button
+                  class="indicator-dot w-2 h-2 md:w-3 md:h-3 rounded-full transition-all duration-200 bg-gray-300 hover:bg-gray-400"
+                  data-index="2"
+                ></button>
+                <button
+                  class="indicator-dot w-2 h-2 md:w-3 md:h-3 rounded-full transition-all duration-200 bg-gray-300 hover:bg-gray-400"
+                  data-index="2"
+                ></button>
+                <button
+                  class="indicator-dot w-2 h-2 md:w-3 md:h-3 rounded-full transition-all duration-200 bg-gray-300 hover:bg-gray-400"
+                  data-index="2"
+                ></button>
+              </div>
+            </div>
+
+            <!-- Right Side - Beach Content -->
+            <div class="order-1 lg:order-2">
+              <div
+                class="relative min-h-[250px] md:min-h-[300px] flex flex-col justify-center"
+              >
+                <!-- Beach Contents -->
+                <div
+                  id="content-0"
+                  class="beach-content absolute inset-0 flex flex-col justify-center opacity-100 translate-x-0 transition-all duration-500 ease-out"
+                >
+                  <h2
+                    class="text-2xl md:text-3xl lg:text-4xl xl:text-5xl font-bold text-blue-900 mb-4 md:mb-6 leading-tight"
+                  >
+                    Konyaaltı Beach
+                  </h2>
+                  <p
+                    class="text-base md:text-lg lg:text-lg text-gray-600 mb-6 md:mb-8 max-w-lg leading-relaxed"
+                  >
+                    One of the most famous beaches in Antalya, Konyaaltı Beach
+                    stretches along the western coast of the city. It offers a
+                    stunning view of the Taurus Mountains and crystal-clear
+                    waters, making it perfect for swimming and sunbathing. The
+                    area also has many cafes, restaurants, and entertainment
+                    facilities.
+                  </p>
+                  <div class="flex flex-col sm:flex-row gap-3 md:gap-4">
+                    <button class="beach-button">Book Now</button>
+                    <button class="beach-button-outline">Learn More</button>
+                  </div>
+                </div>
+
+                <div
+                  id="content-1"
+                  class="beach-content absolute inset-0 flex flex-col justify-center opacity-0 translate-x-4 transition-all duration-500 ease-out"
+                >
+                  <h2
+                    class="text-2xl md:text-3xl lg:text-4xl xl:text-5xl font-bold text-blue-900 mb-4 md:mb-6 leading-tight"
+                  >
+                    Lara Beach
+                  </h2>
+                  <p
+                    class="text-base md:text-lg lg:text-lg text-gray-600 mb-6 md:mb-8 max-w-lg leading-relaxed"
+                  >
+                    Lara Beach is famous for its fine golden sand and luxury
+                    resorts. It is one of the best places for beach lovers and
+                    is also home to the annual Sandland (International Sand
+                    Sculpture Festival), where artists create giant sand
+                    sculptures.
+                  </p>
+                  <div class="flex flex-col sm:flex-row gap-3 md:gap-4">
+                    <button class="beach-button">Book Now</button>
+                    <button class="beach-button-outline">Learn More</button>
+                  </div>
+                </div>
+
+                <div
+                  id="content-2"
+                  class="beach-content absolute inset-0 flex flex-col justify-center opacity-0 translate-x-4 transition-all duration-500 ease-out"
+                >
+                  <h2
+                    class="text-2xl md:text-3xl lg:text-4xl xl:text-5xl font-bold text-blue-900 mb-4 md:mb-6 leading-tight"
+                  >
+                    Kaputaş Beach
+                  </h2>
+                  <p
+                    class="text-base md:text-lg lg:text-lg text-gray-600 mb-6 md:mb-8 max-w-lg leading-relaxed"
+                  >
+                    Kaputaş Beach is one of the most picturesque beaches in
+                    Turkey, located between Kaş and Kalkan on the Antalya
+                    coastline. Nestled between steep cliffs, this small yet
+                    stunning beach is known for its vibrant turquoise waters and
+                    golden sand. Access to the beach requires descending a 187
+                    step staircase, but the view and the experience are well
+                    worth the effort. It is a perfect spot for those seeking a
+                    more natural and peaceful beach escape.
+                  </p>
+                  <div class="flex flex-col sm:flex-row gap-3 md:gap-4">
+                    <button class="beach-button">Book Now</button>
+                    <button class="beach-button-outline">Learn More</button>
+                  </div>
+                </div>
+                <div
+                  id="content-2"
+                  class="beach-content absolute inset-0 flex flex-col justify-center opacity-0 translate-x-4 transition-all duration-500 ease-out"
+                >
+                  <h2
+                    class="text-2xl md:text-3xl lg:text-4xl xl:text-5xl font-bold text-blue-900 mb-4 md:mb-6 leading-tight"
+                  >
+                    Beldibi Beach
+                  </h2>
+                  <p
+                    class="text-base md:text-lg lg:text-lg text-gray-600 mb-6 md:mb-8 max-w-lg leading-relaxed"
+                  >
+                    Beldibi is a coastal town between Antalya and Kemer, known
+                    for its stunning beaches, green forests, and ancient caves.
+                    The Beldibi Cave contains prehistoric carvings and artifacts
+                    from the Paleolithic era, providing a glimpse into early
+                    human civilization. The area is also home to luxury resorts,
+                    making it a perfect destination for both history lovers and
+                    beachgoers.
+                  </p>
+                  <div class="flex flex-col sm:flex-row gap-3 md:gap-4">
+                    <button class="beach-button">Book Now</button>
+                    <button class="beach-button-outline">Learn More</button>
+                  </div>
+                </div>
+                <div
+                  id="content-2"
+                  class="beach-content absolute inset-0 flex flex-col justify-center opacity-0 translate-x-4 transition-all duration-500 ease-out"
+                >
+                  <h2
+                    class="text-2xl md:text-3xl lg:text-4xl xl:text-5xl font-bold text-blue-900 mb-4 md:mb-6 leading-tight"
+                  >
+                    Olympos Beach
+                  </h2>
+                  <p
+                    class="text-base md:text-lg lg:text-lg text-gray-600 mb-6 md:mb-8 max-w-lg leading-relaxed"
+                  >
+                    Olympos Beach is a scenic and historic beach near the
+                    ancient city of Olympos. Surrounded by lush forests and
+                    mountains, it offers a relaxed, bohemian atmosphere.
+                    Visitors can explore Lycian ruins, swim in crystal-clear
+                    waters, and see the Chimera (Yanartaş) eternal flames. As a
+                    protected area, it has eco-friendly accommodations like
+                    treehouse bungalows. Perfect for nature lovers, history
+                    enthusiasts, and adventure seekers.
+                  </p>
+                  <div class="flex flex-col sm:flex-row gap-3 md:gap-4">
+                    <button class="beach-button">Book Now</button>
+                    <button class="beach-button-outline">Learn More</button>
+                  </div>
+                </div>
+                <div
+                  id="content-2"
+                  class="beach-content absolute inset-0 flex flex-col justify-center opacity-0 translate-x-4 transition-all duration-500 ease-out"
+                >
+                  <h2
+                    class="text-2xl md:text-3xl lg:text-4xl xl:text-5xl font-bold text-blue-900 mb-4 md:mb-6 leading-tight"
+                  >
+                    Side Beach
+                  </h2>
+                  <p
+                    class="text-base md:text-lg lg:text-lg text-gray-600 mb-6 md:mb-8 max-w-lg leading-relaxed"
+                  >
+                    Located in the ancient town of Side, this beach offers a
+                    unique blend of history and natural beauty. The sandy
+                    coastline stretches along the Mediterranean, providing
+                    crystal-clear waters perfect for swimming and water sports.
+                    One of the most fascinating aspects of Side Beach is its
+                    proximity to ancient ruins, including the famous Temple of
+                    Apollo and the Roman amphitheate . The area is also known
+                    for its lively restaurants, beach bars, and luxury resorts.
+                  </p>
+                  <div class="flex flex-col sm:flex-row gap-3 md:gap-4">
+                    <button class="beach-button">Book Now</button>
+                    <button class="beach-button-outline">Learn More</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Progress Bar -->
+              <div class="mt-6 md:mt-8">
+                <div
+                  class="flex items-center justify-between text-xs md:text-sm text-gray-500 mb-2"
+                >
+                  <span id="counter-text">Beach 1 of 3</span>
+                  <span class="flex items-center gap-2">
+                    <div
+                      id="status-indicator"
+                      class="w-2 h-2 bg-green-500 rounded-full animate-pulse"
+                    ></div>
+                    <span id="status-text">Auto-playing</span>
+                  </span>
+                </div>
+                <div class="w-full bg-gray-200 rounded-full h-1">
+                  <div
+                    id="progress-bar"
+                    class="bg-blue-600 h-1 rounded-full transition-all duration-300 ease-linear"
+                    style="width: 33.33%"
+                  ></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="min-h-screen py-8 px-4 sm:py-16 sm:px-6 lg:px-8 bg-blue-50">
+      <div class="relative max-w-4xl mx-auto">
+        <!-- Main Title -->
+        <div class="text-center mb-8 sm:mb-12">
+          <h1
+            class="text-4xl sm:text-4xl lg:text-5xl font-bold text-blue-900 mb-4 leading-tight"
+          >
+            Daily Trips
+          </h1>
+          <p class="text-lg sm:text-lg text-gray-600 max-w-2xl mx-auto">
+            Discover your perfect Turkish adventure with our smart journey
+            builder
+          </p>
+        </div>
+
+        <!-- Info Box -->
+        <div
+          class="bg-white rounded-xl shadow-md p-6 sm:p-8 mb-8 relative overflow-hidden"
+        >
+          <!-- Route Line Animation (Initially Hidden) -->
+          <div
+            id="routeLine"
+            class="absolute left-8 top-24 bottom-8 w-1 bg-gradient-to-b from-blue-900 to-blue-400 opacity-0 transition-opacity duration-500"
+          >
+            <div
+              class="absolute top-0 left-1/2 transform -translate-x-1/2 w-3 h-3 bg-blue-500 rounded-full animate-ping"
+            ></div>
+          </div>
+
+          <!-- Starting Point -->
+          <div class="flex items-center mb-6 relative z-10">
+            <div
+              class="w-4 h-4 bg-blue-400 rounded-full mr-4 flex-shrink-0"
+            ></div>
+            <div>
+              <p class="text-lg font-semibold text-gray-800">
+                📌 Starting Point: <span class="text-orange-500">Antalya</span>
+              </p>
+              <p class="text-sm text-gray-600">
+                Your Turkish adventure begins here
+              </p>
+            </div>
+          </div>
+
+          <!-- Destinations List -->
+          <div class="space-y-4 ml-8">
+            <div class="flex items-center text-gray-700 relative">
+              <div
+                class="w-3 h-3 bg-orange-400 rounded-full mr-4 flex-shrink-0"
+              ></div>
+              <div class="flex-1">
+                <p class="font-medium">🔄 Saglassos Ancient City</p>
+                <p class="text-sm text-gray-600">(overnight return)</p>
+              </div>
+            </div>
+            <div class="flex items-center text-gray-700 relative">
+              <div
+                class="w-3 h-3 bg-orange-400 rounded-full mr-4 flex-shrink-0"
+              ></div>
+              <div class="flex-1">
+                <p class="font-medium">🔄 Cappadocia</p>
+                <p class="text-sm text-gray-600">(1-day flight)</p>
+              </div>
+            </div>
+
+            <div class="flex items-center text-gray-700 relative">
+              <div
+                class="w-3 h-3 bg-orange-400 rounded-full mr-4 flex-shrink-0"
+              ></div>
+              <div class="flex-1">
+                <p class="font-medium">🔄 Pamukkale</p>
+                <p class="text-sm text-gray-600">(bus – morning to evening)</p>
+              </div>
+            </div>
+
+            <div class="flex items-center text-gray-700 relative">
+              <div
+                class="w-3 h-3 bg-orange-400 rounded-full mr-4 flex-shrink-0"
+              ></div>
+              <div class="flex-1">
+                <p class="font-medium">🔄 Fethiye</p>
+                <p class="text-sm text-gray-600">(overnight return)</p>
+              </div>
+            </div>
+            <div class="flex items-center text-gray-700 relative">
+              <div
+                class="w-3 h-3 bg-orange-400 rounded-full mr-4 flex-shrink-0"
+              ></div>
+              <div class="flex-1">
+                <p class="font-medium">🔄 İzmir/Ephesus Ancient City</p>
+                <p class="text-sm text-gray-600">(bus – morning to evening)</p>
+              </div>
+            </div>
+            <div class="flex items-center text-gray-700 relative">
+              <div
+                class="w-3 h-3 bg-orange-400 rounded-full mr-4 flex-shrink-0"
+              ></div>
+              <div class="flex-1">
+                <p class="font-medium">🔄 Northern Cyprus – TRNC</p>
+                <p class="text-sm text-gray-600">(1-day flight)</p>
+              </div>
+            </div>
+            <div class="flex items-center text-gray-700 relative">
+              <div
+                class="w-3 h-3 bg-orange-400 rounded-full mr-4 flex-shrink-0"
+              ></div>
+              <div class="flex-1">
+                <p class="font-medium">🔄 Konya/Mevlana Museum</p>
+                <p class="text-sm text-gray-600">(overnight return)</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CTA Button -->
+        <div class="text-center mb-8">
+          <button
+            id="buildRouteBtn"
+            class="bg-gradient-to-r from-orange-400 to-orange-400 hover:from-blue-900 hover:to-blue-900 text-white rounded-full py-3 px-8 shadow-lg transition-all duration-300 transform hover:scale-105 hover:shadow-xl disabled:opacity-50 disabled:cursor-not-allowed font-semibold text-lg"
+          >
+            🗺️ Build Route
+          </button>
+        </div>
+
+        <!-- Animated Destination Cards Container -->
+        <div
+          id="destinationCards"
+          class="gap-6 sm:grid-cols-2 lg:grid-cols-3 hidden grid"
+        >
+          <!-- Card 1: Cappadocia -->
+          <div id="destination-card-1" class="destination-card">
+            <div
+              class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300"
+            >
+              <div class="relative h-48">
+                <img
+                  src="img/nevsehir.jpg"
+                  alt="Cappadocia"
+                  class="destination-image w-full h-full object-cover"
+                  onerror="this.style.backgroundImage='linear-gradient(135deg, #667eea 0%, #764ba2 100%)'; this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjMwMCIgdmlld0JveD0iMCAwIDQwMCAzMDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHJlY3Qgd2lkdGg9IjQwMCIgaGVpZ2h0PSIzMDAiIGZpbGw9InVybCgjZ3JhZGllbnQpIi8+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJncmFkaWVudCIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+PHN0b3Agb2Zmc2V0PSIwJSIgc3R5bGU9InN0b3AtY29sb3I6IzY2N2VlYTtzdG9wLW9wYWNpdHk6MSIgLz48c3RvcCBvZmZzZXQ9IjEwMCUiIHN0eWxlPSJzdG9wLWNvbG9yOiM3NjRiYTI7c3RvcC1vcGFjaXR5OjEiIC8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PC9zdmc+'"
+                />
+                <div
+                  class="absolute top-4 right-4 bg-white rounded-full p-2 shadow-md"
+                >
+                  <span class="text-xl">🔄</span>
+                </div>
+              </div>
+              <div class="p-6">
+                <h3 class="text-lg font-bold text-gray-800 mb-2">Cappadocia</h3>
+                <p class="text-gray-600 mb-3 text-sm leading-relaxed">
+                  Hot air balloons and fairy chimneys await you in this magical
+                  landscape.
+                </p>
+                <div class="flex items-center justify-between">
+                  <span
+                    class="text-sm font-medium text-orange-600 bg-orange-50 px-3 py-1 rounded-full"
+                  >
+                    1 day
+                  </span>
+                  <span class="text-xs text-gray-500">1-day flight</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 2: Pamukkale -->
+          <div id="destination-card-2" class="destination-card">
+            <div
+              class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300"
+            >
+              <div class="relative h-48">
+                <img
+                  src="img/pamukkale.jpg"
+                  alt="Pamukkale"
+                  class="destination-image w-full h-full object-cover"
+                  onerror="this.style.backgroundImage='linear-gradient(135deg, #667eea 0%, #764ba2 100%)'; this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjMwMCIgdmlld0JveD0iMCAwIDQwMCAzMDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHJlY3Qgd2lkdGg9IjQwMCIgaGVpZ2h0PSIzMDAiIGZpbGw9InVybCgjZ3JhZGllbnQpIi8+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJncmFkaWVudCIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+PHN0b3Agb2Zmc2V0PSIwJSIgc3R5bGU9InN0b3AtY29sb3I6IzY2N2VlYTtzdG9wLW9wYWNpdHk6MSIgLz48c3RvcCBvZmZzZXQ9IjEwMCUiIHN0eWxlPSJzdG9wLWNvbG9yOiM3NjRiYTI7c3RvcC1vcGFjaXR5OjEiIC8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PC9zdmc+'"
+                />
+                <div
+                  class="absolute top-4 right-4 bg-white rounded-full p-2 shadow-md"
+                >
+                  <span class="text-xl">🔄</span>
+                </div>
+              </div>
+              <div class="p-6">
+                <h3 class="text-lg font-bold text-gray-800 mb-2">Pamukkale</h3>
+                <p class="text-gray-600 mb-3 text-sm leading-relaxed">
+                  Cotton-white terraces and thermal pools create a stunning
+                  natural wonder.
+                </p>
+                <div class="flex items-center justify-between">
+                  <span
+                    class="text-sm font-medium text-orange-600 bg-orange-50 px-3 py-1 rounded-full"
+                  >
+                    Day trip
+                  </span>
+                  <span class="text-xs text-gray-500"
+                    >bus – morning to evening</span
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 3: Fethiye -->
+          <div id="destination-card-3" class="destination-card">
+            <div
+              class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300"
+            >
+              <div class="relative h-48">
+                <img
+                  src="img/oludeniz.jpg"
+                  alt="Fethiye"
+                  class="destination-image w-full h-full object-cover"
+                  onerror="this.style.backgroundImage='linear-gradient(135deg, #667eea 0%, #764ba2 100%)'; this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjMwMCIgdmlld0JveD0iMCAwIDQwMCAzMDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHJlY3Qgd2lkdGg9IjQwMCIgaGVpZ2h0PSIzMDAiIGZpbGw9InVybCgjZ3JhZGllbnQpIi8+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJncmFkaWVudCIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+PHN0b3Agb2Zmc2V0PSIwJSIgc3R5bGU9InN0b3AtY29sb3I6IzY2N2VlYTtzdG9wLW9wYWNpdHk6MSIgLz48c3RvcCBvZmZzZXQ9IjEwMCUiIHN0eWxlPSJzdG9wLWNvbG9yOiM3NjRiYTI7c3RvcC1vcGFjaXR5OjEiIC8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PC9zdmc+'"
+                />
+                <div
+                  class="absolute top-4 right-4 bg-white rounded-full p-2 shadow-md"
+                >
+                  <span class="text-xl">🔄</span>
+                </div>
+              </div>
+              <div class="p-6">
+                <h3 class="text-lg font-bold text-gray-800 mb-2">
+                  Fethiye – Ölüdeniz
+                </h3>
+                <p class="text-gray-600 mb-3 text-sm leading-relaxed">
+                  A stunning blue lagoon with crystal-clear waters and a sandy
+                  beach.
+                </p>
+                <div class="flex items-center justify-between">
+                  <span
+                    class="text-sm font-medium text-orange-600 bg-orange-50 px-3 py-1 rounded-full"
+                  >
+                    Overnight
+                  </span>
+                  <span class="text-xs text-gray-500">overnight return</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="destination-card-4" class="destination-card">
+            <div
+              class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300"
+            >
+              <div class="relative h-48">
+                <img
+                  src="img/isparta.jpg"
+                  alt=" Saglassos Ancient City"
+                  class="destination-image w-full h-full object-cover"
+                  onerror="this.style.backgroundImage='linear-gradient(135deg, #667eea 0%, #764ba2 100%)'; this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjMwMCIgdmlld0JveD0iMCAwIDQwMCAzMDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHJlY3Qgd2lkdGg9IjQwMCIgaGVpZ2h0PSIzMDAiIGZpbGw9InVybCgjZ3JhZGllbnQpIi8+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJncmFkaWVudCIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+PHN0b3Agb2Zmc2V0PSIwJSIgc3R5bGU9InN0b3AtY29sb3I6IzY2N2VlYTtzdG9wLW9wYWNpdHk6MSIgLz48c3RvcCBvZmZzZXQ9IjEwMCUiIHN0eWxlPSJzdG9wLWNvbG9yOiM3NjRiYTI7c3RvcC1vcGFjaXR5OjEiIC8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PC9zdmc+'"
+                />
+                <div
+                  class="absolute top-4 right-4 bg-white rounded-full p-2 shadow-md"
+                >
+                  <span class="text-xl">🔄</span>
+                </div>
+              </div>
+              <div class="p-6">
+                <h3 class="text-lg font-bold text-gray-800 mb-2">
+                  Saglassos Ancient City
+                </h3>
+                <p class="text-gray-600 mb-3 text-sm leading-relaxed">
+                  An ancient Pisidian city with well-preserved ruins, including
+                  a fountain, theater, and temples. Offers breathtaking views of
+                  the Taurus Mountains. .
+                </p>
+                <div class="flex items-center justify-between">
+                  <span
+                    class="text-sm font-medium text-orange-600 bg-orange-50 px-3 py-1 rounded-full"
+                  >
+                    Day Trip
+                  </span>
+                  <span class="text-xs text-gray-500">overnight return</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div id="destination-card-5" class="destination-card">
+            <div
+              class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300"
+            >
+              <div class="relative h-48">
+                <img
+                  src="img/ephesus.jpg"
+                  alt="İzmir/Ephesus Ancient City"
+                  class="destination-image w-full h-full object-cover"
+                  onerror="this.style.backgroundImage='linear-gradient(135deg, #667eea 0%, #764ba2 100%)'; this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjMwMCIgdmlld0JveD0iMCAwIDQwMCAzMDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHJlY3Qgd2lkdGg9IjQwMCIgaGVpZ2h0PSIzMDAiIGZpbGw9InVybCgjZ3JhZGllbnQpIi8+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJncmFkaWVudCIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+PHN0b3Agb2Zmc2V0PSIwJSIgc3R5bGU9InN0b3AtY29sb3I6IzY2N2VlYTtzdG9wLW9wYWNpdHk6MSIgLz48c3RvcCBvZmZzZXQ9IjEwMCUiIHN0eWxlPSJzdG9wLWNvbG9yOiM3NjRiYTI7c3RvcC1vcGFjaXR5OjEiIC8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PC9zdmc+'"
+                />
+                <div
+                  class="absolute top-4 right-4 bg-white rounded-full p-2 shadow-md"
+                >
+                  <span class="text-xl">🔄</span>
+                </div>
+              </div>
+              <div class="p-6">
+                <h3 class="text-lg font-bold text-gray-800 mb-2">
+                  İzmir/Ephesus Ancient City
+                </h3>
+                <p class="text-gray-600 mb-3 text-sm leading-relaxed">
+                  One of the best-preserved ancient cities, home to the Temple
+                  of Artemis, Celsus Library, and Great Theater.
+                </p>
+                <div class="flex items-center justify-between">
+                  <span
+                    class="text-sm font-medium text-orange-600 bg-orange-50 px-3 py-1 rounded-full"
+                  >
+                    Day trip
+                  </span>
+                  <span class="text-xs text-gray-500"
+                    >bus – morning to evening</span
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+          <div id="destination-card-6" class="destination-card">
+            <div
+              class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300"
+            >
+              <div class="relative h-48">
+                <img
+                  src="img/new.png"
+                  alt="Northern Cyprus – TRNC"
+                  class="destination-image w-full h-full object-cover"
+                  onerror="this.style.backgroundImage='linear-gradient(135deg, #667eea 0%, #764ba2 100%)'; this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjMwMCIgdmlld0JveD0iMCAwIDQwMCAzMDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHJlY3Qgd2lkdGg9IjQwMCIgaGVpZ2h0PSIzMDAiIGZpbGw9InVybCgjZ3JhZGllbnQpIi8+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJncmFkaWVudCIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+PHN0b3Agb2Zmc2V0PSIwJSIgc3R5bGU9InN0b3AtY29sb3I6IzY2N2VlYTtzdG9wLW9wYWNpdHk6MSIgLz48c3RvcCBvZmZzZXQ9IjEwMCUiIHN0eWxlPSJzdG9wLWNvbG9yOiM3NjRiYTI7c3RvcC1vcGFjaXR5OjEiIC8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PC9zdmc+'"
+                />
+                <div
+                  class="absolute top-4 right-4 bg-white rounded-full p-2 shadow-md"
+                >
+                  <span class="text-xl">🔄</span>
+                </div>
+              </div>
+              <div class="p-6">
+                <h3 class="text-lg font-bold text-gray-800 mb-2">
+                  Northern Cyprus – TRNC
+                </h3>
+                <p class="text-gray-600 mb-3 text-sm leading-relaxed">
+                  Rich in history and nature, featuring Kyrenia Castle,
+                  Bellapais Monastery, St. Hilarion Castle, and the stunning
+                  beaches of Golden Sands and Karpaz Peninsula.
+                </p>
+                <div class="flex items-center justify-between">
+                  <span
+                    class="text-sm font-medium text-orange-600 bg-orange-50 px-3 py-1 rounded-full"
+                  >
+                    Day trip
+                  </span>
+                  <span class="text-xs text-gray-500"
+                    >bus – morning to evening</span
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+          <div id="destination-card-7" class="destination-card">
+            <div
+              class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300"
+            >
+              <div class="relative h-48">
+                <img
+                  src="img/mevlana.jpg"
+                  alt=" Konya/Mevlana Museum"
+                  class="destination-image w-full h-full object-cover"
+                  onerror="this.style.backgroundImage='linear-gradient(135deg, #667eea 0%, #764ba2 100%)'; this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjMwMCIgdmlld0JveD0iMCAwIDQwMCAzMDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHJlY3Qgd2lkdGg9IjQwMCIgaGVpZ2h0PSIzMDAiIGZpbGw9InVybCgjZ3JhZGllbnQpIi8+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJncmFkaWVudCIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+PHN0b3Agb2Zmc2V0PSIwJSIgc3R5bGU9InN0b3AtY29sb3I6IzY2N2VlYTtzdG9wLW9wYWNpdHk6MSIgLz48c3RvcCBvZmZzZXQ9IjEwMCUiIHN0eWxlPSJzdG9wLWNvbG9yOiM3NjRiYTI7c3RvcC1vcGFjaXR5OjEiIC8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PC9zdmc+'"
+                />
+                <div
+                  class="absolute top-4 right-4 bg-white rounded-full p-2 shadow-md"
+                >
+                  <span class="text-xl">🔄</span>
+                </div>
+              </div>
+              <div class="p-6">
+                <h3 class="text-lg font-bold text-gray-800 mb-2">
+                  Konya/Mevlana Museum
+                </h3>
+                <p class="text-gray-600 mb-3 text-sm leading-relaxed">
+                  The museum is the mausoleum of Rumi (Mevlana), a great Sufi
+                  poet. It’s a spiritual center with Whirling Dervishes
+                  ceremonies and exhibits on Sufi philosophy.
+                </p>
+                <div class="flex items-center justify-between">
+                  <span
+                    class="text-sm font-medium text-orange-600 bg-orange-50 px-3 py-1 rounded-full"
+                  >
+                    Day trip
+                  </span>
+                  <span class="text-xs text-gray-500"
+                    >bus – morning to evening</span
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Additional Info -->
+        <div class="text-center mt-12 text-gray-600">
+          <p class="text-sm">
+            • ✨ Personalized itineraries • 🚌 Transport included • 🏨
+            Accommodation included
+          </p>
+        </div>
+      </div>
+    </section>
+    <footer class="bg-gray-900 text-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+          <!-- Company Info -->
+          <div>
+            <div class="flex items-center">
+              <span class="ml-2 text-xl">
+                <span class="text-orange-500 font-normal">HOLIDAY</span
+                ><span class="text-blue-500 font-bold">LANDIA</span>
+              </span>
+            </div>
+            <p class="text-gray-400 mb-6">
+              Spain's premier travel company offering unforgettable journeys
+              from the Mediterranean to Turkey's stunning coast. Navigate your
+              next adventure with our expert guides and personalized
+              experiences.
+            </p>
+            <div class="flex space-x-4">
+              <i
+                class="fab fa-facebook text-gray-400 hover:text-blue-400 cursor-pointer transition-colors"
+              ></i>
+              <i
+                class="fab fa-instagram text-gray-400 hover:text-orange-400 cursor-pointer transition-colors"
+              ></i>
+              <i
+                class="fab fa-twitter text-gray-400 hover:text-blue-400 cursor-pointer transition-colors"
+              ></i>
+              <i
+                class="fab fa-youtube text-gray-400 hover:text-red-400 cursor-pointer transition-colors"
+              ></i>
+            </div>
+          </div>
+
+          <!-- Quick Links -->
+          <div>
+            <h3 class="text-lg font-semibold mb-4">Quick Links</h3>
+            <ul class="space-y-2">
+              <li>
+                <a
+                  href="index.html"
+                  class="text-gray-400 hover:text-orange-400 transition-colors"
+                  >Home</a
+                >
+              </li>
+              <li>
+                <a
+                  href="destinations.html"
+                  class="text-gray-400 hover:text-orange-400 transition-colors"
+                  >Destinations</a
+                >
+              </li>
+              <li>
+                <a
+                  href="tours.html"
+                  class="text-gray-400 hover:text-orange-400 transition-colors"
+                  >Tours</a
+                >
+              </li>
+              <li>
+                <a
+                  href="about.html"
+                  class="text-gray-400 hover:text-orange-400 transition-colors"
+                  >About Us</a
+                >
+              </li>
+
+              <li>
+                <a
+                  href="contact.html"
+                  class="text-gray-400 hover:text-orange-400 transition-colors"
+                  >Contact</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <!-- Services -->
+          <div>
+            <h3 class="text-lg font-semibold mb-4">Tour Categories</h3>
+            <ul class="space-y-2">
+              <li>
+                <a
+                  href="tours.html"
+                  class="text-gray-400 hover:text-orange-400 transition-colors"
+                  >Cultural Tours</a
+                >
+              </li>
+              <li>
+                <a
+                  href="tours.html"
+                  class="text-gray-400 hover:text-orange-400 transition-colors"
+                  >Beach Holidays</a
+                >
+              </li>
+              <li>
+                <a
+                  href="tours.html"
+                  class="text-gray-400 hover:text-orange-400 transition-colors"
+                  >Adventure Packages</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-gray-400 hover:text-orange-400 transition-colors"
+                  >Custom Itineraries</a
+                >
+              </li>
+              <li>
+                <a
+                  href="contact.html"
+                  class="text-gray-400 hover:text-orange-400 transition-colors"
+                  >24/7 Support</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <!-- Contact Info -->
+          <div>
+            <h3 class="text-lg font-semibold mb-4">Contact Info</h3>
+            <div class="space-y-4">
+              <div class="flex items-center">
+                <i class="fas fa-phone text-blue-400 mr-3"></i>
+                <span class="text-gray-400">+34 91 123 4567</span>
+              </div>
+              <div class="flex items-center">
+                <i class="fas fa-envelope text-orange-400 mr-3"></i>
+                <span class="text-gray-400">hello@holidaylandia.es</span>
+              </div>
+              <div class="flex items-start">
+                <i class="fas fa-map-marker-alt text-green-400 mr-3 mt-1"></i>
+                <span class="text-gray-400"
+                  >Calle Gran Vía 123<br />Madrid 28013, Spain</span
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="border-t border-gray-800 mt-12 pt-8">
+          <div class="flex flex-col md:flex-row justify-between items-center">
+            <p class="text-gray-400 text-sm">
+              © 2025 Holidaylandia. All rights reserved.
+            </p>
+            <div class="flex space-x-6 mt-4 md:mt-0">
+              <a
+                href="#"
+                class="text-gray-400 hover:text-orange-400 text-sm transition-colors"
+                >Privacy Policy</a
+              >
+              <a
+                href="#"
+                class="text-gray-400 hover:text-orange-400 text-sm transition-colors"
+                >Terms of Service</a
+              >
+              <a
+                href="#"
+                class="text-gray-400 hover:text-orange-400 text-sm transition-colors"
+                >Cookie Policy</a
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script>
+      const destinationCardIds = [
+        "destination-card-1",
+        "destination-card-2",
+        "destination-card-3",
+        "destination-card-4",
+        "destination-card-5",
+        "destination-card-6",
+        "destination-card-7",
+      ];
+
+      let isAnimating = false;
+
+      // Get DOM elements
+      const buildRouteBtn = document.getElementById("buildRouteBtn");
+      const routeLine = document.getElementById("routeLine");
+      const destinationCards = document.getElementById("destinationCards");
+
+      // Handle build route button click
+      buildRouteBtn.addEventListener("click", function () {
+        if (isAnimating) return;
+
+        isAnimating = true;
+
+        // Update button text and disable it
+        buildRouteBtn.textContent = "🗺️ Building Route...";
+        buildRouteBtn.disabled = true;
+
+        // Hide all cards first
+        destinationCardIds.forEach((cardId) => {
+          const card = document.getElementById(cardId);
+          if (card) {
+            card.classList.remove("show");
+          }
+        });
+
+        // Show and animate the route line
+        routeLine.style.opacity = "1";
+        routeLine.classList.add("animate-pulse");
+
+        // Show destination cards container
+        destinationCards.classList.remove("hidden");
+
+        // Show cards one by one with delays
+        setTimeout(() => {
+          destinationCardIds.forEach((cardId, index) => {
+            setTimeout(() => {
+              const card = document.getElementById(cardId);
+              if (card) {
+                card.classList.add("show");
+              }
+            }, (index + 1) * 800); // 800ms delay between each card
+          });
+        }, 500);
+
+        // Reset button after animation completes
+        const totalAnimationTime = destinationCardIds.length * 800 + 2500;
+        setTimeout(() => {
+          isAnimating = false;
+          buildRouteBtn.textContent = "🗺️ Build Route";
+          buildRouteBtn.disabled = false;
+          routeLine.style.opacity = "0";
+          routeLine.classList.remove("animate-pulse");
+        }, totalAnimationTime);
+      });
+
+      destinationCardIds.forEach((cardId) => {
+        const card = document.getElementById(cardId);
+        if (card) {
+          card.addEventListener("click", function () {
+            // Add your custom card click logic here
+            console.log(`Card ${cardId} clicked!`);
+            // Example: Show more details, open modal, etc.
+          });
+        }
+      });
+
+      // Example: Smooth scroll to cards when they appear
+      function scrollToCards() {
+        const cardsContainer = document.getElementById("destinationCards");
+        if (cardsContainer && !cardsContainer.classList.contains("hidden")) {
+          cardsContainer.scrollIntoView({
+            behavior: "smooth",
+            block: "start",
+          });
+        }
+      }
+
+      // Optional: Auto-scroll to cards after they appear
+      setTimeout(() => {
+        if (!destinationCards.classList.contains("hidden")) {
+          scrollToCards();
+        }
+      }, 2000);
+      // Beach data
+      const beaches = [
+        {
+          name: "Konyaaltı Beach",
+          description:
+            "A long pebble beach with a backdrop of the Taurus Mountains.",
+        },
+        {
+          name: "Lara Beach",
+          description: "Golden sand and a lively atmosphere with beach clubs.",
+        },
+        {
+          name: "Kaputaş Beach",
+          description:
+            "Kaputaş Beach is one of the most picturesque beaches in Turkey, located between Kaş and Kalkan on the Antalya coastline. Nestled between steep cliffs, this small yet stunning beach is known for its vibrant turquoise waters and golden sand. Access to the beach requires descending a 187-step staircase, but the view and the experience are well worth the effort.It is a perfect spot for those seeking a more natural and peaceful beach escape.",
+        },
+        {
+          name: "Beldibi",
+          description:
+            "Beldibi is a coastal town between Antalya and Kemer, known for its stunning beaches, green forests, and ancient caves. The Beldibi Cave contains prehistoric carvings and artifacts from the Paleolithic era, providing a glimpse into early human civilization. The area is also home to luxury resorts, making it a perfect destination for both history lovers and beachgoers.",
+        },
+        {
+          name: "Olympos Beach",
+          description:
+            "Olympos Beach is a scenic and historic beach near the ancient city of Olympos. Surrounded by lush forests and mountains, it offers a relaxed, bohemian atmosphere. Visitors can explore Lycian ruins, swim in crystal-clear waters, and see the Chimera (Yanartaş) eternal flames. As a protected area, it has eco-friendly accommodations like treehouse bungalows. Perfect for nature lovers, history enthusiasts, and adventure seekers.",
+        },
+        {
+          name: "Side Beach",
+          description:
+            "Located in the ancient town of Side, this beach offers a unique blend of history and natural beauty. The sandy coastline stretches along the Mediterranean, providing crystal-clear waters perfect for swimming and water sports. One of the most fascinating aspects of Side Beach is its proximity to ancient ruins, including the famous Temple of Apollo and the Roman amphitheater, which create a breathtaking backdrop. The area is also known for its lively restaurants, beach bars, and luxury resorts.",
+        },
+      ];
+
+      // State
+      let currentIndex = 0;
+      let isAutoPlaying = true;
+      let isTransitioning = false;
+      let autoPlayInterval;
+
+      // DOM elements
+      const videos = document.querySelectorAll(".beach-video");
+      const contents = document.querySelectorAll(".beach-content");
+      const indicators = document.querySelectorAll(".indicator-dot");
+      const prevBtn = document.getElementById("prev-btn");
+      const nextBtn = document.getElementById("next-btn");
+      const playPauseBtn = document.getElementById("play-pause-btn");
+      const playIcon = document.getElementById("play-icon");
+      const pauseIcon = document.getElementById("pause-icon");
+      const counterText = document.getElementById("counter-text");
+      const statusText = document.getElementById("status-text");
+      const statusIndicator = document.getElementById("status-indicator");
+      const progressBar = document.getElementById("progress-bar");
+
+      // Initialize
+      function init() {
+        videos[0].play().catch(() => console.log("Autoplay failed"));
+        startAutoPlay();
+        setupEventListeners();
+        updateUI();
+      }
+
+      // Event listeners
+      function setupEventListeners() {
+        prevBtn.addEventListener("click", goToPrevious);
+        nextBtn.addEventListener("click", goToNext);
+        playPauseBtn.addEventListener("click", toggleAutoPlay);
+
+        indicators.forEach((dot, index) => {
+          dot.addEventListener("click", () => goToSlide(index));
+        });
+
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "ArrowLeft") goToPrevious();
+          if (e.key === "ArrowRight") goToNext();
+          if (e.key === " ") {
+            e.preventDefault();
+            toggleAutoPlay();
+          }
+        });
+      }
+
+      // Auto-play
+      function startAutoPlay() {
+        if (autoPlayInterval) clearInterval(autoPlayInterval);
+        if (isAutoPlaying) {
+          autoPlayInterval = setInterval(goToNext, 6000);
+        }
+      }
+
+      // Navigation
+      function goToNext() {
+        if (isTransitioning) return;
+        goToSlide((currentIndex + 1) % beaches.length);
+      }
+
+      function goToPrevious() {
+        if (isTransitioning) return;
+        goToSlide((currentIndex - 1 + beaches.length) % beaches.length);
+      }
+
+      function goToSlide(index) {
+        if (index === currentIndex || isTransitioning) return;
+
+        isTransitioning = true;
+
+        // Fade out current
+        contents[currentIndex].style.opacity = "0";
+        contents[currentIndex].style.transform = "translateX(-16px)";
+        videos[currentIndex].style.opacity = "0";
+        videos[currentIndex].pause();
+        indicators[currentIndex].classList.remove("bg-blue-600", "scale-125");
+        indicators[currentIndex].classList.add("bg-gray-300");
+
+        setTimeout(() => {
+          currentIndex = index;
+
+          // Fade in new
+          contents[currentIndex].style.opacity = "1";
+          contents[currentIndex].style.transform = "translateX(0)";
+          videos[currentIndex].style.opacity = "1";
+          videos[currentIndex].play().catch(() => console.log("Play failed"));
+          indicators[currentIndex].classList.remove("bg-gray-300");
+          indicators[currentIndex].classList.add("bg-blue-600", "scale-125");
+
+          updateUI();
+          isTransitioning = false;
+        }, 150);
+      }
+
+      // Toggle auto-play
+      function toggleAutoPlay() {
+        isAutoPlaying = !isAutoPlaying;
+
+        if (isAutoPlaying) {
+          startAutoPlay();
+          playIcon.classList.add("hidden");
+          pauseIcon.classList.remove("hidden");
+          statusText.textContent = "Auto-playing";
+          statusIndicator.classList.add("animate-pulse", "bg-green-500");
+          statusIndicator.classList.remove("bg-gray-400");
+        } else {
+          clearInterval(autoPlayInterval);
+          playIcon.classList.remove("hidden");
+          pauseIcon.classList.add("hidden");
+          statusText.textContent = "Paused";
+          statusIndicator.classList.remove("animate-pulse", "bg-green-500");
+          statusIndicator.classList.add("bg-gray-400");
+        }
+      }
+
+      // Update UI
+      function updateUI() {
+        counterText.textContent = `Beach ${currentIndex + 1} of ${
+          beaches.length
+        }`;
+        progressBar.style.width = `${
+          ((currentIndex + 1) / beaches.length) * 100
+        }%`;
+      }
+
+      // Page visibility
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden) {
+          videos.forEach((video) => video.pause());
+        } else if (isAutoPlaying) {
+          videos[currentIndex].play().catch(() => console.log("Resume failed"));
+        }
+      });
+
+      // Start
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", init);
+      } else {
+        init();
+      }
+      const swiper = new Swiper(".autoSwiper", {
+        slidesPerView: 1.2,
+        spaceBetween: 16,
+        autoplay: {
+          delay: 2500,
+          disableOnInteraction: false,
+        },
+        loop: true,
+        grabCursor: true,
+        breakpoints: {
+          640: { slidesPerView: 2.2 },
+          768: { slidesPerView: 3.2 },
+          1024: { slidesPerView: 4 },
+        },
+      });
+      const blogData = [
+        {
+          id: 1,
+          title: "The Ultimate Foodie Guide to Antalya",
+          tags: ["Food", "Culture", "Local Tips"],
+          summary:
+            "Discover the incredible flavors of Turkish cuisine, from street food gems to fine dining experiences.",
+          full: "From the bustling bazaars to coastal restaurants, Antalya is a paradise for food lovers. Dive deep into the culture with our local food guide covering kebabs, mezes, sweets, and must-try local joints.",
+          author: "Elif Turkan",
+          date: "Dec 15, 2024",
+          time: "8 min read",
+          image: "https://via.placeholder.com/400x200",
+        },
+        {
+          id: 2,
+          title: "Hidden Gems: Secret Spots Only Locals Know",
+          tags: ["Culture", "Adventure", "Local Tips"],
+          summary:
+            "Venture off the beaten path and discover the secret beaches, local eateries, and cultural treasures.",
+          full: "Antalya hides many treasures beyond the tourist trail. From quiet coves to ancient ruins with no crowds, here’s where locals go to relax and explore.",
+          author: "Mehmet Özkan",
+          date: "Dec 10, 2024",
+          time: "6 min read",
+          image: "https://via.placeholder.com/400x200",
+        },
+        {
+          id: 3,
+          title: "Adventure Seeker's Paradise: Extreme Sports in Antalya",
+          tags: ["Adventure", "Sports", "Outdoor"],
+          summary:
+            "From paragliding to diving, discover the adrenaline-filled activities that await in Antalya.",
+          full: "Feel the rush with paragliding over the Taurus mountains, scuba diving in clear waters, canyoning in Köprülü Canyon and much more. Antalya is not just beautiful — it’s bold.",
+          author: "Sarah Mitchell",
+          date: "Dec 8, 2024",
+          time: "10 min read",
+          image: "https://via.placeholder.com/400x200",
+        },
+      ];
+
+      const blogContainer = document.getElementById("blogContainer");
+      const modal = document.getElementById("modal");
+      const modalTitle = document.getElementById("modalTitle");
+      const modalContent = document.getElementById("modalContent");
+      const closeModal = document.getElementById("closeModal");
+
+      blogData.forEach((post) => {
+        const card = document.createElement("div");
+        card.className =
+          "bg-white rounded-xl shadow-md overflow-hidden flex flex-col";
+        card.innerHTML = `
+        <img src="${post.image}" alt="${
+          post.title
+        }" class="w-full h-48 object-cover">
+        <div class="p-5 flex flex-col flex-1">
+          <div class="flex flex-wrap gap-2 mb-2 text-sm">
+            ${post.tags
+              .map(
+                (tag) =>
+                  `<span class="bg-gray-100 text-gray-700 px-2 py-1 rounded">${tag}</span>`
+              )
+              .join("")}
+          </div>
+          <h3 class="text-xl font-semibold text-gray-900">${post.title}</h3>
+          <p class="text-gray-600 mt-2 flex-1">${post.summary}</p>
+          <div class="flex items-center justify-between text-sm text-gray-500 mt-4">
+            <span><i class="fas fa-user mr-1"></i> ${post.author}</span>
+            <span><i class="fas fa-calendar-alt mr-1"></i> ${post.date}</span>
+            <span>${post.time}</span>
+          </div>
+          <button class="mt-5 w-full border border-gray-300 rounded-lg py-2 text-center font-semibold text-gray-800 hover:bg-gray-100 transition" onclick="openModal(${
+            post.id
+          })">
+            Read More
+          </button>
+        </div>
+      `;
+        blogContainer.appendChild(card);
+      });
+
+      function openModal(id) {
+        const post = blogData.find((p) => p.id === id);
+        if (post) {
+          modalTitle.textContent = post.title;
+          modalContent.textContent = post.full;
+          modal.classList.remove("hidden");
+          modal.classList.add("flex");
+        }
+      }
+
+      closeModal.addEventListener("click", () => {
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+      });
+
+      // Close on background click
+      modal.addEventListener("click", (e) => {
+        if (e.target === modal) closeModal.click();
+      });
+      // Mobile menu toggle
+      const mobileMenuToggle = document.getElementById("mobile-menu-toggle");
+      const mobileMenu = document.getElementById("mobile-menu");
+      const menuIcon = document.getElementById("menu-icon");
+
+      mobileMenuToggle.addEventListener("click", function () {
+        mobileMenu.classList.toggle("hidden");
+        if (mobileMenu.classList.contains("hidden")) {
+          menuIcon.className = "fas fa-bars text-xl";
+        } else {
+          menuIcon.className = "fas fa-times text-xl";
+        }
+      });
+
+      // Close mobile menu when clicking on links
+      const mobileLinks = document.querySelectorAll(".mobile-link");
+      mobileLinks.forEach((link) => {
+        link.addEventListener("click", function () {
+          mobileMenu.classList.add("hidden");
+          menuIcon.className = "fas fa-bars text-xl";
+        });
+      });
+
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener("click", function (e) {
+          e.preventDefault();
+          const target = document.querySelector(this.getAttribute("href"));
+          if (target) {
+            const offsetTop = target.offsetTop - 80; // Account for fixed header
+            window.scrollTo({
+              top: offsetTop,
+              behavior: "smooth",
+            });
+          }
+        });
+      });
+
+      // Filter functionality
+      const filterButtons = document.querySelectorAll(".filter-btn");
+      const destinationCards1 = document.querySelectorAll(".destination-card");
+
+      filterButtons.forEach((btn) => {
+        btn.addEventListener("click", function () {
+          // Remove active class from all buttons
+          filterButtons.forEach((b) => b.classList.remove("active"));
+          // Add active class to clicked button
+          this.classList.add("active");
+
+          const filter = this.getAttribute("data-filter");
+
+          destinationCards.forEach((card) => {
+            if (
+              filter === "all" ||
+              card.getAttribute("data-category") === filter
+            ) {
+              card.style.display = "block";
+              setTimeout(() => {
+                card.style.opacity = "1";
+                card.style.transform = "translateY(0)";
+              }, 100);
+            } else {
+              card.style.opacity = "0";
+              card.style.transform = "translateY(20px)";
+              setTimeout(() => {
+                card.style.display = "none";
+              }, 300);
+            }
+          });
+        });
+      });
+
+      // Image gallery navigation
+      document.querySelectorAll(".gallery-nav").forEach((btn) => {
+        btn.addEventListener("click", function (e) {
+          e.stopPropagation();
+          const container = this.closest(".gallery-container");
+          const images = container.querySelectorAll(".gallery-image");
+          const currentImage = container.querySelector(".gallery-image.active");
+          const currentIndex = Array.from(images).indexOf(currentImage);
+          const direction = this.getAttribute("data-direction");
+
+          let nextIndex;
+          if (direction === "next") {
+            nextIndex = (currentIndex + 1) % images.length;
+          } else {
+            nextIndex =
+              currentIndex === 0 ? images.length - 1 : currentIndex - 1;
+          }
+
+          currentImage.classList.remove("active");
+          currentImage.classList.add("hidden");
+          images[nextIndex].classList.remove("hidden");
+          images[nextIndex].classList.add("active");
+        });
+      });
+    </script>
+  </body>
+</html>

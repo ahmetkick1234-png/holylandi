@@ -1,0 +1,2052 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Holidaylandia - Travel Tours & Adventures</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      :root {
+        --font-size: 14px;
+      }
+
+      html {
+        font-size: var(--font-size);
+        scroll-behavior: smooth;
+      }
+
+      .hero-bg {
+        background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)),
+          url("img/new.png");
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        background-attachment: scroll; /* fixed yerine scroll daha uyumlu */
+      }
+
+      .card-hover {
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      .card-hover:hover {
+        transform: translateY(-8px) scale(1.02);
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+      }
+
+      .image-hover {
+        transition: transform 0.6s ease;
+      }
+
+      .image-hover:hover {
+        transform: scale(1.1);
+      }
+
+      .fade-in {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: opacity 0.8s ease, transform 0.8s ease;
+      }
+
+      .fade-in.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .filter-btn.active {
+        background: linear-gradient(135deg, #3b82f6, #f97316);
+        color: white;
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(59, 130, 246, 0.3);
+      }
+
+      .price-tag {
+        background: linear-gradient(135deg, #10b981, #059669);
+        color: white;
+        padding: 8px 16px;
+        border-radius: 20px;
+        font-weight: 600;
+        font-size: 0.9rem;
+      }
+
+      .rating-stars {
+        color: #f59e0b;
+      }
+
+      .destination-category {
+        display: inline-block;
+        padding: 4px 12px;
+        border-radius: 12px;
+        font-size: 0.75rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+
+      .category-beach {
+        background: rgba(59, 130, 246, 0.1);
+        color: #3b82f6;
+      }
+
+      .category-culture {
+        background: rgba(249, 115, 22, 0.1);
+        color: #f97316;
+      }
+
+      .category-adventure {
+        background: rgba(16, 185, 129, 0.1);
+        color: #10b981;
+      }
+
+      .gallery-container {
+        position: relative;
+        overflow: hidden;
+        border-radius: 16px;
+      }
+
+      .gallery-nav {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        background: rgba(255, 255, 255, 0.9);
+        border: none;
+        border-radius: 50%;
+        width: 40px;
+        height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        z-index: 10;
+      }
+
+      .gallery-nav:hover {
+        background: white;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      }
+
+      .gallery-nav.prev {
+        left: 10px;
+      }
+
+      .gallery-nav.next {
+        right: 10px;
+      }
+
+      .modal {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.8);
+        z-index: 1000;
+        backdrop-filter: blur(4px);
+      }
+
+      .modal.active {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        animation: fadeIn 0.3s ease;
+      }
+
+      .modal-content {
+        background: white;
+        border-radius: 20px;
+        max-width: 90vw;
+        max-height: 90vh;
+        overflow-y: auto;
+        position: relative;
+        animation: slideIn 0.3s ease;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+
+      @keyframes slideIn {
+        from {
+          transform: scale(0.9) translateY(20px);
+          opacity: 0;
+        }
+        to {
+          transform: scale(1) translateY(0);
+          opacity: 1;
+        }
+      }
+
+      .highlight-tag {
+        background: linear-gradient(135deg, #f59e0b, #d97706);
+        color: white;
+        padding: 2px 8px;
+        border-radius: 8px;
+        font-size: 0.7rem;
+        font-weight: 600;
+      }
+
+      /* FAQ Accordion Styles */
+      .faq-item {
+        transition: all 0.3s ease;
+      }
+
+      .faq-question {
+        transition: all 0.3s ease;
+        cursor: pointer;
+      }
+
+      .faq-question:hover {
+        background: rgba(59, 130, 246, 0.05);
+      }
+
+      .faq-question.active {
+        background: rgba(59, 130, 246, 0.1);
+        color: #3b82f6;
+      }
+
+      .faq-answer {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.4s ease, padding 0.4s ease;
+      }
+
+      .faq-answer.active {
+        max-height: 500px;
+        padding: 1.5rem;
+      }
+
+      .faq-icon {
+        transition: transform 0.3s ease;
+      }
+
+      .faq-icon.rotate {
+        transform: rotate(180deg);
+      }
+
+      .faq-search {
+        transition: all 0.3s ease;
+      }
+
+      .faq-search:focus {
+        transform: scale(1.02);
+        box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+      }
+    </style>
+  </head>
+  <body class="bg-white">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-sm fixed w-full top-0 z-50">
+      <div class="bg-blue-900 text-white py-2 hidden md:block">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="flex justify-between items-center">
+            <div class="flex items-center space-x-6">
+              <div class="flex items-center space-x-2">
+                <i class="fas fa-phone h-4 w-4"></i>
+                <span class="text-sm">+1 (555) 123-4567</span>
+              </div>
+              <div class="flex items-center space-x-2">
+                <i class="fas fa-envelope h-4 w-4"></i>
+                <span class="text-sm">info@holidaytours.com</span>
+              </div>
+            </div>
+            <div class="text-sm animate-pulse">
+              Special Offer: 20% off summer packages!
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-16">
+          <!-- Logo -->
+          <div class="flex items-center">
+            <span class="ml-2 text-xl">
+              <span class="text-orange-500 font-normal">HOLIDAY</span
+              ><span class="text-blue-500 font-bold">LANDIA</span>
+            </span>
+          </div>
+
+          <!-- Desktop Navigation -->
+          <div class="hidden md:block">
+            <div class="ml-10 flex items-baseline space-x-8">
+              <a
+                href="home.html"
+                class="text-gray-900 hover:text-blue-600 px-3 py-2 transition-colors"
+                >Home</a
+              >
+              <a
+                href="destinations.html"
+                class="text-gray-900 hover:text-blue-600 px-3 py-2 transition-colors"
+                >Destinations</a
+              >
+              <a
+                href="tours.html"
+                class="text-gray-900 hover:text-blue-600 px-3 py-2 transition-colors"
+                >Tours</a
+              >
+              <a
+                href="about.html"
+                class="text-gray-900 hover:text-blue-600 px-3 py-2 transition-colors"
+                >About</a
+              >
+              <a
+                href="contact.html"
+                class="text-gray-900 hover:text-blue-600 px-3 py-2 transition-colors"
+                >Contact</a
+              >
+            </div>
+          </div>
+
+          <!-- Desktop CTA -->
+          <div class="hidden md:block">
+            <button
+              class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg transition-colors font-medium"
+            >
+              <a href="book-now.html">Book Now</a>
+            </button>
+          </div>
+
+          <!-- Mobile menu button -->
+          <div class="md:hidden">
+            <button
+              id="mobile-menu-toggle"
+              class="text-gray-900 hover:text-blue-600 p-2"
+            >
+              <i class="fas fa-bars text-xl" id="menu-icon"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Mobile Navigation -->
+        <div id="mobile-menu" class="md:hidden hidden">
+          <div class="px-2 pt-2 pb-3 space-y-1 bg-white border-t">
+            <a
+              href="index.html"
+              class="block px-3 py-2 text-gray-900 hover:text-blue-600 mobile-link"
+              >Home</a
+            >
+            <a
+              href="destinations.html"
+              class="block px-3 py-2 text-gray-900 hover:text-blue-600 mobile-link"
+              >Destinations</a
+            >
+            <a
+              href="tours.html"
+              class="block px-3 py-2 text-gray-900 hover:text-blue-600 mobile-link"
+              >Tours</a
+            >
+            <a
+              href="about.html"
+              class="block px-3 py-2 text-gray-900 hover:text-blue-600 mobile-link"
+              >About</a
+            >
+            <a
+              href="contact.html"
+              class="block px-3 py-2 text-gray-900 hover:text-blue-600 mobile-link"
+              >Contact</a
+            >
+            <div class="px-3 py-2">
+              <button
+                class="w-full bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg transition-colors font-medium"
+              >
+                <a href="book-now.html">Book Now</a>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <main>
+      <!-- Hero Section -->
+      <section
+        id="home"
+        class="hero-bg relative z-10 h-screen flex items-center justify-center"
+      >
+        <div class="relative text-center text-white max-w-4xl mx-auto px-4">
+          <div class="flex items-center justify-center mb-4">
+            <div class="flex">
+              <i class="fas fa-star text-yellow-400"></i>
+              <i class="fas fa-star text-yellow-400"></i>
+              <i class="fas fa-star text-yellow-400"></i>
+              <i class="fas fa-star text-yellow-400"></i>
+              <i class="fas fa-star text-yellow-400"></i>
+            </div>
+            <span class="ml-2 text-sm">#1 Spain To Antalya Travel Company</span>
+          </div>
+
+          <h1 class="text-5xl md:text-7xl font-bold mb-6 leading-tight">
+            Discover Your Next
+            <span class="block text-orange-500">Adventure</span>
+          </h1>
+
+          <p class="text-xl md:text-2xl mb-8 text-gray-200 max-w-2xl mx-auto">
+            Explore breathtaking destinations, create unforgettable memories,
+            and experience the world like never before with our curated travel
+            experiences.
+          </p>
+
+          <div
+            class="flex flex-col sm:flex-row gap-4 justify-center items-center mb-12"
+          >
+            <button
+              class="bg-blue-900 hover:bg-orange-500 text-white px-8 py-3 text-lg rounded-lg transition-colors font-medium"
+            >
+              <i class="fas fa-search mr-2"></i>
+              Explore Tours
+            </button>
+            <button
+              class="border-2 border-white text-white hover:bg-white hover:text-blue-900 px-8 py-3 text-lg rounded-lg transition-colors font-medium"
+            >
+              Plan My Trip
+            </button>
+          </div>
+
+          <!-- Quick Stats -->
+        </div>
+      </section>
+
+      <section
+        id="why-us"
+        class="py-20 bg-gradient-to-r from-blue-50 to-orange-50 relative z-10"
+      >
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="grid lg:grid-cols-2 gap-12 items-center">
+            <!-- Image Side -->
+            <div class="grid grid-cols-2 gap-4 fade-in visible">
+              <div class="space-y-4">
+                <img
+                  src="img/sc.png"
+                  alt="Tropical Beach"
+                  class="w-full h-48 object-cover rounded-xl shadow-lg"
+                />
+                <img
+                  src="img/cozy.webp"
+                  alt="Cozy accommodation"
+                  class="w-full h-32 object-cover rounded-xl shadow-md"
+                />
+              </div>
+              <div class="space-y-4 pt-8">
+                <img
+                  src="img/joyfull.png"
+                  alt="Joyful travelers"
+                  class="w-full h-32 object-cover rounded-xl shadow-md"
+                />
+                <img
+                  src="img/patara.jpg"
+                  alt="Sunset view"
+                  class="w-full h-48 object-cover rounded-xl shadow-lg"
+                />
+              </div>
+            </div>
+
+            <!-- Text Content -->
+            <div class="fade-in">
+              <span
+                class="bg-orange-100 text-orange-800 px-3 py-1 rounded-full text-sm font-medium"
+              >
+                Why Choose Us
+              </span>
+              <h2 class="text-4xl font-bold text-gray-900 mb-6 mt-4">
+                Your <span class="text-orange-600">Perfect Getaway</span> Starts
+                Here
+              </h2>
+              <p class="text-lg text-gray-600 mb-8">
+                We go beyond just travel — we design journeys. With passion,
+                precision, and a people-first mindset, our mission is to deliver
+                once-in-a-lifetime adventures with unmatched comfort and style.
+              </p>
+
+              <div class="grid sm:grid-cols-2 gap-6 mb-8">
+                <div class="flex items-start space-x-4">
+                  <div
+                    class="w-12 h-12 bg-orange-100 rounded-xl flex items-center justify-center flex-shrink-0"
+                  >
+                    <i class="fas fa-plane-departure text-orange-600"></i>
+                  </div>
+                  <div>
+                    <h3 class="font-semibold text-gray-900 mb-2">
+                      Seamless Travel
+                    </h3>
+                    <p class="text-gray-600 text-sm">
+                      Stress-free planning, reliable schedules, and door-to-door
+                      service.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="flex items-start space-x-4">
+                  <div
+                    class="w-12 h-12 bg-orange-100 rounded-xl flex items-center justify-center flex-shrink-0"
+                  >
+                    <i class="fas fa-spa text-orange-600"></i>
+                  </div>
+                  <div>
+                    <h3 class="font-semibold text-gray-900 mb-2">
+                      Relaxation First
+                    </h3>
+                    <p class="text-gray-600 text-sm">
+                      Carefully selected hotels and spa options for total peace
+                      of mind.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="flex items-start space-x-4">
+                  <div
+                    class="w-12 h-12 bg-orange-100 rounded-xl flex items-center justify-center flex-shrink-0"
+                  >
+                    <i class="fas fa-utensils text-orange-600"></i>
+                  </div>
+                  <div>
+                    <h3 class="font-semibold text-gray-900 mb-2">
+                      Local Cuisine
+                    </h3>
+                    <p class="text-gray-600 text-sm">
+                      Taste the region through curated culinary experiences.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="flex items-start space-x-4">
+                  <div
+                    class="w-12 h-12 bg-orange-100 rounded-xl flex items-center justify-center flex-shrink-0"
+                  >
+                    <i class="fas fa-globe-europe text-orange-600"></i>
+                  </div>
+                  <div>
+                    <h3 class="font-semibold text-gray-900 mb-2">
+                      Global Network
+                    </h3>
+                    <p class="text-gray-600 text-sm">
+                      Access to trusted partners across multiple continents.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-3 gap-8 text-center">
+                <div>
+                  <div class="text-3xl font-bold text-orange-600 mb-1">20+</div>
+                  <div class="text-sm text-gray-600">Countries</div>
+                </div>
+                <div>
+                  <div class="text-3xl font-bold text-orange-600 mb-1">
+                    100K+
+                  </div>
+                  <div class="text-sm text-gray-600">Adventures Planned</div>
+                </div>
+                <div>
+                  <div class="text-3xl font-bold text-orange-600 mb-1">
+                    4.9/5
+                  </div>
+                  <div class="text-sm text-gray-600">Average Rating</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- About Section -->
+      <section id="about" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="grid lg:grid-cols-2 gap-12 items-center">
+            <!-- Content -->
+            <div class="fade-in">
+              <span
+                class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm font-medium"
+                >About Holidaylandia</span
+              >
+              <h2 class="text-4xl font-bold text-gray-900 mb-6 mt-4">
+                Creating Unforgettable
+                <span class="block text-blue-900">Travel Experiences</span>
+              </h2>
+              <p class="text-lg text-gray-600 mb-8">
+                For over 15 years, Holidaylandia has been crafting extraordinary
+                travel experiences that go beyond the ordinary. We believe that
+                travel should transform you, connecting you with new cultures,
+                breathtaking landscapes, and unforgettable moments that last a
+                lifetime.
+              </p>
+
+              <div class="grid sm:grid-cols-2 gap-6 mb-8">
+                <div class="flex items-start space-x-4">
+                  <div
+                    class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center flex-shrink-0"
+                  >
+                    <i class="fas fa-award text-blue-900"></i>
+                  </div>
+                  <div>
+                    <h3 class="font-semibold text-gray-900 mb-2">
+                      Expert Guides
+                    </h3>
+                    <p class="text-gray-600 text-sm">
+                      Local experts who know every hidden gem and story behind
+                      each destination.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="flex items-start space-x-4">
+                  <div
+                    class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center flex-shrink-0"
+                  >
+                    <i class="fas fa-users text-blue-900"></i>
+                  </div>
+                  <div>
+                    <h3 class="font-semibold text-gray-900 mb-2">
+                      Small Groups
+                    </h3>
+                    <p class="text-gray-600 text-sm">
+                      Intimate group sizes ensure personalized attention and
+                      authentic experiences.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="flex items-start space-x-4">
+                  <div
+                    class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center flex-shrink-0"
+                  >
+                    <i class="fas fa-map-marker-alt text-blue-900"></i>
+                  </div>
+                  <div>
+                    <h3 class="font-semibold text-gray-900 mb-2">
+                      Unique Destinations
+                    </h3>
+                    <p class="text-gray-600 text-sm">
+                      Access to exclusive locations and experiences you won't
+                      find elsewhere.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="flex items-start space-x-4">
+                  <div
+                    class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center flex-shrink-0"
+                  >
+                    <i class="fas fa-heart text-blue-900"></i>
+                  </div>
+                  <div>
+                    <h3 class="font-semibold text-gray-900 mb-2">
+                      Sustainable Travel
+                    </h3>
+                    <p class="text-gray-600 text-sm">
+                      Responsible tourism that benefits local communities and
+                      preserves nature.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-3 gap-8">
+                <div class="text-center">
+                  <div class="text-3xl font-bold text-blue-900 mb-1">8</div>
+                  <div class="text-sm text-gray-600">Destinations</div>
+                </div>
+                <div class="text-center">
+                  <div class="text-3xl font-bold text-blue-900 mb-1">
+                    50,000+
+                  </div>
+                  <div class="text-sm text-gray-600">Happy Travelers</div>
+                </div>
+                <div class="text-center">
+                  <div class="text-3xl font-bold text-blue-900 mb-1">98%</div>
+                  <div class="text-sm text-gray-600">Satisfaction Rate</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Image Grid -->
+            <div class="grid grid-cols-2 gap-4 fade-in">
+              <div class="space-y-4">
+                <img
+                  src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=400&h=500&fit=crop&crop=entropy&auto=format"
+                  alt="Travel guide with tourists"
+                  class="w-full h-48 object-cover rounded-lg"
+                />
+                <img
+                  src="https://images.unsplash.com/photo-1539650116574-75c0c6d73f6e?w=400&h=300&fit=crop&crop=entropy&auto=format"
+                  alt="Beautiful mountain landscape"
+                  class="w-full h-32 object-cover rounded-lg"
+                />
+              </div>
+              <div class="space-y-4 pt-8">
+                <img
+                  src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=400&h=300&fit=crop&crop=entropy&auto=format"
+                  alt="Group of happy travelers"
+                  class="w-full h-32 object-cover rounded-lg"
+                />
+                <img
+                  src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&h=500&fit=crop&crop=entropy&auto=format"
+                  alt="Scenic destination view"
+                  class="w-full h-48 object-cover rounded-lg"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Testimonials Section -->
+      <section class="py-20 bg-blue-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center mb-16 fade-in">
+            <span
+              class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm font-medium"
+              >Testimonials</span
+            >
+            <h2 class="text-4xl font-bold text-gray-900 mb-4 mt-4">
+              What Our Travelers Say
+            </h2>
+            <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+              Don't just take our word for it. Here's what our happy travelers
+              have to say about their experiences with Holidaylandia.
+            </p>
+          </div>
+
+          <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Testimonial 1 -->
+            <div class="bg-white rounded-lg shadow-lg p-8 card-hover fade-in">
+              <div class="flex items-center mb-4">
+                <i class="fas fa-star text-yellow-400"></i>
+                <i class="fas fa-star text-yellow-400"></i>
+                <i class="fas fa-star text-yellow-400"></i>
+                <i class="fas fa-star text-yellow-400"></i>
+                <i class="fas fa-star text-yellow-400"></i>
+              </div>
+
+              <i class="fas fa-quote-left text-4xl text-blue-200 mb-4"></i>
+
+              <p class="text-gray-700 mb-6 italic">
+                "Holidaylandia made our dream trip to Barcelona absolutely
+                perfect! Every detail was thoughtfully planned, and our guide
+                was incredible. The hidden gems we discovered were beyond our
+                expectations."
+              </p>
+
+              <div class="flex items-center space-x-4">
+                <img
+                  src="https://images.unsplash.com/photo-1494790108755-2616b612b647?w=150&h=150&fit=crop&crop=face&auto=format"
+                  alt="Sarah Johnson"
+                  class="w-12 h-12 rounded-full object-cover"
+                />
+                <div>
+                  <h4 class="font-semibold text-gray-900">Sarah Johnson</h4>
+                  <p class="text-sm text-gray-500">New York, USA</p>
+                  <span
+                    class="bg-gray-100 text-gray-700 px-2 py-1 rounded text-xs mt-1 inline-block"
+                    >Barcelona Cultural Tour</span
+                  >
+                </div>
+              </div>
+            </div>
+
+            <!-- Testimonial 2 -->
+            <div class="bg-white rounded-lg shadow-lg p-8 card-hover fade-in">
+              <div class="flex items-center mb-4">
+                <i class="fas fa-star text-yellow-400"></i>
+                <i class="fas fa-star text-yellow-400"></i>
+                <i class="fas fa-star text-yellow-400"></i>
+                <i class="fas fa-star text-yellow-400"></i>
+                <i class="fas fa-star text-yellow-400"></i>
+              </div>
+
+              <i class="fas fa-quote-left text-4xl text-blue-200 mb-4"></i>
+
+              <p class="text-gray-700 mb-6 italic">
+                "Antalya with Holidaylandia was absolutely breathtaking! The
+                beaches were pristine, the accommodations top-notch, and the
+                cultural experiences were authentic. Can't wait to book our next
+                adventure!"
+              </p>
+
+              <div class="flex items-center space-x-4">
+                <img
+                  src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&h=150&fit=crop&crop=face&auto=format"
+                  alt="Michael Chen"
+                  class="w-12 h-12 rounded-full object-cover"
+                />
+                <div>
+                  <h4 class="font-semibold text-gray-900">Michael Chen</h4>
+                  <p class="text-sm text-gray-500">Toronto, Canada</p>
+                  <span
+                    class="bg-gray-100 text-gray-700 px-2 py-1 rounded text-xs mt-1 inline-block"
+                    >Antalya Beach Escape</span
+                  >
+                </div>
+              </div>
+            </div>
+
+            <!-- Testimonial 3 -->
+            <div class="bg-white rounded-lg shadow-lg p-8 card-hover fade-in">
+              <div class="flex items-center mb-4">
+                <i class="fas fa-star text-yellow-400"></i>
+                <i class="fas fa-star text-yellow-400"></i>
+                <i class="fas fa-star text-yellow-400"></i>
+                <i class="fas fa-star text-yellow-400"></i>
+                <i class="fas fa-star text-yellow-400"></i>
+              </div>
+
+              <i class="fas fa-quote-left text-4xl text-blue-200 mb-4"></i>
+
+              <p class="text-gray-700 mb-6 italic">
+                "Madrid exceeded all expectations! The food tours were
+                incredible, the flamenco shows authentic, and our guide's
+                knowledge was impressive. Holidaylandia really knows Spain!"
+              </p>
+
+              <div class="flex items-center space-x-4">
+                <img
+                  src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=150&h=150&fit=crop&crop=face&auto=format"
+                  alt="Emily Rodriguez"
+                  class="w-12 h-12 rounded-full object-cover"
+                />
+                <div>
+                  <h4 class="font-semibold text-gray-900">Emily Rodriguez</h4>
+                  <p class="text-sm text-gray-500">London, UK</p>
+                  <span
+                    class="bg-gray-100 text-gray-700 px-2 py-1 rounded text-xs mt-1 inline-block"
+                    >Madrid Discovery</span
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="text-center mt-12">
+            <div class="inline-flex items-center space-x-2">
+              <div class="flex">
+                <i class="fas fa-star text-yellow-400"></i>
+                <i class="fas fa-star text-yellow-400"></i>
+                <i class="fas fa-star text-yellow-400"></i>
+                <i class="fas fa-star text-yellow-400"></i>
+                <i class="fas fa-star text-yellow-400"></i>
+              </div>
+              <span class="text-lg font-semibold text-gray-900">4.8/5</span>
+              <span class="text-gray-600">based on 3,247 reviews</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ Section -->
+      <section id="faq" class="py-20 bg-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center mb-16 fade-in">
+            <span
+              class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm font-medium"
+            >
+              Frequently Asked Questions
+            </span>
+            <h2 class="text-4xl md:text-5xl font-bold text-gray-900 mb-4 mt-6">
+              Got Questions?
+              <span class="block bg-blue-900 bg-clip-text text-transparent">
+                We've Got Answers
+              </span>
+            </h2>
+            <p class="text-xl text-gray-600 max-w-2xl mx-auto mb-8">
+              Everything you need to know about planning your perfect holiday
+              with Holidaylandia.
+            </p>
+
+            <!-- FAQ Search -->
+            <div class="relative max-w-md mx-auto">
+              <input
+                type="text"
+                id="faq-search"
+                placeholder="Search questions..."
+                class="faq-search w-full px-4 py-3 pl-12 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-900 focus:border-transparent"
+              />
+              <i
+                class="fas fa-search absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400"
+              ></i>
+            </div>
+          </div>
+
+          <!-- FAQ Items -->
+          <div class="space-y-4 fade-in" id="faq-container">
+            <!-- FAQ Item 1 -->
+            <div
+              class="faq-item bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden"
+            >
+              <div
+                class="faq-question p-6 flex items-center justify-between"
+                data-faq="1"
+              >
+                <h3 class="font-semibold text-gray-900 flex-1">
+                  <i class="fas fa-plane text-blue-500 mr-3"></i>
+                  What's included in your tour packages?
+                </h3>
+                <i class="fas fa-chevron-down faq-icon text-gray-500"></i>
+              </div>
+              <div class="faq-answer border-t border-gray-100" data-answer="1">
+                <div class="p-6 text-gray-600 leading-relaxed">
+                  <p class="mb-4">Our comprehensive tour packages include:</p>
+                  <ul class="space-y-2 ml-4">
+                    <li class="flex items-start">
+                      <i class="fas fa-check text-green-500 mr-2 mt-1"></i>
+                      <span
+                        >Accommodation in carefully selected hotels (3-5 star
+                        options)</span
+                      >
+                    </li>
+                    <li class="flex items-start">
+                      <i class="fas fa-check text-green-500 mr-2 mt-1"></i>
+                      <span
+                        >Professional local guides who speak your language</span
+                      >
+                    </li>
+                    <li class="flex items-start">
+                      <i class="fas fa-check text-green-500 mr-2 mt-1"></i>
+                      <span
+                        >Transportation between destinations and
+                        activities</span
+                      >
+                    </li>
+                    <li class="flex items-start">
+                      <i class="fas fa-check text-green-500 mr-2 mt-1"></i>
+                      <span>Entrance fees to attractions and museums</span>
+                    </li>
+                    <li class="flex items-start">
+                      <i class="fas fa-check text-green-500 mr-2 mt-1"></i>
+                      <span
+                        >Some meals (breakfast always included, lunch/dinner
+                        varies by package)</span
+                      >
+                    </li>
+                    <li class="flex items-start">
+                      <i class="fas fa-check text-green-500 mr-2 mt-1"></i>
+                      <span>24/7 customer support during your trip</span>
+                    </li>
+                  </ul>
+                  <p class="mt-4 text-sm text-gray-500">
+                    Flight tickets are typically not included but we can help
+                    arrange them at competitive rates.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- FAQ Item 2 -->
+            <div
+              class="faq-item bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden"
+            >
+              <div
+                class="faq-question p-6 flex items-center justify-between"
+                data-faq="2"
+              >
+                <h3 class="font-semibold text-gray-900 flex-1">
+                  <i class="fas fa-calendar-alt text-orange-500 mr-3"></i>
+                  How far in advance should I book my trip?
+                </h3>
+                <i class="fas fa-chevron-down faq-icon text-gray-500"></i>
+              </div>
+              <div class="faq-answer border-t border-gray-100" data-answer="2">
+                <div class="p-6 text-gray-600 leading-relaxed">
+                  <p class="mb-4">
+                    We recommend booking your trip at least 6-8 weeks in advance
+                    for the best experience and pricing. Here's why:
+                  </p>
+                  <div class="grid md:grid-cols-2 gap-4 mb-4">
+                    <div class="bg-blue-50 p-4 rounded-lg">
+                      <h4 class="font-medium text-blue-900 mb-2">
+                        Peak Season (June-August)
+                      </h4>
+                      <p class="text-sm text-blue-700">
+                        Book 2-3 months ahead for better availability and rates
+                      </p>
+                    </div>
+                    <div class="bg-orange-50 p-4 rounded-lg">
+                      <h4 class="font-medium text-orange-900 mb-2">
+                        Off-Peak Season
+                      </h4>
+                      <p class="text-sm text-orange-700">
+                        4-6 weeks advance booking is usually sufficient
+                      </p>
+                    </div>
+                  </div>
+                  <p class="text-sm text-gray-500">
+                    However, we can often accommodate last-minute bookings
+                    (subject to availability) and may offer special deals for
+                    spontaneous travelers!
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- FAQ Item 3 -->
+            <div
+              class="faq-item bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden"
+            >
+              <div
+                class="faq-question p-6 flex items-center justify-between"
+                data-faq="3"
+              >
+                <h3 class="font-semibold text-gray-900 flex-1">
+                  <i class="fas fa-credit-card text-green-500 mr-3"></i>
+                  What are your payment options and cancellation policy?
+                </h3>
+                <i class="fas fa-chevron-down faq-icon text-gray-500"></i>
+              </div>
+              <div class="faq-answer border-t border-gray-100" data-answer="3">
+                <div class="p-6 text-gray-600 leading-relaxed">
+                  <div class="mb-6">
+                    <h4 class="font-medium text-gray-900 mb-3">
+                      Payment Options:
+                    </h4>
+                    <ul class="space-y-2 ml-4">
+                      <li class="flex items-center">
+                        <i class="fas fa-credit-card text-blue-500 mr-2"></i>
+                        <span
+                          >Major credit cards (Visa, Mastercard, American
+                          Express)</span
+                        >
+                      </li>
+                      <li class="flex items-center">
+                        <i class="fab fa-paypal text-blue-500 mr-2"></i>
+                        <span>PayPal and digital wallets</span>
+                      </li>
+                      <li class="flex items-center">
+                        <i class="fas fa-university text-blue-500 mr-2"></i>
+                        <span>Bank transfers for larger bookings</span>
+                      </li>
+                      <li class="flex items-center">
+                        <i class="fas fa-calendar-check text-blue-500 mr-2"></i>
+                        <span
+                          >Installment plans available for trips over
+                          €1,000</span
+                        >
+                      </li>
+                    </ul>
+                  </div>
+                  <div>
+                    <h4 class="font-medium text-gray-900 mb-3">
+                      Cancellation Policy:
+                    </h4>
+                    <div class="bg-gray-50 p-4 rounded-lg">
+                      <ul class="space-y-1 text-sm">
+                        <li>
+                          <strong>30+ days before:</strong> Full refund minus
+                          €50 processing fee
+                        </li>
+                        <li><strong>15-29 days before:</strong> 75% refund</li>
+                        <li><strong>7-14 days before:</strong> 50% refund</li>
+                        <li>
+                          <strong>Less than 7 days:</strong> No refund (travel
+                          insurance recommended)
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- FAQ Item 4 -->
+            <div
+              class="faq-item bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden"
+            >
+              <div
+                class="faq-question p-6 flex items-center justify-between"
+                data-faq="4"
+              >
+                <h3 class="font-semibold text-gray-900 flex-1">
+                  <i class="fas fa-users text-purple-500 mr-3"></i>
+                  What group sizes do you offer?
+                </h3>
+                <i class="fas fa-chevron-down faq-icon text-gray-500"></i>
+              </div>
+              <div class="faq-answer border-t border-gray-100" data-answer="4">
+                <div class="p-6 text-gray-600 leading-relaxed">
+                  <p class="mb-4">
+                    We offer flexible group sizes to match your travel style:
+                  </p>
+                  <div class="grid md:grid-cols-3 gap-4 mb-4">
+                    <div class="bg-blue-50 p-4 rounded-lg text-center">
+                      <i class="fas fa-user text-blue-500 text-2xl mb-2"></i>
+                      <h4 class="font-medium text-blue-900">Private Tours</h4>
+                      <p class="text-sm text-blue-700">1-6 people</p>
+                      <p class="text-xs text-blue-600 mt-1">
+                        Ultimate personalization
+                      </p>
+                    </div>
+                    <div class="bg-orange-50 p-4 rounded-lg text-center">
+                      <i class="fas fa-users text-orange-500 text-2xl mb-2"></i>
+                      <h4 class="font-medium text-orange-900">Small Groups</h4>
+                      <p class="text-sm text-orange-700">6-12 people</p>
+                      <p class="text-xs text-orange-600 mt-1">
+                        Perfect balance
+                      </p>
+                    </div>
+                    <div class="bg-green-50 p-4 rounded-lg text-center">
+                      <i class="fas fa-users text-green-500 text-2xl mb-2"></i>
+                      <h4 class="font-medium text-green-900">
+                        Standard Groups
+                      </h4>
+                      <p class="text-sm text-green-700">12-20 people</p>
+                      <p class="text-xs text-green-600 mt-1">Great value</p>
+                    </div>
+                  </div>
+                  <p class="text-sm text-gray-500">
+                    Our most popular option is small groups (6-12 people) as
+                    they provide personalized attention while keeping costs
+                    reasonable.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- FAQ Item 5 -->
+            <div
+              class="faq-item bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden"
+            >
+              <div
+                class="faq-question p-6 flex items-center justify-between"
+                data-faq="5"
+              >
+                <h3 class="font-semibold text-gray-900 flex-1">
+                  <i class="fas fa-passport text-red-500 mr-3"></i>
+                  Do I need a visa for your destinations?
+                </h3>
+                <i class="fas fa-chevron-down faq-icon text-gray-500"></i>
+              </div>
+              <div class="faq-answer border-t border-gray-100" data-answer="5">
+                <div class="p-6 text-gray-600 leading-relaxed">
+                  <p class="mb-4">
+                    Visa requirements depend on your nationality and
+                    destination:
+                  </p>
+                  <div class="space-y-4">
+                    <div class="bg-green-50 p-4 rounded-lg">
+                      <h4 class="font-medium text-green-900 mb-2">
+                        <i class="fas fa-check-circle text-green-500 mr-2"></i>
+                        Spain (EU Citizens)
+                      </h4>
+                      <p class="text-sm text-green-700">
+                        No visa required - just valid ID or passport
+                      </p>
+                    </div>
+                    <div class="bg-blue-50 p-4 rounded-lg">
+                      <h4 class="font-medium text-blue-900 mb-2">
+                        <i class="fas fa-info-circle text-blue-500 mr-2"></i>
+                        Spain (Non-EU Citizens)
+                      </h4>
+                      <p class="text-sm text-blue-700">
+                        Schengen visa may be required - check with your embassy
+                      </p>
+                    </div>
+                    <div class="bg-orange-50 p-4 rounded-lg">
+                      <h4 class="font-medium text-orange-900 mb-2">
+                        <i class="fas fa-passport text-orange-500 mr-2"></i>
+                        Turkey (Antalya)
+                      </h4>
+                      <p class="text-sm text-orange-700">
+                        E-visa available online for most nationalities (very
+                        easy process)
+                      </p>
+                    </div>
+                  </div>
+                  <p class="mt-4 text-sm text-gray-500">
+                    We provide detailed visa information and can assist with
+                    applications. Contact us for specific requirements based on
+                    your passport.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- FAQ Item 6 -->
+            <div
+              class="faq-item bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden"
+            >
+              <div
+                class="faq-question p-6 flex items-center justify-between"
+                data-faq="6"
+              >
+                <h3 class="font-semibold text-gray-900 flex-1">
+                  <i class="fas fa-utensils text-yellow-500 mr-3"></i>
+                  Can you accommodate dietary restrictions?
+                </h3>
+                <i class="fas fa-chevron-down faq-icon text-gray-500"></i>
+              </div>
+              <div class="faq-answer border-t border-gray-100" data-answer="6">
+                <div class="p-6 text-gray-600 leading-relaxed">
+                  <p class="mb-4">
+                    Absolutely! We cater to all dietary needs and restrictions:
+                  </p>
+                  <div class="grid md:grid-cols-2 gap-4 mb-4">
+                    <div>
+                      <h4 class="font-medium text-gray-900 mb-2">
+                        Common Dietary Needs:
+                      </h4>
+                      <ul class="space-y-1 text-sm">
+                        <li class="flex items-center">
+                          <i class="fas fa-leaf text-green-500 mr-2"></i>
+                          <span>Vegetarian & Vegan</span>
+                        </li>
+                        <li class="flex items-center">
+                          <i class="fas fa-ban text-red-500 mr-2"></i>
+                          <span>Gluten-free</span>
+                        </li>
+                        <li class="flex items-center">
+                          <i class="fas fa-cross text-blue-500 mr-2"></i>
+                          <span>Halal & Kosher</span>
+                        </li>
+                        <li class="flex items-center">
+                          <i
+                            class="fas fa-exclamation-triangle text-orange-500 mr-2"
+                          ></i>
+                          <span>Food allergies</span>
+                        </li>
+                      </ul>
+                    </div>
+                    <div>
+                      <h4 class="font-medium text-gray-900 mb-2">
+                        What We Do:
+                      </h4>
+                      <ul class="space-y-1 text-sm">
+                        <li class="flex items-center">
+                          <i class="fas fa-restaurant text-blue-500 mr-2"></i>
+                          <span>Pre-arrange with restaurants</span>
+                        </li>
+                        <li class="flex items-center">
+                          <i class="fas fa-map text-orange-500 mr-2"></i>
+                          <span>Recommend local options</span>
+                        </li>
+                        <li class="flex items-center">
+                          <i class="fas fa-user-tie text-green-500 mr-2"></i>
+                          <span>Brief our guides</span>
+                        </li>
+                        <li class="flex items-center">
+                          <i class="fas fa-phone text-purple-500 mr-2"></i>
+                          <span>24/7 support if needed</span>
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                  <p class="text-sm text-gray-500">
+                    Just let us know your requirements when booking, and we'll
+                    take care of everything!
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- FAQ Item 7 -->
+            <div
+              class="faq-item bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden"
+            >
+              <div
+                class="faq-question p-6 flex items-center justify-between"
+                data-faq="7"
+              >
+                <h3 class="font-semibold text-gray-900 flex-1">
+                  <i class="fas fa-shield-alt text-indigo-500 mr-3"></i>
+                  What safety measures do you have in place?
+                </h3>
+                <i class="fas fa-chevron-down faq-icon text-gray-500"></i>
+              </div>
+              <div class="faq-answer border-t border-gray-100" data-answer="7">
+                <div class="p-6 text-gray-600 leading-relaxed">
+                  <p class="mb-4">
+                    Your safety is our top priority. We have comprehensive
+                    safety measures:
+                  </p>
+                  <div class="space-y-4">
+                    <div class="bg-blue-50 p-4 rounded-lg">
+                      <h4 class="font-medium text-blue-900 mb-2">
+                        <i class="fas fa-user-shield text-blue-500 mr-2"></i>
+                        Professional Guides
+                      </h4>
+                      <p class="text-sm text-blue-700">
+                        All guides are certified, insured, and trained in first
+                        aid
+                      </p>
+                    </div>
+                    <div class="bg-green-50 p-4 rounded-lg">
+                      <h4 class="font-medium text-green-900 mb-2">
+                        <i class="fas fa-phone-alt text-green-500 mr-2"></i>
+                        24/7 Support
+                      </h4>
+                      <p class="text-sm text-green-700">
+                        Emergency hotline available throughout your trip
+                      </p>
+                    </div>
+                    <div class="bg-purple-50 p-4 rounded-lg">
+                      <h4 class="font-medium text-purple-900 mb-2">
+                        <i class="fas fa-file-medical text-purple-500 mr-2"></i>
+                        Insurance Coverage
+                      </h4>
+                      <p class="text-sm text-purple-700">
+                        Comprehensive travel insurance recommendations and group
+                        coverage
+                      </p>
+                    </div>
+                    <div class="bg-orange-50 p-4 rounded-lg">
+                      <h4 class="font-medium text-orange-900 mb-2">
+                        <i class="fas fa-route text-orange-500 mr-2"></i>
+                        Safe Transportation
+                      </h4>
+                      <p class="text-sm text-orange-700">
+                        Licensed drivers, well-maintained vehicles, and safe
+                        routes
+                      </p>
+                    </div>
+                  </div>
+                  <p class="mt-4 text-sm text-gray-500">
+                    We continuously monitor global safety conditions and adjust
+                    our itineraries as needed to ensure your security.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- FAQ Item 8 -->
+            <div
+              class="faq-item bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden"
+            >
+              <div
+                class="faq-question p-6 flex items-center justify-between"
+                data-faq="8"
+              >
+                <h3 class="font-semibold text-gray-900 flex-1">
+                  <i class="fas fa-edit text-teal-500 mr-3"></i>
+                  Can I customize my tour itinerary?
+                </h3>
+                <i class="fas fa-chevron-down faq-icon text-gray-500"></i>
+              </div>
+              <div class="faq-answer border-t border-gray-100" data-answer="8">
+                <div class="p-6 text-gray-600 leading-relaxed">
+                  <p class="mb-4">
+                    Yes! We offer flexible customization options to match your
+                    interests and preferences:
+                  </p>
+                  <div class="grid md:grid-cols-2 gap-4 mb-4">
+                    <div class="bg-blue-50 p-4 rounded-lg">
+                      <h4 class="font-medium text-blue-900 mb-2">
+                        Standard Packages
+                      </h4>
+                      <ul class="text-sm text-blue-700 space-y-1">
+                        <li>• Minor modifications included</li>
+                        <li>• Add or remove activities</li>
+                        <li>• Adjust accommodation level</li>
+                        <li>• Extend or shorten duration</li>
+                      </ul>
+                    </div>
+                    <div class="bg-orange-50 p-4 rounded-lg">
+                      <h4 class="font-medium text-orange-900 mb-2">
+                        Custom Tours
+                      </h4>
+                      <ul class="text-sm text-orange-700 space-y-1">
+                        <li>• Fully personalized itinerary</li>
+                        <li>• Choose your own destinations</li>
+                        <li>• Special interest focus</li>
+                        <li>• Private guide options</li>
+                      </ul>
+                    </div>
+                  </div>
+                  <div class="bg-gray-50 p-4 rounded-lg">
+                    <h4 class="font-medium text-gray-900 mb-2">
+                      Popular Customizations:
+                    </h4>
+                    <div class="flex flex-wrap gap-2 text-sm">
+                      <span class="bg-blue-200 text-blue-800 px-2 py-1 rounded"
+                        >Photography tours</span
+                      >
+                      <span
+                        class="bg-green-200 text-green-800 px-2 py-1 rounded"
+                        >Culinary experiences</span
+                      >
+                      <span
+                        class="bg-purple-200 text-purple-800 px-2 py-1 rounded"
+                        >Art & museums</span
+                      >
+                      <span
+                        class="bg-orange-200 text-orange-800 px-2 py-1 rounded"
+                        >Adventure activities</span
+                      >
+                      <span class="bg-red-200 text-red-800 px-2 py-1 rounded"
+                        >Family-friendly</span
+                      >
+                    </div>
+                  </div>
+                  <p class="mt-4 text-sm text-gray-500">
+                    Contact us to discuss your specific interests - our travel
+                    experts will create the perfect itinerary for you!
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- No Results Message -->
+          <div id="no-results" class="hidden text-center py-12">
+            <i class="fas fa-search text-gray-400 text-4xl mb-4"></i>
+            <h3 class="text-xl font-semibold text-gray-600 mb-2">
+              No questions found
+            </h3>
+            <p class="text-gray-500">
+              Try adjusting your search terms or contact us directly for help.
+            </p>
+          </div>
+
+          <!-- Contact CTA -->
+          <div class="text-center mt-16 fade-in">
+            <div class="bg-blue-50 rounded-2xl p-8">
+              <h3 class="text-2xl font-bold text-gray-900 mb-4">
+                Still Have Questions?
+              </h3>
+              <p class="text-gray-600 mb-6">
+                Our travel experts are here to help you plan the perfect trip!
+              </p>
+              <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <button
+                  class="bg-gradient-to-r from-blue-500 to-blue-600 hover:from-orange-500 hover:to-orange-500 text-white px-8 py-3 rounded-xl transition-all duration-300 font-medium"
+                >
+                  <i class="fas fa-phone mr-2"></i>
+                  Call Us Now
+                </button>
+                <button
+                  class="border-2 border-blue-500 text-blue-500 hover:bg-blue-500 hover:text-white px-8 py-3 rounded-xl transition-all duration-300 font-medium"
+                >
+                  <i class="fas fa-envelope mr-2"></i>
+                  Send Message
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact Section -->
+      <section
+        id="contact"
+        class="py-20 bg-gradient-to-br from-gray-50 via-blue-50 to-orange-50"
+      >
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center mb-16 fade-in">
+            <span
+              class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm font-medium"
+              >Get In Touch</span
+            >
+            <h2 class="text-4xl font-bold text-gray-900 mb-4 mt-4">
+              Ready to Start Your Adventure?
+            </h2>
+            <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+              Let us help you plan the perfect trip. Our travel experts are here
+              to create unforgettable experiences tailored just for you.
+            </p>
+          </div>
+
+          <div class="grid lg:grid-cols-2 gap-12">
+            <!-- Contact Form -->
+            <div class="bg-white rounded-lg shadow-lg p-8 fade-in">
+              <h3 class="text-2xl font-bold text-gray-900 mb-6">
+                Plan Your Trip
+              </h3>
+
+              <form id="contact-form" class="space-y-6">
+                <div class="grid sm:grid-cols-2 gap-4">
+                  <div>
+                    <label class="block text-sm text-gray-700 mb-2 font-medium"
+                      >First Name</label
+                    >
+                    <input
+                      type="text"
+                      name="firstName"
+                      placeholder="Your first name"
+                      class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                    />
+                  </div>
+                  <div>
+                    <label class="block text-sm text-gray-700 mb-2 font-medium"
+                      >Last Name</label
+                    >
+                    <input
+                      type="text"
+                      name="lastName"
+                      placeholder="Your last name"
+                      class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label class="block text-sm text-gray-700 mb-2 font-medium"
+                    >Email</label
+                  >
+                  <input
+                    type="email"
+                    name="email"
+                    placeholder="your.email@example.com"
+                    class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                  />
+                </div>
+
+                <div>
+                  <label class="block text-sm text-gray-700 mb-2 font-medium"
+                    >Phone Number</label
+                  >
+                  <input
+                    type="tel"
+                    name="phone"
+                    placeholder="+34 612 345 678"
+                    class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                  />
+                </div>
+
+                <div class="grid sm:grid-cols-2 gap-4">
+                  <div>
+                    <label class="block text-sm text-gray-700 mb-2 font-medium"
+                      >Destination</label
+                    >
+                    <input
+                      type="text"
+                      name="destination"
+                      placeholder="Where do you want to go?"
+                      class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                    />
+                  </div>
+                  <div>
+                    <label class="block text-sm text-gray-700 mb-2 font-medium"
+                      >Travel Date</label
+                    >
+                    <input
+                      type="date"
+                      name="travelDate"
+                      class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label class="block text-sm text-gray-700 mb-2 font-medium"
+                    >Tell us about your dream trip</label
+                  >
+                  <textarea
+                    name="message"
+                    rows="4"
+                    placeholder="What kind of experience are you looking for? Any special requirements or preferences?"
+                    class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                  ></textarea>
+                </div>
+
+                <button
+                  type="submit"
+                  class="w-full bg-gradient-to-r from-blue-900 to-blue-900 hover:from-orange-600 hover:to-orange-600 text-white py-3 rounded-lg transition-all duration-300 font-medium text-lg"
+                >
+                  <i class="fas fa-paper-plane mr-2"></i>
+                  Send Inquiry
+                </button>
+              </form>
+            </div>
+
+            <!-- Contact Info -->
+            <div class="space-y-8 fade-in">
+              <div class="relative h-64 rounded-lg overflow-hidden">
+                <img
+                  src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=600&h=400&fit=crop&crop=entropy&auto=format"
+                  alt="Travel consultation"
+                  class="w-full h-full object-cover"
+                />
+                <div
+                  class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"
+                ></div>
+                <div class="absolute bottom-4 left-4 text-white">
+                  <h3 class="text-xl font-bold">Let's Plan Together</h3>
+                  <p class="text-sm text-gray-200">
+                    Free consultation with our travel experts
+                  </p>
+                </div>
+              </div>
+
+              <div class="space-y-6">
+                <div class="flex items-start space-x-4">
+                  <div
+                    class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center flex-shrink-0"
+                  >
+                    <i class="fas fa-phone text-blue-600"></i>
+                  </div>
+                  <div>
+                    <h4 class="font-semibold text-gray-900 mb-1">Call Us</h4>
+                    <p class="text-gray-600">+34 91 123 4567</p>
+                    <p class="text-sm text-gray-500">
+                      Available 24/7 for emergencies
+                    </p>
+                  </div>
+                </div>
+
+                <div class="flex items-start space-x-4">
+                  <div
+                    class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center flex-shrink-0"
+                  >
+                    <i class="fas fa-envelope text-blue-600"></i>
+                  </div>
+                  <div>
+                    <h4 class="font-semibold text-gray-900 mb-1">Email Us</h4>
+                    <p class="text-gray-600">hello@holidaylandia.es</p>
+                    <p class="text-sm text-gray-500">
+                      We'll respond within 24 hours
+                    </p>
+                  </div>
+                </div>
+
+                <div class="flex items-start space-x-4">
+                  <div
+                    class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center flex-shrink-0"
+                  >
+                    <i class="fas fa-map-marker-alt text-blue-600"></i>
+                  </div>
+                  <div>
+                    <h4 class="font-semibold text-gray-900 mb-1">Visit Us</h4>
+                    <p class="text-gray-600">
+                      Calle Gran Vía 123, Madrid 28013, Spain
+                    </p>
+                    <p class="text-sm text-gray-500">
+                      Mon-Fri: 9AM-6PM, Sat: 10AM-4PM
+                    </p>
+                  </div>
+                </div>
+
+                <div class="flex items-start space-x-4">
+                  <div
+                    class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center flex-shrink-0"
+                  >
+                    <i class="fas fa-clock text-blue-600"></i>
+                  </div>
+                  <div>
+                    <h4 class="font-semibold text-gray-900 mb-1">
+                      Business Hours
+                    </h4>
+                    <p class="text-gray-600">
+                      Monday - Friday: 9:00 AM - 6:00 PM
+                    </p>
+                    <p class="text-gray-600">Saturday: 10:00 AM - 4:00 PM</p>
+                    <p class="text-sm text-gray-500">Sunday: Closed</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+          <!-- Company Info -->
+          <div>
+            <div class="flex items-center">
+              <span class="ml-2 text-xl">
+                <span class="text-orange-500 font-normal">HOLIDAY</span
+                ><span class="text-blue-500 font-bold">LANDIA</span>
+              </span>
+            </div>
+            <p class="text-gray-400 mb-6">
+              Spain's premier travel company offering unforgettable journeys
+              from the Mediterranean to Turkey's stunning coast. Navigate your
+              next adventure with our expert guides and personalized
+              experiences.
+            </p>
+            <div class="flex space-x-4">
+              <i
+                class="fab fa-facebook text-gray-400 hover:text-blue-400 cursor-pointer transition-colors"
+              ></i>
+              <i
+                class="fab fa-instagram text-gray-400 hover:text-orange-400 cursor-pointer transition-colors"
+              ></i>
+              <i
+                class="fab fa-twitter text-gray-400 hover:text-blue-400 cursor-pointer transition-colors"
+              ></i>
+              <i
+                class="fab fa-youtube text-gray-400 hover:text-red-400 cursor-pointer transition-colors"
+              ></i>
+            </div>
+          </div>
+
+          <!-- Quick Links -->
+          <div>
+            <h3 class="text-lg font-semibold mb-4">Quick Links</h3>
+            <ul class="space-y-2">
+              <li>
+                <a
+                  href="index.html"
+                  class="text-gray-400 hover:text-orange-400 transition-colors"
+                  >Home</a
+                >
+              </li>
+              <li>
+                <a
+                  href="destinations.html"
+                  class="text-gray-400 hover:text-orange-400 transition-colors"
+                  >Destinations</a
+                >
+              </li>
+              <li>
+                <a
+                  href="tours.html"
+                  class="text-gray-400 hover:text-orange-400 transition-colors"
+                  >Tours</a
+                >
+              </li>
+              <li>
+                <a
+                  href="about.html"
+                  class="text-gray-400 hover:text-orange-400 transition-colors"
+                  >About Us</a
+                >
+              </li>
+
+              <li>
+                <a
+                  href="contact.html"
+                  class="text-gray-400 hover:text-orange-400 transition-colors"
+                  >Contact</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <!-- Services -->
+          <div>
+            <h3 class="text-lg font-semibold mb-4">Tour Categories</h3>
+            <ul class="space-y-2">
+              <li>
+                <a
+                  href="tours.html"
+                  class="text-gray-400 hover:text-orange-400 transition-colors"
+                  >Cultural Tours</a
+                >
+              </li>
+              <li>
+                <a
+                  href="tours.html"
+                  class="text-gray-400 hover:text-orange-400 transition-colors"
+                  >Beach Holidays</a
+                >
+              </li>
+              <li>
+                <a
+                  href="tours.html"
+                  class="text-gray-400 hover:text-orange-400 transition-colors"
+                  >Adventure Packages</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-gray-400 hover:text-orange-400 transition-colors"
+                  >Custom Itineraries</a
+                >
+              </li>
+              <li>
+                <a
+                  href="contact.html"
+                  class="text-gray-400 hover:text-orange-400 transition-colors"
+                  >24/7 Support</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <!-- Contact Info -->
+          <div>
+            <h3 class="text-lg font-semibold mb-4">Contact Info</h3>
+            <div class="space-y-4">
+              <div class="flex items-center">
+                <i class="fas fa-phone text-blue-400 mr-3"></i>
+                <span class="text-gray-400">+34 91 123 4567</span>
+              </div>
+              <div class="flex items-center">
+                <i class="fas fa-envelope text-orange-400 mr-3"></i>
+                <span class="text-gray-400">hello@holidaylandia.es</span>
+              </div>
+              <div class="flex items-start">
+                <i class="fas fa-map-marker-alt text-green-400 mr-3 mt-1"></i>
+                <span class="text-gray-400"
+                  >Calle Gran Vía 123<br />Madrid 28013, Spain</span
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="border-t border-gray-800 mt-12 pt-8">
+          <div class="flex flex-col md:flex-row justify-between items-center">
+            <p class="text-gray-400 text-sm">
+              © 2025 Holidaylandia. All rights reserved.
+            </p>
+            <div class="flex space-x-6 mt-4 md:mt-0">
+              <a
+                href="#"
+                class="text-gray-400 hover:text-orange-400 text-sm transition-colors"
+                >Privacy Policy</a
+              >
+              <a
+                href="#"
+                class="text-gray-400 hover:text-orange-400 text-sm transition-colors"
+                >Terms of Service</a
+              >
+              <a
+                href="#"
+                class="text-gray-400 hover:text-orange-400 text-sm transition-colors"
+                >Cookie Policy</a
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Destination Detail Modal -->
+    <div id="destination-modal" class="modal">
+      <div class="modal-content w-full max-w-4xl mx-4">
+        <div id="modal-content-body" class="p-8">
+          <!-- Content will be populated by JavaScript -->
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Destination data for modals
+
+      // Mobile menu toggle
+      const mobileMenuToggle = document.getElementById("mobile-menu-toggle");
+      const mobileMenu = document.getElementById("mobile-menu");
+      const menuIcon = document.getElementById("menu-icon");
+
+      mobileMenuToggle.addEventListener("click", function () {
+        mobileMenu.classList.toggle("hidden");
+        if (mobileMenu.classList.contains("hidden")) {
+          menuIcon.className = "fas fa-bars text-xl";
+        } else {
+          menuIcon.className = "fas fa-times text-xl";
+        }
+      });
+
+      // Close mobile menu when clicking on links
+      const mobileLinks = document.querySelectorAll(".mobile-link");
+      mobileLinks.forEach((link) => {
+        link.addEventListener("click", function () {
+          mobileMenu.classList.add("hidden");
+          menuIcon.className = "fas fa-bars text-xl";
+        });
+      });
+
+      // Smooth scrolling for navigation links
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener("click", function (e) {
+          e.preventDefault();
+          const target = document.querySelector(this.getAttribute("href"));
+          if (target) {
+            const offsetTop = target.offsetTop - 80; // Account for fixed header
+            window.scrollTo({
+              top: offsetTop,
+              behavior: "smooth",
+            });
+          }
+        });
+      });
+
+      // Filter functionality
+      const filterButtons = document.querySelectorAll(".filter-btn");
+      const destinationCards = document.querySelectorAll(".destination-card");
+
+      filterButtons.forEach((btn) => {
+        btn.addEventListener("click", function () {
+          // Remove active class from all buttons
+          filterButtons.forEach((b) => b.classList.remove("active"));
+          // Add active class to clicked button
+          this.classList.add("active");
+
+          const filter = this.getAttribute("data-filter");
+
+          destinationCards.forEach((card) => {
+            if (
+              filter === "all" ||
+              card.getAttribute("data-category") === filter
+            ) {
+              card.style.display = "block";
+              setTimeout(() => {
+                card.style.opacity = "1";
+                card.style.transform = "translateY(0)";
+              }, 100);
+            } else {
+              card.style.opacity = "0";
+              card.style.transform = "translateY(20px)";
+              setTimeout(() => {
+                card.style.display = "none";
+              }, 300);
+            }
+          });
+        });
+      });
+
+      // Image gallery navigation
+      document.querySelectorAll(".gallery-nav").forEach((btn) => {
+        btn.addEventListener("click", function (e) {
+          e.stopPropagation();
+          const container = this.closest(".gallery-container");
+          const images = container.querySelectorAll(".gallery-image");
+          const currentImage = container.querySelector(".gallery-image.active");
+          const currentIndex = Array.from(images).indexOf(currentImage);
+          const direction = this.getAttribute("data-direction");
+
+          let nextIndex;
+          if (direction === "next") {
+            nextIndex = (currentIndex + 1) % images.length;
+          } else {
+            nextIndex =
+              currentIndex === 0 ? images.length - 1 : currentIndex - 1;
+          }
+
+          currentImage.classList.remove("active");
+          currentImage.classList.add("hidden");
+          images[nextIndex].classList.remove("hidden");
+          images[nextIndex].classList.add("active");
+        });
+      });
+
+      // Destination detail modal
+
+      // FAQ Accordion functionality
+      const faqQuestions = document.querySelectorAll(".faq-question");
+      const faqAnswers = document.querySelectorAll(".faq-answer");
+
+      faqQuestions.forEach((question) => {
+        question.addEventListener("click", function () {
+          const faqId = this.getAttribute("data-faq");
+          const answer = document.querySelector(`[data-answer="${faqId}"]`);
+          const icon = this.querySelector(".faq-icon");
+
+          // Check if this FAQ is already open
+          const isOpen = answer.classList.contains("active");
+
+          // Close all FAQs
+          faqQuestions.forEach((q) => {
+            q.classList.remove("active");
+            q.querySelector(".faq-icon").classList.remove("rotate");
+          });
+          faqAnswers.forEach((a) => a.classList.remove("active"));
+
+          // If it wasn't open, open it
+          if (!isOpen) {
+            this.classList.add("active");
+            answer.classList.add("active");
+            icon.classList.add("rotate");
+          }
+        });
+      });
+
+      // FAQ Search functionality
+      const faqSearch = document.getElementById("faq-search");
+      const faqContainer = document.getElementById("faq-container");
+      const noResults = document.getElementById("no-results");
+
+      faqSearch.addEventListener("input", function () {
+        const searchTerm = this.value.toLowerCase();
+        const faqItems = document.querySelectorAll(".faq-item");
+        let visibleCount = 0;
+
+        faqItems.forEach((item) => {
+          const question = item
+            .querySelector(".faq-question h3")
+            .textContent.toLowerCase();
+          const answer = item
+            .querySelector(".faq-answer")
+            .textContent.toLowerCase();
+
+          if (question.includes(searchTerm) || answer.includes(searchTerm)) {
+            item.style.display = "block";
+            visibleCount++;
+          } else {
+            item.style.display = "none";
+          }
+        });
+
+        // Show/hide no results message
+        if (visibleCount === 0 && searchTerm !== "") {
+          noResults.classList.remove("hidden");
+        } else {
+          noResults.classList.add("hidden");
+        }
+      });
+
+      // Form submission
+      const contactForm = document.getElementById("contact-form");
+      contactForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+
+        // Get form data
+        const formData = new FormData(contactForm);
+        const data = {};
+        for (let [key, value] of formData.entries()) {
+          data[key] = value;
+        }
+
+        // Simple validation
+        if (!data.firstName || !data.lastName || !data.email || !data.phone) {
+          alert("Please fill in all required fields.");
+          return;
+        }
+
+        // Simulate form submission
+        alert(
+          "Thank you for your inquiry! We will contact you within 24 hours to help plan your perfect adventure with Holidaylandia."
+        );
+        contactForm.reset();
+      });
+
+      // Intersection Observer for fade-in animations
+      const observerOptions = {
+        threshold: 0.1,
+        rootMargin: "0px 0px -50px 0px",
+      };
+
+      const observer = new IntersectionObserver(function (entries) {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+          }
+        });
+      }, observerOptions);
+
+      // Observe all elements with fade-in class
+      document.querySelectorAll(".fade-in").forEach((el) => {
+        observer.observe(el);
+      });
+
+      // Add some scroll-triggered animations
+      window.addEventListener("scroll", function () {
+        const navbar = document.querySelector("nav");
+        if (window.scrollY > 100) {
+          navbar.classList.add("shadow-lg");
+        } else {
+          navbar.classList.remove("shadow-lg");
+        }
+      });
+
+      // Parallax effect for hero background (optional - can be removed for better performance on mobile)
+      window.addEventListener("scroll", function () {
+        const scrolled = window.pageYOffset;
+        const hero = document.querySelector(".hero-bg");
+        if (hero && window.innerWidth > 768) {
+          hero.style.transform = `translateY(${scrolled * 0.3}px)`;
+        }
+      });
+    </script>
+  </body>
+</html>

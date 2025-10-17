@@ -1,0 +1,1003 @@
+<!-- Featured Destinations Section -->
+<section
+  id="destinations"
+  class="py-20 bg-gradient-to-br from-gray-50 via-blue-50 to-orange-50"
+>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-16 fade-in">
+      <span
+        class="bg-gradient-to-r from-blue-500 to-orange-500 text-white px-4 py-2 rounded-full text-sm font-medium"
+      >
+        Featured Destinations
+      </span>
+      <h2 class="text-4xl md:text-5xl font-bold text-gray-900 mb-4 mt-6">
+        Discover Amazing
+        <span
+          class="block bg-gradient-to-r from-blue-600 to-orange-600 bg-clip-text text-transparent"
+        >
+          Travel Experiences
+        </span>
+      </h2>
+      <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+        From sun-soaked beaches to cultural wonders, explore our handpicked
+        destinations that promise unforgettable memories and life-changing
+        experiences.
+      </p>
+    </div>
+
+    <!-- Filter Buttons -->
+    <div class="flex flex-wrap justify-center gap-4 mb-12 fade-in">
+      <button
+        class="filter-btn active px-6 py-3 rounded-full bg-white text-gray-700 font-medium transition-all duration-300 shadow-md hover:shadow-lg"
+        data-filter="all"
+      >
+        <i class="fas fa-globe mr-2"></i>
+        All Destinations
+      </button>
+      <button
+        class="filter-btn px-6 py-3 rounded-full bg-white text-gray-700 font-medium transition-all duration-300 shadow-md hover:shadow-lg"
+        data-filter="beach"
+      >
+        <i class="fas fa-umbrella-beach mr-2"></i>
+        Beach & Islands
+      </button>
+      <button
+        class="filter-btn px-6 py-3 rounded-full bg-white text-gray-700 font-medium transition-all duration-300 shadow-md hover:shadow-lg"
+        data-filter="culture"
+      >
+        <i class="fas fa-landmark mr-2"></i>
+        Culture & History
+      </button>
+      <button
+        class="filter-btn px-6 py-3 rounded-full bg-white text-gray-700 font-medium transition-all duration-300 shadow-md hover:shadow-lg"
+        data-filter="adventure"
+      >
+        <i class="fas fa-mountain mr-2"></i>
+        Adventure & Nature
+      </button>
+    </div>
+
+    <!-- Destinations Grid -->
+    <div
+      class="grid md:grid-cols-2 lg:grid-cols-3 gap-8"
+      id="destinations-grid"
+    >
+      <!-- Barcelona -->
+      <div
+        class="destination-card bg-white rounded-3xl overflow-hidden shadow-xl card-hover fade-in"
+        data-category="culture"
+      >
+        <div class="gallery-container relative h-64">
+          <div class="gallery-images">
+            <img
+              src="https://images.unsplash.com/photo-1511527661048-7fe73d85e9a4?w=800&h=600&fit=crop&crop=entropy&auto=format"
+              alt="Barcelona"
+              class="w-full h-64 object-cover image-hover gallery-image active"
+            />
+            <img
+              src="https://images.unsplash.com/photo-1583422409516-2895a77efded?w=800&h=600&fit=crop&crop=entropy&auto=format"
+              alt="Barcelona Sagrada Familia"
+              class="w-full h-64 object-cover image-hover gallery-image hidden"
+            />
+            <img
+              src="https://images.unsplash.com/photo-1539650116574-75c0c6d73f6e?w=800&h=600&fit=crop&crop=entropy&auto=format"
+              alt="Barcelona Park Guell"
+              class="w-full h-64 object-cover image-hover gallery-image hidden"
+            />
+          </div>
+          <button class="gallery-nav prev" data-direction="prev">
+            <i class="fas fa-chevron-left"></i>
+          </button>
+          <button class="gallery-nav next" data-direction="next">
+            <i class="fas fa-chevron-right"></i>
+          </button>
+          <div class="absolute top-4 left-4">
+            <span class="destination-category category-culture">Culture</span>
+          </div>
+          <div class="absolute top-4 right-4">
+            <span class="price-tag">From €299</span>
+          </div>
+          <div class="absolute bottom-4 right-4">
+            <div class="flex rating-stars">
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <span class="ml-1 text-white font-medium">4.8</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="p-8">
+          <h3 class="text-2xl font-bold text-gray-900 mb-3">
+            Barcelona, Spain
+          </h3>
+          <p class="text-gray-600 mb-4 leading-relaxed">
+            Experience the architectural wonders of Gaudí and vibrant Catalan
+            culture in this Mediterranean jewel.
+          </p>
+
+          <div class="flex items-center gap-6 text-sm text-gray-500 mb-6">
+            <div class="flex items-center">
+              <i class="far fa-clock mr-2 text-blue-500"></i>
+              <span>3-7 days</span>
+            </div>
+            <div class="flex items-center">
+              <i class="fas fa-users mr-2 text-orange-500"></i>
+              <span>12 tours</span>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-2 mb-6">
+            <span class="highlight-tag">Sagrada Familia</span>
+            <span class="highlight-tag">Gothic Quarter</span>
+            <span class="highlight-tag">Park Güell</span>
+          </div>
+
+          <div class="flex gap-3">
+            <button
+              class="flex-1 bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white py-3 rounded-xl transition-all duration-300 font-medium destination-btn"
+              data-destination="barcelona"
+            >
+              <i class="fas fa-eye mr-2"></i>
+              View Details
+            </button>
+            <button
+              class="flex-1 border-2 border-blue-500 text-blue-500 hover:bg-blue-500 hover:text-white py-3 rounded-xl transition-all duration-300 font-medium"
+            >
+              <i class="fas fa-heart mr-2"></i>
+              Save
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Antalya -->
+      <div
+        class="destination-card bg-white rounded-3xl overflow-hidden shadow-xl card-hover fade-in"
+        data-category="beach"
+      >
+        <div class="gallery-container relative h-64">
+          <div class="gallery-images">
+            <img
+              src="https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?w=800&h=600&fit=crop&crop=entropy&auto=format"
+              alt="Antalya"
+              class="w-full h-64 object-cover image-hover gallery-image active"
+            />
+            <img
+              src="https://images.unsplash.com/photo-1508739773434-c26b3d09e071?w=800&h=600&fit=crop&crop=entropy&auto=format"
+              alt="Antalya Beach"
+              class="w-full h-64 object-cover image-hover gallery-image hidden"
+            />
+            <img
+              src="https://images.unsplash.com/photo-1551698618-1dfe5d97d256?w=800&h=600&fit=crop&crop=entropy&auto=format"
+              alt="Antalya Old Town"
+              class="w-full h-64 object-cover image-hover gallery-image hidden"
+            />
+          </div>
+          <button class="gallery-nav prev" data-direction="prev">
+            <i class="fas fa-chevron-left"></i>
+          </button>
+          <button class="gallery-nav next" data-direction="next">
+            <i class="fas fa-chevron-right"></i>
+          </button>
+          <div class="absolute top-4 left-4">
+            <span class="destination-category category-beach">Beach</span>
+          </div>
+          <div class="absolute top-4 right-4">
+            <span class="price-tag">From €399</span>
+          </div>
+          <div class="absolute bottom-4 right-4">
+            <div class="flex rating-stars">
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <span class="ml-1 text-white font-medium">4.7</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="p-8">
+          <h3 class="text-2xl font-bold text-gray-900 mb-3">Antalya, Turkey</h3>
+          <p class="text-gray-600 mb-4 leading-relaxed">
+            Turkey's Mediterranean paradise with ancient ruins, turquoise
+            waters, and luxury resorts.
+          </p>
+
+          <div class="flex items-center gap-6 text-sm text-gray-500 mb-6">
+            <div class="flex items-center">
+              <i class="far fa-clock mr-2 text-blue-500"></i>
+              <span>5-10 days</span>
+            </div>
+            <div class="flex items-center">
+              <i class="fas fa-users mr-2 text-orange-500"></i>
+              <span>20 tours</span>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-2 mb-6">
+            <span class="highlight-tag">Kaleiçi Old Town</span>
+            <span class="highlight-tag">Düden Falls</span>
+            <span class="highlight-tag">Beaches</span>
+          </div>
+
+          <div class="flex gap-3">
+            <button
+              class="flex-1 bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white py-3 rounded-xl transition-all duration-300 font-medium destination-btn"
+              data-destination="antalya"
+            >
+              <i class="fas fa-eye mr-2"></i>
+              View Details
+            </button>
+            <button
+              class="flex-1 border-2 border-blue-500 text-blue-500 hover:bg-blue-500 hover:text-white py-3 rounded-xl transition-all duration-300 font-medium"
+            >
+              <i class="fas fa-heart mr-2"></i>
+              Save
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Madrid -->
+      <div
+        class="destination-card bg-white rounded-3xl overflow-hidden shadow-xl card-hover fade-in"
+        data-category="culture"
+      >
+        <div class="gallery-container relative h-64">
+          <div class="gallery-images">
+            <img
+              src="https://images.unsplash.com/photo-1539037116277-4db20889f2d4?w=800&h=600&fit=crop&crop=entropy&auto=format"
+              alt="Madrid"
+              class="w-full h-64 object-cover image-hover gallery-image active"
+            />
+            <img
+              src="https://images.unsplash.com/photo-1543783207-ec64e4d95325?w=800&h=600&fit=crop&crop=entropy&auto=format"
+              alt="Madrid Royal Palace"
+              class="w-full h-64 object-cover image-hover gallery-image hidden"
+            />
+            <img
+              src="https://images.unsplash.com/photo-1558642891-54be180ea339?w=800&h=600&fit=crop&crop=entropy&auto=format"
+              alt="Madrid Retiro Park"
+              class="w-full h-64 object-cover image-hover gallery-image hidden"
+            />
+          </div>
+          <button class="gallery-nav prev" data-direction="prev">
+            <i class="fas fa-chevron-left"></i>
+          </button>
+          <button class="gallery-nav next" data-direction="next">
+            <i class="fas fa-chevron-right"></i>
+          </button>
+          <div class="absolute top-4 left-4">
+            <span class="destination-category category-culture">Culture</span>
+          </div>
+          <div class="absolute top-4 right-4">
+            <span class="price-tag">From €249</span>
+          </div>
+          <div class="absolute bottom-4 right-4">
+            <div class="flex rating-stars">
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <span class="ml-1 text-white font-medium">4.7</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="p-8">
+          <h3 class="text-2xl font-bold text-gray-900 mb-3">Madrid, Spain</h3>
+          <p class="text-gray-600 mb-4 leading-relaxed">
+            Discover the royal heritage, world-class museums, and lively tapas
+            culture of Spain's capital.
+          </p>
+
+          <div class="flex items-center gap-6 text-sm text-gray-500 mb-6">
+            <div class="flex items-center">
+              <i class="far fa-clock mr-2 text-blue-500"></i>
+              <span>2-6 days</span>
+            </div>
+            <div class="flex items-center">
+              <i class="fas fa-users mr-2 text-orange-500"></i>
+              <span>15 tours</span>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-2 mb-6">
+            <span class="highlight-tag">Prado Museum</span>
+            <span class="highlight-tag">Royal Palace</span>
+            <span class="highlight-tag">Gran Vía</span>
+          </div>
+
+          <div class="flex gap-3">
+            <button
+              class="flex-1 bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white py-3 rounded-xl transition-all duration-300 font-medium destination-btn"
+              data-destination="madrid"
+            >
+              <i class="fas fa-eye mr-2"></i>
+              View Details
+            </button>
+            <button
+              class="flex-1 border-2 border-blue-500 text-blue-500 hover:bg-blue-500 hover:text-white py-3 rounded-xl transition-all duration-300 font-medium"
+            >
+              <i class="fas fa-heart mr-2"></i>
+              Save
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mallorca -->
+      <div
+        class="destination-card bg-white rounded-3xl overflow-hidden shadow-xl card-hover fade-in"
+        data-category="beach"
+      >
+        <div class="gallery-container relative h-64">
+          <div class="gallery-images">
+            <img
+              src="https://images.unsplash.com/photo-1534329539061-64caeb388c42?w=800&h=600&fit=crop&crop=entropy&auto=format"
+              alt="Mallorca"
+              class="w-full h-64 object-cover image-hover gallery-image active"
+            />
+            <img
+              src="https://images.unsplash.com/photo-1600298881974-6be191ceeda1?w=800&h=600&fit=crop&crop=entropy&auto=format"
+              alt="Mallorca Beach"
+              class="w-full h-64 object-cover image-hover gallery-image hidden"
+            />
+            <img
+              src="https://images.unsplash.com/photo-1571115764595-644a1f56a55c?w=800&h=600&fit=crop&crop=entropy&auto=format"
+              alt="Mallorca Village"
+              class="w-full h-64 object-cover image-hover gallery-image hidden"
+            />
+          </div>
+          <button class="gallery-nav prev" data-direction="prev">
+            <i class="fas fa-chevron-left"></i>
+          </button>
+          <button class="gallery-nav next" data-direction="next">
+            <i class="fas fa-chevron-right"></i>
+          </button>
+          <div class="absolute top-4 left-4">
+            <span class="destination-category category-beach">Beach</span>
+          </div>
+          <div class="absolute top-4 right-4">
+            <span class="price-tag">From €349</span>
+          </div>
+          <div class="absolute bottom-4 right-4">
+            <div class="flex rating-stars">
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <span class="ml-1 text-white font-medium">4.6</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="p-8">
+          <h3 class="text-2xl font-bold text-gray-900 mb-3">Mallorca, Spain</h3>
+          <p class="text-gray-600 mb-4 leading-relaxed">
+            Balearic paradise offering pristine beaches, charming villages, and
+            Mediterranean luxury.
+          </p>
+
+          <div class="flex items-center gap-6 text-sm text-gray-500 mb-6">
+            <div class="flex items-center">
+              <i class="far fa-clock mr-2 text-blue-500"></i>
+              <span>4-8 days</span>
+            </div>
+            <div class="flex items-center">
+              <i class="fas fa-users mr-2 text-orange-500"></i>
+              <span>18 tours</span>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-2 mb-6">
+            <span class="highlight-tag">Palma Cathedral</span>
+            <span class="highlight-tag">Cala Millor</span>
+            <span class="highlight-tag">Villages</span>
+          </div>
+
+          <div class="flex gap-3">
+            <button
+              class="flex-1 bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white py-3 rounded-xl transition-all duration-300 font-medium destination-btn"
+              data-destination="mallorca"
+            >
+              <i class="fas fa-eye mr-2"></i>
+              View Details
+            </button>
+            <button
+              class="flex-1 border-2 border-blue-500 text-blue-500 hover:bg-blue-500 hover:text-white py-3 rounded-xl transition-all duration-300 font-medium"
+            >
+              <i class="fas fa-heart mr-2"></i>
+              Save
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Seville -->
+      <div
+        class="destination-card bg-white rounded-3xl overflow-hidden shadow-xl card-hover fade-in"
+        data-category="culture"
+      >
+        <div class="gallery-container relative h-64">
+          <div class="gallery-images">
+            <img
+              src="https://images.unsplash.com/photo-1558784687-d17c5ce61915?w=800&h=600&fit=crop&crop=entropy&auto=format"
+              alt="Seville"
+              class="w-full h-64 object-cover image-hover gallery-image active"
+            />
+            <img
+              src="https://images.unsplash.com/photo-1555993539-1732b0258217?w=800&h=600&fit=crop&crop=entropy&auto=format"
+              alt="Seville Cathedral"
+              class="w-full h-64 object-cover image-hover gallery-image hidden"
+            />
+            <img
+              src="https://images.unsplash.com/photo-1593113598332-cd288d649433?w=800&h=600&fit=crop&crop=entropy&auto=format"
+              alt="Seville Alcazar"
+              class="w-full h-64 object-cover image-hover gallery-image hidden"
+            />
+          </div>
+          <button class="gallery-nav prev" data-direction="prev">
+            <i class="fas fa-chevron-left"></i>
+          </button>
+          <button class="gallery-nav next" data-direction="next">
+            <i class="fas fa-chevron-right"></i>
+          </button>
+          <div class="absolute top-4 left-4">
+            <span class="destination-category category-culture">Culture</span>
+          </div>
+          <div class="absolute top-4 right-4">
+            <span class="price-tag">From €229</span>
+          </div>
+          <div class="absolute bottom-4 right-4">
+            <div class="flex rating-stars">
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <span class="ml-1 text-white font-medium">4.9</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="p-8">
+          <h3 class="text-2xl font-bold text-gray-900 mb-3">Seville, Spain</h3>
+          <p class="text-gray-600 mb-4 leading-relaxed">
+            Immerse yourself in flamenco rhythms and Moorish architecture in
+            Andalusia's cultural heart.
+          </p>
+
+          <div class="flex items-center gap-6 text-sm text-gray-500 mb-6">
+            <div class="flex items-center">
+              <i class="far fa-clock mr-2 text-blue-500"></i>
+              <span>2-5 days</span>
+            </div>
+            <div class="flex items-center">
+              <i class="fas fa-users mr-2 text-orange-500"></i>
+              <span>10 tours</span>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-2 mb-6">
+            <span class="highlight-tag">Alcázar Palace</span>
+            <span class="highlight-tag">Cathedral</span>
+            <span class="highlight-tag">Flamenco</span>
+          </div>
+
+          <div class="flex gap-3">
+            <button
+              class="flex-1 bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white py-3 rounded-xl transition-all duration-300 font-medium destination-btn"
+              data-destination="seville"
+            >
+              <i class="fas fa-eye mr-2"></i>
+              View Details
+            </button>
+            <button
+              class="flex-1 border-2 border-blue-500 text-blue-500 hover:bg-blue-500 hover:text-white py-3 rounded-xl transition-all duration-300 font-medium"
+            >
+              <i class="fas fa-heart mr-2"></i>
+              Save
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Granada -->
+      <div
+        class="destination-card bg-white rounded-3xl overflow-hidden shadow-xl card-hover fade-in"
+        data-category="adventure"
+      >
+        <div class="gallery-container relative h-64">
+          <div class="gallery-images">
+            <img
+              src="https://images.unsplash.com/photo-1558436914-2b2fdeca69ea?w=800&h=600&fit=crop&crop=entropy&auto=format"
+              alt="Granada"
+              class="w-full h-64 object-cover image-hover gallery-image active"
+            />
+            <img
+              src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=800&h=600&fit=crop&crop=entropy&auto=format"
+              alt="Granada Alhambra"
+              class="w-full h-64 object-cover image-hover gallery-image hidden"
+            />
+            <img
+              src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&h=600&fit=crop&crop=entropy&auto=format"
+              alt="Granada Sierra Nevada"
+              class="w-full h-64 object-cover image-hover gallery-image hidden"
+            />
+          </div>
+          <button class="gallery-nav prev" data-direction="prev">
+            <i class="fas fa-chevron-left"></i>
+          </button>
+          <button class="gallery-nav next" data-direction="next">
+            <i class="fas fa-chevron-right"></i>
+          </button>
+          <div class="absolute top-4 left-4">
+            <span class="destination-category category-adventure"
+              >Adventure</span
+            >
+          </div>
+          <div class="absolute top-4 right-4">
+            <span class="price-tag">From €269</span>
+          </div>
+          <div class="absolute bottom-4 right-4">
+            <div class="flex rating-stars">
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <span class="ml-1 text-white font-medium">4.8</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="p-8">
+          <h3 class="text-2xl font-bold text-gray-900 mb-3">Granada, Spain</h3>
+          <p class="text-gray-600 mb-4 leading-relaxed">
+            Marvel at the breathtaking Alhambra and experience the charm of
+            historic Andalusia.
+          </p>
+
+          <div class="flex items-center gap-6 text-sm text-gray-500 mb-6">
+            <div class="flex items-center">
+              <i class="far fa-clock mr-2 text-blue-500"></i>
+              <span>2-4 days</span>
+            </div>
+            <div class="flex items-center">
+              <i class="fas fa-users mr-2 text-orange-500"></i>
+              <span>6 tours</span>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-2 mb-6">
+            <span class="highlight-tag">Alhambra</span>
+            <span class="highlight-tag">Albayzín</span>
+            <span class="highlight-tag">Sierra Nevada</span>
+          </div>
+
+          <div class="flex gap-3">
+            <button
+              class="flex-1 bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white py-3 rounded-xl transition-all duration-300 font-medium destination-btn"
+              data-destination="granada"
+            >
+              <i class="fas fa-eye mr-2"></i>
+              View Details
+            </button>
+            <button
+              class="flex-1 border-2 border-blue-500 text-blue-500 hover:bg-blue-500 hover:text-white py-3 rounded-xl transition-all duration-300 font-medium"
+            >
+              <i class="fas fa-heart mr-2"></i>
+              Save
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- View All Button -->
+    <div class="text-center mt-16 fade-in">
+      <button
+        class="bg-gradient-to-r from-blue-500 to-orange-500 hover:from-blue-600 hover:to-orange-600 text-white px-12 py-4 text-lg rounded-xl transition-all duration-300 font-medium shadow-lg hover:shadow-xl"
+      >
+        <i class="fas fa-globe mr-2"></i>
+        View All Destinations
+      </button>
+    </div>
+  </div>
+</section>
+<section
+  id="home"
+  class="hero-bg relative h-screen flex items-center justify-center"
+>
+  <div class="relative z-10 text-center text-white max-w-4xl mx-auto px-4">
+    <div class="flex items-center justify-center mb-4">
+      <div class="flex">
+        <i class="fas fa-star text-yellow-400"></i>
+        <i class="fas fa-star text-yellow-400"></i>
+        <i class="fas fa-star text-yellow-400"></i>
+        <i class="fas fa-star text-yellow-400"></i>
+        <i class="fas fa-star text-yellow-400"></i>
+      </div>
+      <span class="ml-2 text-sm">Rated #1 Travel Company</span>
+    </div>
+
+    <h1 class="text-5xl md:text-7xl font-bold mb-6 leading-tight">
+      Discover Your Next
+      <span class="block text-blue-400">Adventure</span>
+    </h1>
+
+    <p class="text-xl md:text-2xl mb-8 text-gray-200 max-w-2xl mx-auto">
+      Explore breathtaking destinations, create unforgettable memories, and
+      experience the world like never before with our curated travel
+      experiences.
+    </p>
+
+    <div
+      class="flex flex-col sm:flex-row gap-4 justify-center items-center mb-12"
+    >
+      <button
+        class="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 text-lg rounded-lg transition-colors font-medium"
+      >
+        <i class="fas fa-search mr-2"></i>
+        Explore Tours
+      </button>
+      <button
+        class="border-2 border-white text-white hover:bg-white hover:text-gray-900 px-8 py-3 text-lg rounded-lg transition-colors font-medium"
+      >
+        Plan My Trip
+      </button>
+    </div>
+
+    <!-- Quick Stats -->
+    <div class="grid grid-cols-3 gap-8 max-w-md mx-auto">
+      <div>
+        <div class="text-3xl font-bold text-blue-400">150+</div>
+        <div class="text-sm text-gray-300">Destinations</div>
+      </div>
+      <div>
+        <div class="text-3xl font-bold text-blue-400">50K+</div>
+        <div class="text-sm text-gray-300">Happy Travelers</div>
+      </div>
+      <div>
+        <div class="text-3xl font-bold text-blue-400">15+</div>
+        <div class="text-sm text-gray-300">Years Experience</div>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="why-us" class="py-20 bg-gradient-to-r from-blue-50 to-orange-50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid lg:grid-cols-2 gap-12 items-center">
+      <!-- Image Side -->
+      <div class="grid grid-cols-2 gap-4 fade-in visible">
+        <div class="space-y-4">
+          <img
+            src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=400&h=500&fit=crop"
+            alt="Tropical Beach"
+            class="w-full h-48 object-cover rounded-xl shadow-lg"
+          />
+          <img
+            src="https://images.unsplash.com/photo-1543248939-0cce460f38ef?w=400&h=300&fit=crop"
+            alt="Cozy accommodation"
+            class="w-full h-32 object-cover rounded-xl shadow-md"
+          />
+        </div>
+        <div class="space-y-4 pt-8">
+          <img
+            src="https://images.unsplash.com/photo-1519821172141-b5d8b6f83c0e?w=400&h=300&fit=crop"
+            alt="Joyful travelers"
+            class="w-full h-32 object-cover rounded-xl shadow-md"
+          />
+          <img
+            src="https://images.unsplash.com/photo-1542315192-1c77b2d8b709?w=400&h=500&fit=crop"
+            alt="Sunset view"
+            class="w-full h-48 object-cover rounded-xl shadow-lg"
+          />
+        </div>
+      </div>
+
+      <!-- Text Content -->
+      <div class="fade-in visible">
+        <span
+          class="bg-orange-100 text-orange-800 px-3 py-1 rounded-full text-sm font-medium"
+        >
+          Why Choose Us
+        </span>
+        <h2 class="text-4xl font-bold text-gray-900 mb-6 mt-4">
+          Your <span class="text-orange-600">Perfect Getaway</span> Starts Here
+        </h2>
+        <p class="text-lg text-gray-600 mb-8">
+          We go beyond just travel — we design journeys. With passion,
+          precision, and a people-first mindset, our mission is to deliver
+          once-in-a-lifetime adventures with unmatched comfort and style.
+        </p>
+
+        <div class="grid sm:grid-cols-2 gap-6 mb-8">
+          <div class="flex items-start space-x-4">
+            <div
+              class="w-12 h-12 bg-orange-100 rounded-xl flex items-center justify-center flex-shrink-0"
+            >
+              <i class="fas fa-plane-departure text-orange-600"></i>
+            </div>
+            <div>
+              <h3 class="font-semibold text-gray-900 mb-2">Seamless Travel</h3>
+              <p class="text-gray-600 text-sm">
+                Stress-free planning, reliable schedules, and door-to-door
+                service.
+              </p>
+            </div>
+          </div>
+
+          <div class="flex items-start space-x-4">
+            <div
+              class="w-12 h-12 bg-orange-100 rounded-xl flex items-center justify-center flex-shrink-0"
+            >
+              <i class="fas fa-spa text-orange-600"></i>
+            </div>
+            <div>
+              <h3 class="font-semibold text-gray-900 mb-2">Relaxation First</h3>
+              <p class="text-gray-600 text-sm">
+                Carefully selected hotels and spa options for total peace of
+                mind.
+              </p>
+            </div>
+          </div>
+
+          <div class="flex items-start space-x-4">
+            <div
+              class="w-12 h-12 bg-orange-100 rounded-xl flex items-center justify-center flex-shrink-0"
+            >
+              <i class="fas fa-utensils text-orange-600"></i>
+            </div>
+            <div>
+              <h3 class="font-semibold text-gray-900 mb-2">Local Cuisine</h3>
+              <p class="text-gray-600 text-sm">
+                Taste the region through curated culinary experiences.
+              </p>
+            </div>
+          </div>
+
+          <div class="flex items-start space-x-4">
+            <div
+              class="w-12 h-12 bg-orange-100 rounded-xl flex items-center justify-center flex-shrink-0"
+            >
+              <i class="fas fa-globe-europe text-orange-600"></i>
+            </div>
+            <div>
+              <h3 class="font-semibold text-gray-900 mb-2">Global Network</h3>
+              <p class="text-gray-600 text-sm">
+                Access to trusted partners across multiple continents.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-8 text-center">
+          <div>
+            <div class="text-3xl font-bold text-orange-600 mb-1">20+</div>
+            <div class="text-sm text-gray-600">Countries</div>
+          </div>
+          <div>
+            <div class="text-3xl font-bold text-orange-600 mb-1">100K+</div>
+            <div class="text-sm text-gray-600">Adventures Planned</div>
+          </div>
+          <div>
+            <div class="text-3xl font-bold text-orange-600 mb-1">4.9/5</div>
+            <div class="text-sm text-gray-600">Average Rating</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- Contact Section -->
+<section
+  id="contact"
+  class="py-20 bg-gradient-to-br from-gray-50 via-blue-50 to-orange-50"
+>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-16 fade-in">
+      <span
+        class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm font-medium"
+        >Get In Touch</span
+      >
+      <h2 class="text-4xl font-bold text-gray-900 mb-4 mt-4">
+        Ready to Start Your Adventure?
+      </h2>
+      <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+        Let us help you plan the perfect trip. Our travel experts are here to
+        create unforgettable experiences tailored just for you.
+      </p>
+    </div>
+
+    <div class="grid lg:grid-cols-2 gap-12">
+      <!-- Contact Form -->
+      <div class="bg-white rounded-lg shadow-lg p-8 fade-in">
+        <h3 class="text-2xl font-bold text-gray-900 mb-6">Plan Your Trip</h3>
+
+        <form id="contact-form" class="space-y-6">
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-sm text-gray-700 mb-2 font-medium"
+                >First Name</label
+              >
+              <input
+                type="text"
+                name="firstName"
+                placeholder="Your first name"
+                class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              />
+            </div>
+            <div>
+              <label class="block text-sm text-gray-700 mb-2 font-medium"
+                >Last Name</label
+              >
+              <input
+                type="text"
+                name="lastName"
+                placeholder="Your last name"
+                class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-sm text-gray-700 mb-2 font-medium"
+              >Email</label
+            >
+            <input
+              type="email"
+              name="email"
+              placeholder="your.email@example.com"
+              class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+            />
+          </div>
+
+          <div>
+            <label class="block text-sm text-gray-700 mb-2 font-medium"
+              >Phone Number</label
+            >
+            <input
+              type="tel"
+              name="phone"
+              placeholder="+34 612 345 678"
+              class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+            />
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-sm text-gray-700 mb-2 font-medium"
+                >Destination</label
+              >
+              <input
+                type="text"
+                name="destination"
+                placeholder="Where do you want to go?"
+                class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              />
+            </div>
+            <div>
+              <label class="block text-sm text-gray-700 mb-2 font-medium"
+                >Travel Date</label
+              >
+              <input
+                type="date"
+                name="travelDate"
+                class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-sm text-gray-700 mb-2 font-medium"
+              >Tell us about your dream trip</label
+            >
+            <textarea
+              name="message"
+              rows="4"
+              placeholder="What kind of experience are you looking for? Any special requirements or preferences?"
+              class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+            ></textarea>
+          </div>
+
+          <button
+            type="submit"
+            class="w-full bg-gradient-to-r from-blue-500 to-orange-500 hover:from-blue-600 hover:to-orange-600 text-white py-3 rounded-lg transition-all duration-300 font-medium text-lg"
+          >
+            <i class="fas fa-paper-plane mr-2"></i>
+            Send Inquiry
+          </button>
+        </form>
+      </div>
+
+      <!-- Contact Info -->
+      <div class="space-y-8 fade-in">
+        <div class="relative h-64 rounded-lg overflow-hidden">
+          <img
+            src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=600&h=400&fit=crop&crop=entropy&auto=format"
+            alt="Travel consultation"
+            class="w-full h-full object-cover"
+          />
+          <div
+            class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"
+          ></div>
+          <div class="absolute bottom-4 left-4 text-white">
+            <h3 class="text-xl font-bold">Let's Plan Together</h3>
+            <p class="text-sm text-gray-200">
+              Free consultation with our travel experts
+            </p>
+          </div>
+        </div>
+
+        <div class="space-y-6">
+          <div class="flex items-start space-x-4">
+            <div
+              class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center flex-shrink-0"
+            >
+              <i class="fas fa-phone text-blue-600"></i>
+            </div>
+            <div>
+              <h4 class="font-semibold text-gray-900 mb-1">Call Us</h4>
+              <p class="text-gray-600">+34 91 123 4567</p>
+              <p class="text-sm text-gray-500">
+                Available 24/7 for emergencies
+              </p>
+            </div>
+          </div>
+
+          <div class="flex items-start space-x-4">
+            <div
+              class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center flex-shrink-0"
+            >
+              <i class="fas fa-envelope text-blue-600"></i>
+            </div>
+            <div>
+              <h4 class="font-semibold text-gray-900 mb-1">Email Us</h4>
+              <p class="text-gray-600">hello@holidaylandia.es</p>
+              <p class="text-sm text-gray-500">We'll respond within 24 hours</p>
+            </div>
+          </div>
+
+          <div class="flex items-start space-x-4">
+            <div
+              class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center flex-shrink-0"
+            >
+              <i class="fas fa-map-marker-alt text-blue-600"></i>
+            </div>
+            <div>
+              <h4 class="font-semibold text-gray-900 mb-1">Visit Us</h4>
+              <p class="text-gray-600">
+                Calle Gran Vía 123, Madrid 28013, Spain
+              </p>
+              <p class="text-sm text-gray-500">
+                Mon-Fri: 9AM-6PM, Sat: 10AM-4PM
+              </p>
+            </div>
+          </div>
+
+          <div class="flex items-start space-x-4">
+            <div
+              class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center flex-shrink-0"
+            >
+              <i class="fas fa-clock text-blue-600"></i>
+            </div>
+            <div>
+              <h4 class="font-semibold text-gray-900 mb-1">Business Hours</h4>
+              <p class="text-gray-600">Monday - Friday: 9:00 AM - 6:00 PM</p>
+              <p class="text-gray-600">Saturday: 10:00 AM - 4:00 PM</p>
+              <p class="text-sm text-gray-500">Sunday: Closed</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

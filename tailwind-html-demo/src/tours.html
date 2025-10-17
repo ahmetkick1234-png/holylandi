@@ -1,0 +1,2957 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Holidaylandia - Travel Tours & Adventures</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      :root {
+        --font-size: 14px;
+        --font-weight-medium: 500;
+        --font-weight-normal: 400;
+      }
+
+      /* Custom animations for floating elements */
+      @keyframes float-sun {
+        0%,
+        100% {
+          transform: translateY(0px) rotate(0deg);
+        }
+        50% {
+          transform: translateY(-20px) rotate(180deg);
+        }
+      }
+
+      @keyframes float-wave-1 {
+        0%,
+        100% {
+          transform: translateX(0px) scaleX(1);
+        }
+        50% {
+          transform: translateX(-10px) scaleX(1.1);
+        }
+      }
+
+      @keyframes float-wave-2 {
+        0%,
+        100% {
+          transform: translateX(0px) scaleX(1);
+        }
+        50% {
+          transform: translateX(10px) scaleX(0.9);
+        }
+      }
+
+      @keyframes float-circle {
+        0%,
+        100% {
+          transform: translateY(0px) scale(1);
+          opacity: 0.3;
+        }
+        50% {
+          transform: translateY(-15px) scale(1.2);
+          opacity: 0.6;
+        }
+      }
+
+      @keyframes fade-in-up {
+        0% {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        100% {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes fade-in {
+        0% {
+          opacity: 0;
+        }
+        100% {
+          opacity: 1;
+        }
+      }
+
+      @keyframes slide-in {
+        0% {
+          transform: translateX(100%);
+        }
+        100% {
+          transform: translateX(0);
+        }
+      }
+
+      @keyframes slide-out {
+        0% {
+          transform: translateX(0);
+        }
+        100% {
+          transform: translateX(100%);
+        }
+      }
+
+      .animate-float-sun {
+        animation: float-sun 8s ease-in-out infinite;
+      }
+
+      .animate-float-wave-1 {
+        animation: float-wave-1 6s ease-in-out infinite;
+      }
+
+      .animate-float-wave-2 {
+        animation: float-wave-2 7s ease-in-out infinite;
+      }
+
+      .animate-float-circle {
+        animation: float-circle 4s ease-in-out infinite;
+      }
+
+      .animate-fade-in-up {
+        animation: fade-in-up 0.8s ease-out forwards;
+      }
+
+      .animate-fade-in {
+        animation: fade-in 1s ease-out forwards;
+      }
+
+      .delay-200 {
+        animation-delay: 0.2s;
+      }
+
+      .delay-400 {
+        animation-delay: 0.4s;
+      }
+
+      .delay-800 {
+        animation-delay: 0.8s;
+      }
+
+      /* Modal animations */
+      .modal-overlay {
+        backdrop-filter: blur(4px);
+        transition: all 0.3s ease;
+      }
+
+      .modal-content {
+        animation: fade-in-up 0.3s ease-out;
+      }
+
+      /* Carousel styles */
+      .carousel-container {
+        position: relative;
+        overflow: hidden;
+      }
+
+      .carousel-track {
+        display: flex;
+        transition: transform 0.5s ease;
+      }
+
+      .carousel-slide {
+        min-width: 100%;
+        flex-shrink: 0;
+      }
+
+      .carousel-nav {
+        opacity: 0;
+        transition: opacity 0.3s ease;
+      }
+
+      .carousel-container:hover .carousel-nav {
+        opacity: 1;
+      }
+
+      /* Toast styles */
+      .toast {
+        animation: slide-in 0.3s ease-out;
+      }
+
+      .toast.removing {
+        animation: slide-out 0.3s ease-in;
+      }
+
+      /* Custom scrollbar */
+      .custom-scrollbar::-webkit-scrollbar {
+        width: 6px;
+      }
+
+      .custom-scrollbar::-webkit-scrollbar-track {
+        background: rgba(0, 0, 0, 0.1);
+        border-radius: 3px;
+      }
+
+      .custom-scrollbar::-webkit-scrollbar-thumb {
+        background: rgba(0, 0, 0, 0.3);
+        border-radius: 3px;
+      }
+      .fade-in {
+        animation: fadeIn 0.8s ease-out;
+      }
+
+      .fade-in-delay {
+        animation: fadeIn 0.8s ease-out 0.2s both;
+      }
+
+      .slide-up {
+        animation: slideUp 0.6s ease-out;
+      }
+
+      .slide-up-delay {
+        animation: slideUp 0.6s ease-out 0.4s both;
+      }
+
+      .bounce-arrow {
+        animation: bounceArrow 1.5s infinite;
+      }
+
+      .expand-card {
+        animation: expandCard 0.3s ease-out;
+      }
+
+      .scale-hover:hover {
+        transform: translateY(-5px) scale(1.05);
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+      }
+
+      .icon-hover:hover {
+        transform: scale(1.1) rotate(5deg);
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes slideUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes bounceArrow {
+        0%,
+        100% {
+          transform: translateX(0);
+        }
+        50% {
+          transform: translateX(5px);
+        }
+      }
+
+      @keyframes expandCard {
+        from {
+          opacity: 0;
+          transform: scale(0.9) translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: scale(1) translateY(0);
+        }
+      }
+
+      .card-animation {
+        transition: all 0.3s ease;
+      }
+
+      .card-animation:hover {
+        transform: translateY(-5px) scale(1.05);
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+      }
+
+      .expanded-card {
+        animation: expandCard 0.3s ease-out;
+      }
+
+      .hidden-expanded {
+        display: none;
+      }
+
+      .point-animation {
+        animation: slideInLeft 0.3s ease-out;
+      }
+
+      @keyframes slideInLeft {
+        from {
+          opacity: 0;
+          transform: translateX(-20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+
+      .action-animation {
+        animation: slideInLeft 0.3s ease-out 0.5s both;
+      }
+
+      /* Icon styles */
+      .icon {
+        width: 1.25rem;
+        height: 1.25rem;
+        fill: currentColor;
+      }
+
+      .icon-lg {
+        width: 2.5rem;
+        height: 2.5rem;
+      }
+
+      .icon-md {
+        width: 1.5rem;
+        height: 1.5rem;
+      }
+      @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+
+      :root {
+        --font-size: 14px;
+      }
+
+      html {
+        font-size: var(--font-size);
+        font-family: "Inter", sans-serif;
+      }
+
+      .line-clamp-2 {
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+
+      .line-clamp-3 {
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+
+      /* Floating animations */
+      @keyframes float-sun {
+        0%,
+        100% {
+          transform: translateY(0) rotate(0deg);
+        }
+        50% {
+          transform: translateY(-20px) rotate(180deg);
+        }
+      }
+
+      @keyframes float-wave-1 {
+        0%,
+        100% {
+          transform: translateX(0) translateY(0) rotate(12deg);
+        }
+        50% {
+          transform: translateX(100px) translateY(-30px) rotate(12deg);
+        }
+      }
+
+      @keyframes float-wave-2 {
+        0%,
+        100% {
+          transform: translateX(0) translateY(0) rotate(-6deg);
+        }
+        50% {
+          transform: translateX(-80px) translateY(40px) rotate(-6deg);
+        }
+      }
+
+      @keyframes float-circle {
+        0%,
+        100% {
+          transform: translateY(0) translateX(0);
+        }
+        50% {
+          transform: translateY(-20px) translateX(10px);
+        }
+      }
+
+      .float-sun {
+        animation: float-sun 20s linear infinite;
+      }
+
+      .float-wave-1 {
+        animation: float-wave-1 15s ease-in-out infinite;
+      }
+
+      .float-wave-2 {
+        animation: float-wave-2 18s ease-in-out infinite;
+      }
+
+      .float-circle {
+        animation: float-circle 8s ease-in-out infinite;
+      }
+
+      /* Hover animations */
+      .tour-card {
+        transition: transform 0.3s ease-out, box-shadow 0.3s ease-out;
+      }
+
+      .tour-card:hover {
+        transform: translateY(-8px) scale(1.02);
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+      }
+
+      .tour-card img {
+        transition: transform 0.5s ease-out;
+      }
+
+      .tour-card:hover img {
+        transform: scale(1.1);
+      }
+
+      .tour-card h3 {
+        transition: color 0.3s ease;
+      }
+
+      .tour-card:hover h3 {
+        color: rgb(37, 99, 235);
+      }
+
+      .book-btn {
+        transition: transform 0.2s ease;
+      }
+
+      .book-btn:hover {
+        transform: scale(1.05);
+      }
+
+      .book-btn:active {
+        transform: scale(0.95);
+      }
+
+      /* Fade in animations */
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+
+      .fade-in-up {
+        animation: fadeInUp 0.6s ease-out forwards;
+      }
+
+      .fade-in {
+        animation: fadeIn 0.6s ease-out forwards;
+      }
+
+      .star-filled {
+        fill: rgb(251, 191, 36);
+        color: rgb(251, 191, 36);
+      }
+
+      .star-empty {
+        color: rgb(209, 213, 219);
+      }
+    </style>
+  </head>
+  <body class="bg-white">
+    <nav class="bg-white shadow-sm fixed w-full top-0 z-50">
+      <div class="bg-blue-900 text-white py-2 hidden md:block">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="flex justify-between items-center">
+            <div class="flex items-center space-x-6">
+              <div class="flex items-center space-x-2">
+                <i class="fas fa-phone h-4 w-4"></i>
+                <span class="text-sm">+1 (555) 123-4567</span>
+              </div>
+              <div class="flex items-center space-x-2">
+                <i class="fas fa-envelope h-4 w-4"></i>
+                <span class="text-sm">info@holidaytours.com</span>
+              </div>
+            </div>
+            <div class="text-sm animate-pulse">
+              Special Offer: 20% off summer packages!
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-16">
+          <!-- Logo -->
+          <div class="flex items-center">
+            <span class="ml-2 text-xl">
+              <span class="text-orange-500 font-normal">HOLIDAY</span
+              ><span class="text-blue-500 font-bold">LANDIA</span>
+            </span>
+          </div>
+
+          <!-- Desktop Navigation -->
+          <div class="hidden md:block">
+            <div class="ml-10 flex items-baseline space-x-8">
+              <a
+                href="index.html"
+                class="text-gray-900 hover:text-blue-600 px-3 py-2 transition-colors"
+                >Home</a
+              >
+              <a
+                href="destinations.html"
+                class="text-gray-900 hover:text-blue-600 px-3 py-2 transition-colors"
+                >Destinations</a
+              >
+              <a
+                href="tours.html"
+                class="text-gray-900 hover:text-blue-600 px-3 py-2 transition-colors"
+                >Tours</a
+              >
+              <a
+                href="about.html"
+                class="text-gray-900 hover:text-blue-600 px-3 py-2 transition-colors"
+                >About</a
+              >
+              <a
+                href="contact.html"
+                class="text-gray-900 hover:text-blue-600 px-3 py-2 transition-colors"
+                >Contact</a
+              >
+            </div>
+          </div>
+
+          <!-- Desktop CTA -->
+          <div class="hidden md:block">
+            <button
+              class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg transition-colors font-medium"
+            >
+              <a href="book-now.html">Book Now</a>
+            </button>
+          </div>
+
+          <!-- Mobile menu button -->
+          <div class="md:hidden">
+            <button
+              id="mobile-menu-toggle"
+              class="text-gray-900 hover:text-blue-600 p-2"
+            >
+              <i class="fas fa-bars text-xl" id="menu-icon"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Mobile Navigation -->
+        <div id="mobile-menu" class="md:hidden hidden">
+          <div class="px-2 pt-2 pb-3 space-y-1 bg-white border-t">
+            <a
+              href="index.html"
+              class="block px-3 py-2 text-gray-900 hover:text-blue-600 mobile-link"
+              >Home</a
+            >
+            <a
+              href="destinations.html"
+              class="block px-3 py-2 text-gray-900 hover:text-blue-600 mobile-link"
+              >Destinations</a
+            >
+            <a
+              href="tours.html"
+              class="block px-3 py-2 text-gray-900 hover:text-blue-600 mobile-link"
+              >Tours</a
+            >
+            <a
+              href="about.html"
+              class="block px-3 py-2 text-gray-900 hover:text-blue-600 mobile-link"
+              >About</a
+            >
+            <a
+              href="contact.html"
+              class="block px-3 py-2 text-gray-900 hover:text-blue-600 mobile-link"
+              >Contact</a
+            >
+            <div class="px-3 py-2">
+              <button
+                class="w-full bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg transition-colors font-medium"
+              >
+                <a href="book-now.html">Book Now</a>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </nav>
+    <section class="relative bg-blue-50">
+      <!-- Arka plan -->
+      <div class="absolute inset-0">
+        <img
+          src="https://images.unsplash.com/photo-1548013146-72479768bada?q=80&w=2070&auto=format&fit=crop"
+          alt="Antalya Tours"
+          class="w-full h-full object-cover"
+        />
+        <div
+          class="absolute inset-0 bg-gradient-to-b from-blue-900/50 via-blue-900/30 to-orange-500/40"
+        ></div>
+      </div>
+
+      <!-- İçerik -->
+      <div
+        class="relative z-10 max-w-7xl mx-auto px-6 py-20 sm:py-28 text-center text-white"
+      >
+        <h1 class="text-4xl sm:text-5xl font-extrabold drop-shadow-lg">
+          Your Dream Antalya Adventure
+        </h1>
+        <p class="mt-4 text-base sm:text-lg max-w-xl mx-auto drop-shadow-md">
+          Exclusive tours, handpicked experiences, and hidden gems — discover
+          Antalya with Holidaylandia.
+        </p>
+
+        <!-- CTA Butonlar -->
+        <div class="mt-6 flex flex-wrap justify-center gap-3">
+          <a
+            href="#popular-tours"
+            class="bg-orange-500 hover:bg-orange-600 px-5 py-2 rounded-full font-semibold shadow-lg transition"
+          >
+            Popular Tours
+          </a>
+          <a
+            href="#book-now"
+            class="bg-white hover:bg-gray-100 text-blue-900 px-5 py-2 rounded-full font-semibold shadow-lg transition"
+          >
+            Book Now
+          </a>
+        </div>
+
+        <!-- Kategori Butonları -->
+        <div class="mt-8 flex flex-wrap justify-center gap-3">
+          <button
+            class="bg-white/20 hover:bg-white/30 px-4 py-2 rounded-full text-sm font-medium backdrop-blur-sm"
+          >
+            🏖️ Beach
+          </button>
+          <button
+            class="bg-white/20 hover:bg-white/30 px-4 py-2 rounded-full text-sm font-medium backdrop-blur-sm"
+          >
+            🏛️ Culture
+          </button>
+          <button
+            class="bg-white/20 hover:bg-white/30 px-4 py-2 rounded-full text-sm font-medium backdrop-blur-sm"
+          >
+            🚤 Adventure
+          </button>
+          <button
+            class="bg-white/20 hover:bg-white/30 px-4 py-2 rounded-full text-sm font-medium backdrop-blur-sm"
+          >
+            🍽️ Food
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="relative min-h-screen">
+      <!-- Floating Background Elements -->
+      <div class="absolute inset-0 overflow-hidden pointer-events-none">
+        <!-- Floating Sun -->
+        <div
+          class="absolute top-20 right-10 w-16 h-16 bg-gradient-to-br from-yellow-300 to-orange-400 rounded-full opacity-20 animate-float-sun"
+        ></div>
+
+        <!-- Floating Wave 1 -->
+        <div
+          class="absolute top-40 left-20 w-32 h-16 bg-gradient-to-r from-blue-200 to-blue-300 rounded-full opacity-15 animate-float-wave-1"
+        ></div>
+
+        <!-- Floating Wave 2 -->
+        <div
+          class="absolute bottom-32 right-32 w-24 h-12 bg-gradient-to-l from-blue-300 to-cyan-200 rounded-full opacity-20 animate-float-wave-2"
+        ></div>
+
+        <!-- Small Floating Circles -->
+        <div
+          class="absolute w-3 h-3 bg-gradient-to-br from-yellow-200 to-orange-200 rounded-full opacity-30 animate-float-circle"
+          style="top: 20%; left: 10%; animation-delay: 0s"
+        ></div>
+        <div
+          class="absolute w-3 h-3 bg-gradient-to-br from-yellow-200 to-orange-200 rounded-full opacity-30 animate-float-circle"
+          style="top: 32%; left: 25%; animation-delay: 0.5s"
+        ></div>
+        <div
+          class="absolute w-3 h-3 bg-gradient-to-br from-yellow-200 to-orange-200 rounded-full opacity-30 animate-float-circle"
+          style="top: 44%; left: 40%; animation-delay: 1s"
+        ></div>
+        <div
+          class="absolute w-3 h-3 bg-gradient-to-br from-yellow-200 to-orange-200 rounded-full opacity-30 animate-float-circle"
+          style="top: 56%; left: 55%; animation-delay: 1.5s"
+        ></div>
+        <div
+          class="absolute w-3 h-3 bg-gradient-to-br from-yellow-200 to-orange-200 rounded-full opacity-30 animate-float-circle"
+          style="top: 68%; left: 70%; animation-delay: 2s"
+        ></div>
+        <div
+          class="absolute w-3 h-3 bg-gradient-to-br from-yellow-200 to-orange-200 rounded-full opacity-30 animate-float-circle"
+          style="top: 80%; left: 85%; animation-delay: 2.5s"
+        ></div>
+      </div>
+
+      <!-- Main Content -->
+      <div class="relative z-10 container mx-auto px-6 py-16">
+        <!-- Header -->
+        <div class="text-center mb-12 animate-fade-in-up">
+          <h1 class="text-5xl font-bold text-blue-900 mb-4">Our Hotels</h1>
+          <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+            Embark on unforgettable adventures with Holidaylandia. From romantic
+            getaways to family fun, we have the perfect hotel for every
+            traveler.
+          </p>
+        </div>
+
+        <!-- Category Filters -->
+        <div
+          class="flex flex-wrap justify-center items-center gap-3 mb-12 animate-fade-in-up delay-200 max-w-4xl mx-auto"
+          id="categoryFilters"
+        >
+          <!-- Category buttons will be inserted here by JavaScript -->
+        </div>
+
+        <!-- Hotels Grid -->
+        <div
+          class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 animate-fade-in delay-400"
+          id="hotelsGrid"
+        >
+          <!-- Hotel cards will be inserted here by JavaScript -->
+        </div>
+
+        <!-- Call to Action -->
+        <div class="text-center mt-16 animate-fade-in-up delay-800">
+          <div
+            class="bg-white/80 backdrop-blur-sm rounded-3xl p-8 max-w-2xl mx-auto shadow-xl"
+          >
+            <h2 class="text-3xl font-bold text-gray-800 mb-4">
+              Can't Find Your Perfect Choice?
+            </h2>
+            <p class="text-gray-600 mb-6">
+              Let our travel experts create a custom experience just for you.
+              Tell us your dreams, and we'll make them reality.
+            </p>
+            <button
+              onclick="openModal(null)"
+              class="bg-gradient-to-r from-blue-500 to-cyan-500 hover:from-blue-600 hover:to-cyan-600 text-white px-8 py-4 rounded-full transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-105 font-medium text-lg"
+            >
+              Let Us Help You
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Modal Overlay -->
+    <div
+      id="modalOverlay"
+      class="fixed inset-0 bg-black/50 modal-overlay z-50 hidden"
+    >
+      <div class="flex items-center justify-center min-h-screen p-4">
+        <div
+          class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto custom-scrollbar modal-content"
+        >
+          <!-- Modal Header -->
+          <div class="p-6 pb-4 border-b border-gray-200">
+            <div class="flex items-center justify-between">
+              <h2
+                id="modalTitle"
+                class="text-2xl font-bold bg-gradient-to-r from-blue-600 to-cyan-600 bg-clip-text text-transparent"
+              >
+                Hotel Inquiry
+              </h2>
+              <button
+                onclick="closeModal()"
+                class="text-gray-500 hover:text-gray-700 transition-colors"
+              >
+                <i data-lucide="x" class="w-6 h-6"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Modal Content -->
+          <div class="p-6">
+            <!-- Hotel Information Section -->
+            <div
+              id="hotelInfo"
+              class="mb-6 bg-gradient-to-r from-blue-50 to-cyan-50 rounded-xl overflow-hidden hidden"
+            >
+              <!-- Hotel Image Carousel -->
+              <div class="relative carousel-container">
+                <div id="imageCarousel" class="carousel-track">
+                  <!-- Images will be inserted here -->
+                </div>
+
+                <!-- Navigation arrows -->
+                <button
+                  id="prevButton"
+                  class="carousel-nav absolute left-4 top-1/2 -translate-y-1/2 bg-white/80 backdrop-blur-sm hover:bg-white/90 border-white/20 hover:border-white/40 shadow-lg w-10 h-10 rounded-full flex items-center justify-center transition-all"
+                >
+                  <i
+                    data-lucide="chevron-left"
+                    class="w-5 h-5 text-gray-700"
+                  ></i>
+                </button>
+                <button
+                  id="nextButton"
+                  class="carousel-nav absolute right-4 top-1/2 -translate-y-1/2 bg-white/80 backdrop-blur-sm hover:bg-white/90 border-white/20 hover:border-white/40 shadow-lg w-10 h-10 rounded-full flex items-center justify-center transition-all"
+                >
+                  <i
+                    data-lucide="chevron-right"
+                    class="w-5 h-5 text-gray-700"
+                  ></i>
+                </button>
+
+                <!-- Image counter -->
+                <div class="absolute bottom-4 right-4">
+                  <div
+                    id="imageCounter"
+                    class="bg-black/60 backdrop-blur-sm px-3 py-1 rounded-full text-white text-sm shadow-lg"
+                  >
+                    <!-- Counter will be updated by JavaScript -->
+                  </div>
+                </div>
+              </div>
+
+              <!-- Hotel Details -->
+              <div class="p-4">
+                <p id="hotelDescription" class="text-gray-600 text-sm mb-3"></p>
+                <div id="hotelAmenities" class="flex flex-wrap gap-2">
+                  <!-- Amenities will be inserted here -->
+                </div>
+              </div>
+            </div>
+
+            <!-- Contact Form -->
+            <form id="contactForm" class="space-y-6">
+              <!-- Personal Information -->
+              <div class="space-y-4">
+                <h3
+                  class="text-lg font-medium text-gray-800 flex items-center gap-2"
+                >
+                  <i data-lucide="users" class="w-5 h-5"></i>
+                  Personal Information
+                </h3>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div class="space-y-2">
+                    <label for="name" class="text-sm font-medium text-gray-700"
+                      >Full Name *</label
+                    >
+                    <input
+                      type="text"
+                      id="name"
+                      name="name"
+                      placeholder="Enter your full name"
+                      required
+                      class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                    />
+                  </div>
+
+                  <div class="space-y-2">
+                    <label for="email" class="text-sm font-medium text-gray-700"
+                      >Email Address *</label
+                    >
+                    <input
+                      type="email"
+                      id="email"
+                      name="email"
+                      placeholder="Enter your email"
+                      required
+                      class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                    />
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div class="space-y-2">
+                    <label for="phone" class="text-sm font-medium text-gray-700"
+                      >Phone Number</label
+                    >
+                    <input
+                      type="tel"
+                      id="phone"
+                      name="phone"
+                      placeholder="Enter your phone number"
+                      class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                    />
+                  </div>
+
+                  <div class="space-y-2">
+                    <label
+                      for="contactPreference"
+                      class="text-sm font-medium text-gray-700"
+                      >Preferred Contact Method</label
+                    >
+                    <select
+                      id="contactPreference"
+                      name="contactPreference"
+                      class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                    >
+                      <option value="email">📧 Email</option>
+                      <option value="phone">📞 Phone</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Travel Details -->
+              <div class="space-y-4">
+                <h3
+                  class="text-lg font-medium text-gray-800 flex items-center gap-2"
+                >
+                  <i data-lucide="calendar" class="w-5 h-5"></i>
+                  Travel Details
+                </h3>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  <div class="space-y-2">
+                    <label
+                      for="checkin"
+                      class="text-sm font-medium text-gray-700"
+                      >Check-in Date *</label
+                    >
+                    <input
+                      type="date"
+                      id="checkin"
+                      name="checkin"
+                      required
+                      class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                    />
+                  </div>
+
+                  <div class="space-y-2">
+                    <label
+                      for="checkout"
+                      class="text-sm font-medium text-gray-700"
+                      >Check-out Date *</label
+                    >
+                    <input
+                      type="date"
+                      id="checkout"
+                      name="checkout"
+                      required
+                      class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                    />
+                  </div>
+
+                  <div class="space-y-2">
+                    <label
+                      for="guests"
+                      class="text-sm font-medium text-gray-700"
+                      >Number of Guests *</label
+                    >
+                    <select
+                      id="guests"
+                      name="guests"
+                      required
+                      class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                    >
+                      <option value="">Select guests</option>
+                      <option value="1">1 Guest</option>
+                      <option value="2">2 Guests</option>
+                      <option value="3">3 Guests</option>
+                      <option value="4">4 Guests</option>
+                      <option value="5">5 Guests</option>
+                      <option value="6">6 Guests</option>
+                      <option value="7">7 Guests</option>
+                      <option value="8">8 Guests</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Special Requests -->
+              <div class="space-y-4">
+                <h3 class="text-lg font-medium text-gray-800">
+                  Special Requests
+                </h3>
+                <div class="space-y-2">
+                  <label
+                    for="requests"
+                    class="text-sm font-medium text-gray-700"
+                    >Any special requests or questions?</label
+                  >
+                  <textarea
+                    id="requests"
+                    name="requests"
+                    placeholder="Tell us about any special requirements, dietary restrictions, celebration occasions, or questions you have..."
+                    rows="4"
+                    class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                  ></textarea>
+                </div>
+              </div>
+
+              <!-- Submit Buttons -->
+              <div class="flex gap-3 pt-4">
+                <button
+                  type="button"
+                  onclick="closeModal()"
+                  class="flex-1 px-4 py-2 border border-gray-300 text-gray-700 rounded-md hover:bg-gray-50 transition-colors"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  id="submitButton"
+                  class="flex-1 bg-gradient-to-r from-blue-500 to-cyan-500 hover:from-blue-600 hover:to-cyan-600 text-white px-4 py-2 rounded-md transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
+                >
+                  <span id="submitText">Send Inquiry</span>
+                  <span id="submitLoader" class="hidden">
+                    <div class="flex items-center gap-2">
+                      <div
+                        class="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin"
+                      ></div>
+                      Sending...
+                    </div>
+                  </span>
+                </button>
+              </div>
+            </form>
+
+            <!-- Notice -->
+            <div
+              class="mt-4 p-4 bg-yellow-50 rounded-lg border border-yellow-200"
+            >
+              <p class="text-sm text-yellow-800">
+                <strong>Note:</strong> This is an inquiry form, not a booking
+                confirmation. Our team will contact you within 24 hours to
+                discuss availability, rates, and finalize your reservation.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toastContainer" class="fixed top-4 right-4 z-60 space-y-2">
+      <!-- Toast notifications will be inserted here -->
+    </div>
+    <section class="w-full max-w-7xl mx-auto py-16 px-4 fade-in">
+      <!-- Header -->
+      <div class="text-center mb-16 fade-in-delay">
+        <h1
+          class="text-5xl md:text-5xl font-bold text-blue-900 mb-6 tracking-tight"
+        >
+          Before You Go – Quick Tips
+        </h1>
+        <p class="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
+          Essential info for your unforgettable trip
+        </p>
+        <div
+          class="w-24 h-1 bg-gradient-to-r from-blue-900 to-blue-900 mx-auto mt-8 rounded-full"
+        ></div>
+      </div>
+
+      <!-- Tips Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-8">
+        <!-- Weather Tip -->
+        <div class="relative slide-up-delay" style="animation-delay: 0.4s">
+          <div
+            class="tip-card bg-white rounded-3xl p-8 shadow-xl border border-gray-100 cursor-pointer card-animation h-full flex flex-col items-center text-center hover:bg-blue-50"
+            onclick="toggleTip('weather')"
+            data-tip="weather"
+          >
+            <!-- Icon Circle -->
+            <div
+              class="w-20 h-20 bg-blue-50 rounded-full flex items-center justify-center mb-6 transition-all duration-300 icon-hover"
+            >
+              <svg
+                class="w-10 h-10 text-blue-500"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.002 4.002 0 003 15z"
+                />
+              </svg>
+            </div>
+
+            <!-- Content -->
+            <h3 class="text-2xl font-bold text-blue-500 mb-3">Weather</h3>
+            <p class="text-gray-600 leading-relaxed mb-4">
+              Check forecast and pack accordingly
+            </p>
+
+            <!-- Click indicator -->
+            <div
+              class="click-indicator text-sm text-blue-500 font-medium flex items-center gap-2"
+            >
+              <span>Click to explore</span>
+              <div class="bounce-arrow">→</div>
+            </div>
+          </div>
+
+          <!-- Expanded Content -->
+          <div
+            id="weather-expanded"
+            class="expanded-content hidden-expanded absolute top-0 left-0 w-full z-10"
+          >
+            <div
+              class="bg-white rounded-3xl p-8 shadow-2xl border-2 border-blue-200 relative overflow-hidden expanded-card"
+            >
+              <!-- Background Pattern -->
+              <div class="absolute inset-0 opacity-5 bg-blue-50"></div>
+
+              <!-- Close Button -->
+              <button
+                onclick="closeTip('weather')"
+                class="absolute top-4 right-4 w-8 h-8 bg-gray-100 hover:bg-gray-200 rounded-full flex items-center justify-center transition-colors"
+              >
+                <svg
+                  class="w-4 h-4 text-blue-500"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M6 18L18 6M6 6l12 12"
+                  />
+                </svg>
+              </button>
+
+              <!-- Header -->
+              <div class="flex items-center gap-4 mb-6">
+                <div
+                  class="w-12 h-12 bg-blue-50 rounded-full flex items-center justify-center"
+                >
+                  <svg
+                    class="w-6 h-6 text-blue-500"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.002 4.002 0 003 15z"
+                    />
+                  </svg>
+                </div>
+                <div>
+                  <h4 class="text-xl font-bold text-blue-500">
+                    Weather & Climate Preparation
+                  </h4>
+                </div>
+              </div>
+
+              <!-- Points -->
+              <div class="space-y-3 mb-6">
+                <div class="flex items-start gap-3 point-animation">
+                  <svg
+                    class="w-5 h-5 mt-0.5 flex-shrink-0 text-green-500"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+                    />
+                  </svg>
+                  <span class="text-gray-700 text-sm leading-relaxed"
+                    >Check 14-day forecast before departure</span
+                  >
+                </div>
+                <div class="flex items-start gap-3 point-animation">
+                  <svg
+                    class="w-5 h-5 mt-0.5 flex-shrink-0 text-orange-500"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"
+                    />
+                  </svg>
+                  <span class="text-gray-700 text-sm leading-relaxed"
+                    >Pack layers for temperature variations</span
+                  >
+                </div>
+                <div class="flex items-start gap-3 point-animation">
+                  <svg
+                    class="w-5 h-5 mt-0.5 flex-shrink-0 text-blue-500"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+                    />
+                  </svg>
+                  <span class="text-gray-700 text-sm leading-relaxed"
+                    >Research seasonal weather patterns</span
+                  >
+                </div>
+                <div class="flex items-start gap-3 point-animation">
+                  <svg
+                    class="w-5 h-5 mt-0.5 flex-shrink-0 text-green-500"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+                    />
+                  </svg>
+                  <span class="text-gray-700 text-sm leading-relaxed"
+                    >Bring appropriate rain gear</span
+                  >
+                </div>
+                <div class="flex items-start gap-3 point-animation">
+                  <svg
+                    class="w-5 h-5 mt-0.5 flex-shrink-0 text-blue-500"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+                    />
+                  </svg>
+                  <span class="text-gray-700 text-sm leading-relaxed"
+                    >Consider altitude and humidity changes</span
+                  >
+                </div>
+              </div>
+
+              <!-- Action Items -->
+              <div class="border-t border-gray-100 pt-4">
+                <h5
+                  class="font-semibold text-red-500 mb-3 text-sm uppercase tracking-wide"
+                >
+                  Action Items
+                </h5>
+                <div class="space-y-2">
+                  <div class="flex items-center gap-2 action-animation">
+                    <div
+                      class="w-2 h-2 bg-blue-500 rounded-full flex-shrink-0"
+                    ></div>
+                    <span class="text-gray-600 text-sm"
+                      >Download weather apps for your destination</span
+                    >
+                  </div>
+                  <div class="flex items-center gap-2 action-animation">
+                    <div
+                      class="w-2 h-2 bg-blue-500 rounded-full flex-shrink-0"
+                    ></div>
+                    <span class="text-gray-600 text-sm"
+                      >Check UV index for sun protection needs</span
+                    >
+                  </div>
+                  <div class="flex items-center gap-2 action-animation">
+                    <div
+                      class="w-2 h-2 bg-blue-500 rounded-full flex-shrink-0"
+                    ></div>
+                    <span class="text-gray-600 text-sm"
+                      >Research local weather emergency procedures</span
+                    >
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Festivals Tip -->
+        <div class="relative slide-up-delay" style="animation-delay: 0.55s">
+          <div
+            class="tip-card bg-white rounded-3xl p-8 shadow-xl border border-orange-100 cursor-pointer card-animation h-full flex flex-col items-center text-center hover:bg-orange-50"
+            onclick="toggleTip('festivals')"
+            data-tip="festivals"
+          >
+            <!-- Icon Circle -->
+            <div
+              class="w-20 h-20 bg-orange-50 rounded-full flex items-center justify-center mb-6 transition-all duration-300 icon-hover"
+            >
+              <svg
+                class="w-10 h-10 text-orange-500"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
+                />
+              </svg>
+            </div>
+
+            <!-- Content -->
+            <h3 class="text-2xl font-bold text-orange-500 mb-3">Festivals</h3>
+            <p class="text-gray-600 leading-relaxed mb-4">
+              Discover local events and celebrations
+            </p>
+
+            <!-- Click indicator -->
+            <div
+              class="click-indicator text-sm text-orange-500 font-medium flex items-center gap-2"
+            >
+              <span>Click to explore</span>
+              <div class="bounce-arrow">→</div>
+            </div>
+          </div>
+
+          <!-- Expanded Content -->
+          <div
+            id="festivals-expanded"
+            class="expanded-content hidden-expanded absolute top-0 left-0 w-full z-10"
+          >
+            <div
+              class="bg-white rounded-3xl p-8 shadow-2xl border-2 border-orange-200 relative overflow-hidden expanded-card"
+            >
+              <!-- Background Pattern -->
+              <div class="absolute inset-0 opacity-5 bg-orange-50"></div>
+
+              <!-- Close Button -->
+              <button
+                onclick="closeTip('festivals')"
+                class="absolute top-4 right-4 w-8 h-8 bg-gray-100 hover:bg-gray-200 rounded-full flex items-center justify-center transition-colors"
+              >
+                <svg
+                  class="w-4 h-4 text-orange-500"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M6 18L18 6M6 6l12 12"
+                  />
+                </svg>
+              </button>
+
+              <!-- Header -->
+              <div class="flex items-center gap-4 mb-6">
+                <div
+                  class="w-12 h-12 bg-orange-50 rounded-full flex items-center justify-center"
+                >
+                  <svg
+                    class="w-6 h-6 text-orange-500"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
+                    />
+                  </svg>
+                </div>
+                <div>
+                  <h4 class="text-xl font-bold text-orange-500">
+                    Local Events & Cultural Celebrations
+                  </h4>
+                </div>
+              </div>
+
+              <!-- Points -->
+              <div class="space-y-3 mb-6">
+                <div class="flex items-start gap-3 point-animation">
+                  <svg
+                    class="w-5 h-5 mt-0.5 flex-shrink-0 text-green-500"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+                    />
+                  </svg>
+                  <span class="text-gray-700 text-sm leading-relaxed"
+                    >Research major festivals during your stay</span
+                  >
+                </div>
+                <div class="flex items-start gap-3 point-animation">
+                  <svg
+                    class="w-5 h-5 mt-0.5 flex-shrink-0 text-blue-500"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+                    />
+                  </svg>
+                  <span class="text-gray-700 text-sm leading-relaxed"
+                    >Book accommodations early during festival seasons</span
+                  >
+                </div>
+                <div class="flex items-start gap-3 point-animation">
+                  <svg
+                    class="w-5 h-5 mt-0.5 flex-shrink-0 text-orange-500"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"
+                    />
+                  </svg>
+                  <span class="text-gray-700 text-sm leading-relaxed"
+                    >Expect crowds and higher prices</span
+                  >
+                </div>
+                <div class="flex items-start gap-3 point-animation">
+                  <svg
+                    class="w-5 h-5 mt-0.5 flex-shrink-0 text-green-500"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+                    />
+                  </svg>
+                  <span class="text-gray-700 text-sm leading-relaxed"
+                    >Join local celebrations respectfully</span
+                  >
+                </div>
+                <div class="flex items-start gap-3 point-animation">
+                  <svg
+                    class="w-5 h-5 mt-0.5 flex-shrink-0 text-blue-500"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+                    />
+                  </svg>
+                  <span class="text-gray-700 text-sm leading-relaxed"
+                    >Learn about festival customs and traditions</span
+                  >
+                </div>
+              </div>
+
+              <!-- Action Items -->
+              <div class="border-t border-gray-100 pt-4">
+                <h5
+                  class="font-semibold text-red-500 mb-3 text-sm uppercase tracking-wide"
+                >
+                  Action Items
+                </h5>
+                <div class="space-y-2">
+                  <div class="flex items-center gap-2 action-animation">
+                    <div
+                      class="w-2 h-2 bg-blue-500 rounded-full flex-shrink-0"
+                    ></div>
+                    <span class="text-gray-600 text-sm"
+                      >Check local event calendars and tourism websites</span
+                    >
+                  </div>
+                  <div class="flex items-center gap-2 action-animation">
+                    <div
+                      class="w-2 h-2 bg-blue-500 rounded-full flex-shrink-0"
+                    ></div>
+                    <span class="text-gray-600 text-sm"
+                      >Book festival tickets or tours in advance</span
+                    >
+                  </div>
+                  <div class="flex items-center gap-2 action-animation">
+                    <div
+                      class="w-2 h-2 bg-blue-500 rounded-full flex-shrink-0"
+                    ></div>
+                    <span class="text-gray-600 text-sm"
+                      >Research dress codes for religious celebrations</span
+                    >
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Etiquette Tip -->
+        <div class="relative slide-up-delay" style="animation-delay: 0.7s">
+          <div
+            class="tip-card bg-white rounded-3xl p-8 shadow-xl border border-red-50 cursor-pointer card-animation h-full flex flex-col items-center text-center hover:bg-red-50"
+            onclick="toggleTip('etiquette')"
+            data-tip="etiquette"
+          >
+            <!-- Icon Circle -->
+            <div
+              class="w-20 h-20 bg-red-50 rounded-full flex items-center justify-center mb-6 transition-all duration-300 icon-hover"
+            >
+              <svg
+                class="w-10 h-10 text-red-500"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"
+                />
+              </svg>
+            </div>
+
+            <!-- Content -->
+            <h3 class="text-2xl font-bold text-red-500 mb-3">Etiquette</h3>
+            <p class="text-gray-600 leading-relaxed mb-4">
+              Learn customs and cultural norms
+            </p>
+
+            <!-- Click indicator -->
+            <div
+              class="click-indicator text-sm text-red-500 font-medium flex items-center gap-2"
+            >
+              <span>Click to explore</span>
+              <div class="bounce-arrow">→</div>
+            </div>
+          </div>
+
+          <!-- Expanded Content -->
+          <div
+            id="etiquette-expanded"
+            class="expanded-content hidden-expanded absolute top-0 left-0 w-full z-10"
+          >
+            <div
+              class="bg-white rounded-3xl p-8 shadow-2xl border-2 border-red-200 relative overflow-hidden expanded-card"
+            >
+              <!-- Background Pattern -->
+              <div class="absolute inset-0 opacity-5 bg-red-200"></div>
+
+              <!-- Close Button -->
+              <button
+                onclick="closeTip('etiquette')"
+                class="absolute top-4 right-4 w-8 h-8 bg-gray-100 hover:bg-gray-200 rounded-full flex items-center justify-center transition-colors"
+              >
+                <svg
+                  class="w-4 h-4 text-red-500"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M6 18L18 6M6 6l12 12"
+                  />
+                </svg>
+              </button>
+
+              <!-- Header -->
+              <div class="flex items-center gap-4 mb-6">
+                <div
+                  class="w-12 h-12 bg-red-50 rounded-full flex items-center justify-center"
+                >
+                  <svg
+                    class="w-6 h-6 text-red-500"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"
+                    />
+                  </svg>
+                </div>
+                <div>
+                  <h4 class="text-xl font-bold text-red-500">
+                    Cultural Customs & Social Norms
+                  </h4>
+                </div>
+              </div>
+
+              <!-- Points -->
+              <div class="space-y-3 mb-6">
+                <div class="flex items-start gap-3 point-animation">
+                  <svg
+                    class="w-5 h-5 mt-0.5 flex-shrink-0 text-green-500"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+                    />
+                  </svg>
+                  <span class="text-gray-700 text-sm leading-relaxed"
+                    >Learn basic greetings in local language</span
+                  >
+                </div>
+                <div class="flex items-start gap-3 point-animation">
+                  <svg
+                    class="w-5 h-5 mt-0.5 flex-shrink-0 text-orange-500"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"
+                    />
+                  </svg>
+                  <span class="text-gray-700 text-sm leading-relaxed"
+                    >Research tipping customs and amounts</span
+                  >
+                </div>
+                <div class="flex items-start gap-3 point-animation">
+                  <svg
+                    class="w-5 h-5 mt-0.5 flex-shrink-0 text-red-500"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+                    />
+                  </svg>
+                  <span class="text-gray-700 text-sm leading-relaxed"
+                    >Understand dining etiquette and table manners</span
+                  >
+                </div>
+                <div class="flex items-start gap-3 point-animation">
+                  <svg
+                    class="w-5 h-5 mt-0.5 flex-shrink-0 text-green-500"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+                    />
+                  </svg>
+                  <span class="text-gray-700 text-sm leading-relaxed"
+                    >Respect religious sites and dress codes</span
+                  >
+                </div>
+                <div class="flex items-start gap-3 point-animation">
+                  <svg
+                    class="w-5 h-5 mt-0.5 flex-shrink-0 text-blue-500"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+                    />
+                  </svg>
+                  <span class="text-gray-700 text-sm leading-relaxed"
+                    >Learn appropriate gesture meanings</span
+                  >
+                </div>
+              </div>
+
+              <!-- Action Items -->
+              <div class="border-t border-gray-100 pt-4">
+                <h5
+                  class="font-semibold text-red-500 mb-3 text-sm uppercase tracking-wide"
+                >
+                  Action Items
+                </h5>
+                <div class="space-y-2">
+                  <div class="flex items-center gap-2 action-animation">
+                    <div
+                      class="w-2 h-2 bg-blue-500 rounded-full flex-shrink-0"
+                    ></div>
+                    <span class="text-gray-600 text-sm"
+                      >Download translation apps with offline capabilities</span
+                    >
+                  </div>
+                  <div class="flex items-center gap-2 action-animation">
+                    <div
+                      class="w-2 h-2 bg-blue-500 rounded-full flex-shrink-0"
+                    ></div>
+                    <span class="text-gray-600 text-sm"
+                      >Research business card exchange protocols</span
+                    >
+                  </div>
+                  <div class="flex items-center gap-2 action-animation">
+                    <div
+                      class="w-2 h-2 bg-blue-500 rounded-full flex-shrink-0"
+                    ></div>
+                    <span class="text-gray-600 text-sm"
+                      >Learn about gift-giving customs if visiting locals</span
+                    >
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Packing List Tip -->
+        <div class="relative slide-up-delay" style="animation-delay: 0.85s">
+          <div
+            class="tip-card bg-white rounded-3xl p-8 shadow-xl border border-green-50 cursor-pointer card-animation h-full flex flex-col items-center text-center hover:bg-green-50"
+            onclick="toggleTip('packing')"
+            data-tip="packing"
+          >
+            <!-- Icon Circle -->
+            <div
+              class="w-20 h-20 bg-green-50 rounded-full flex items-center justify-center mb-6 transition-all duration-300 icon-hover"
+            >
+              <svg
+                class="w-10 h-10 text-green-500"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"
+                />
+              </svg>
+            </div>
+
+            <!-- Content -->
+            <h3 class="text-2xl font-bold text-green-500 mb-3">Packing List</h3>
+            <p class="text-gray-600 leading-relaxed mb-4">
+              Essential items for your destination
+            </p>
+
+            <!-- Click indicator -->
+            <div
+              class="click-indicator text-sm text-green-500 font-medium flex items-center gap-2"
+            >
+              <span>Click to explore</span>
+              <div class="bounce-arrow">→</div>
+            </div>
+          </div>
+
+          <!-- Expanded Content -->
+          <div
+            id="packing-expanded"
+            class="expanded-content hidden-expanded absolute top-0 left-0 w-full z-10"
+          >
+            <div
+              class="bg-white rounded-3xl p-8 shadow-2xl border-2 border-green-200 relative overflow-hidden expanded-card"
+            >
+              <!-- Background Pattern -->
+              <div class="absolute inset-0 opacity-5 bg-green-50"></div>
+
+              <!-- Close Button -->
+              <button
+                onclick="closeTip('packing')"
+                class="absolute top-4 right-4 w-8 h-8 bg-gray-100 hover:bg-gray-200 rounded-full flex items-center justify-center transition-colors"
+              >
+                <svg
+                  class="w-4 h-4 text-green-500"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M6 18L18 6M6 6l12 12"
+                  />
+                </svg>
+              </button>
+
+              <!-- Header -->
+              <div class="flex items-center gap-4 mb-6">
+                <div
+                  class="w-12 h-12 bg-green-50 rounded-full flex items-center justify-center"
+                >
+                  <svg
+                    class="w-6 h-6 text-green-500"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"
+                    />
+                  </svg>
+                </div>
+                <div>
+                  <h4 class="text-xl font-bold text-green-500">
+                    Smart Packing & Travel Essentials
+                  </h4>
+                </div>
+              </div>
+
+              <!-- Points -->
+              <div class="space-y-3 mb-6">
+                <div class="flex items-start gap-3 point-animation">
+                  <svg
+                    class="w-5 h-5 mt-0.5 flex-shrink-0 text-green-500"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+                    />
+                  </svg>
+                  <span class="text-gray-700 text-sm leading-relaxed"
+                    >Pack versatile clothing items</span
+                  >
+                </div>
+                <div class="flex items-start gap-3 point-animation">
+                  <svg
+                    class="w-5 h-5 mt-0.5 flex-shrink-0 text-orange-500"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"
+                    />
+                  </svg>
+                  <span class="text-gray-700 text-sm leading-relaxed"
+                    >Check airline baggage restrictions</span
+                  >
+                </div>
+                <div class="flex items-start gap-3 point-animation">
+                  <svg
+                    class="w-5 h-5 mt-0.5 flex-shrink-0 text-blue-500"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+                    />
+                  </svg>
+                  <span class="text-gray-700 text-sm leading-relaxed"
+                    >Bring copies of important documents</span
+                  >
+                </div>
+                <div class="flex items-start gap-3 point-animation">
+                  <svg
+                    class="w-5 h-5 mt-0.5 flex-shrink-0 text-green-500"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+                    />
+                  </svg>
+                  <span class="text-gray-700 text-sm leading-relaxed"
+                    >Pack essential medications in carry-on</span
+                  >
+                </div>
+                <div class="flex items-start gap-3 point-animation">
+                  <svg
+                    class="w-5 h-5 mt-0.5 flex-shrink-0 text-blue-500"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+                    />
+                  </svg>
+                  <span class="text-gray-700 text-sm leading-relaxed"
+                    >Research power outlet types and voltages</span
+                  >
+                </div>
+              </div>
+
+              <!-- Action Items -->
+              <div class="border-t border-gray-100 pt-4">
+                <h5
+                  class="font-semibold text-red-500 mb-3 text-sm uppercase tracking-wide"
+                >
+                  Action Items
+                </h5>
+                <div class="space-y-2">
+                  <div class="flex items-center gap-2 action-animation">
+                    <div
+                      class="w-2 h-2 bg-blue-500 rounded-full flex-shrink-0"
+                    ></div>
+                    <span class="text-gray-600 text-sm"
+                      >Create a digital backup of all travel documents</span
+                    >
+                  </div>
+                  <div class="flex items-center gap-2 action-animation">
+                    <div
+                      class="w-2 h-2 bg-blue-500 rounded-full flex-shrink-0"
+                    ></div>
+                    <span class="text-gray-600 text-sm"
+                      >Pack a small first-aid kit with basic supplies</span
+                    >
+                  </div>
+                  <div class="flex items-center gap-2 action-animation">
+                    <div
+                      class="w-2 h-2 bg-blue-500 rounded-full flex-shrink-0"
+                    ></div>
+                    <span class="text-gray-600 text-sm"
+                      >Bring portable chargers and universal adapters</span
+                    >
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <footer class="bg-gray-900 text-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+          <!-- Company Info -->
+          <div>
+            <div class="flex items-center mb-4">
+              <div
+                class="w-8 h-8 bg-gradient-to-br from-blue-500 to-orange-500 rounded-lg flex items-center justify-center"
+              >
+                <i class="fas fa-map-marker-alt text-white"></i>
+              </div>
+              <span
+                class="ml-2 text-xl font-bold bg-gradient-to-r from-blue-400 to-orange-400 bg-clip-text text-transparent"
+              >
+                Holidaylandia
+              </span>
+            </div>
+            <p class="text-gray-400 mb-6">
+              Spain's premier travel company offering unforgettable journeys
+              from the Mediterranean to Turkey's stunning coast. Navigate your
+              next adventure with our expert guides and personalized
+              experiences.
+            </p>
+            <div class="flex space-x-4">
+              <i
+                class="fab fa-facebook text-gray-400 hover:text-blue-400 cursor-pointer transition-colors"
+              ></i>
+              <i
+                class="fab fa-instagram text-gray-400 hover:text-orange-400 cursor-pointer transition-colors"
+              ></i>
+              <i
+                class="fab fa-twitter text-gray-400 hover:text-blue-400 cursor-pointer transition-colors"
+              ></i>
+              <i
+                class="fab fa-youtube text-gray-400 hover:text-red-400 cursor-pointer transition-colors"
+              ></i>
+            </div>
+          </div>
+
+          <!-- Quick Links -->
+          <div>
+            <h3 class="text-lg font-semibold mb-4">Quick Links</h3>
+            <ul class="space-y-2">
+              <li>
+                <a
+                  href="index.html"
+                  class="text-gray-400 hover:text-white transition-colors"
+                  >Home</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#destinations"
+                  class="text-gray-400 hover:text-white transition-colors"
+                  >Destinations</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#tours"
+                  class="text-gray-400 hover:text-white transition-colors"
+                  >Tours</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#about"
+                  class="text-gray-400 hover:text-white transition-colors"
+                  >About Us</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#faq"
+                  class="text-gray-400 hover:text-white transition-colors"
+                  >FAQ</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#contact"
+                  class="text-gray-400 hover:text-white transition-colors"
+                  >Contact</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <!-- Services -->
+          <div>
+            <h3 class="text-lg font-semibold mb-4">Tour Categories</h3>
+            <ul class="space-y-2">
+              <li>
+                <a
+                  href="#"
+                  class="text-gray-400 hover:text-orange-400 transition-colors"
+                  >Cultural Tours</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-gray-400 hover:text-blue-400 transition-colors"
+                  >Beach Holidays</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-gray-400 hover:text-yellow-400 transition-colors"
+                  >Adventure Packages</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-gray-400 hover:text-white transition-colors"
+                  >Custom Itineraries</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-gray-400 hover:text-white transition-colors"
+                  >24/7 Support</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <!-- Contact Info -->
+          <div>
+            <h3 class="text-lg font-semibold mb-4">Contact Info</h3>
+            <div class="space-y-4">
+              <div class="flex items-center">
+                <i class="fas fa-phone text-blue-400 mr-3"></i>
+                <span class="text-gray-400">+34 91 123 4567</span>
+              </div>
+              <div class="flex items-center">
+                <i class="fas fa-envelope text-orange-400 mr-3"></i>
+                <span class="text-gray-400">hello@holidaylandia.es</span>
+              </div>
+              <div class="flex items-start">
+                <i class="fas fa-map-marker-alt text-yellow-400 mr-3 mt-1"></i>
+                <span class="text-gray-400"
+                  >Calle Gran Vía 123<br />Madrid 28013, Spain</span
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="border-t border-gray-800 mt-12 pt-8">
+          <div class="flex flex-col md:flex-row justify-between items-center">
+            <p class="text-gray-400 text-sm">
+              © 2025 Holidaylandia. All rights reserved.
+            </p>
+            <div class="flex space-x-6 mt-4 md:mt-0">
+              <a
+                href="#"
+                class="text-gray-400 hover:text-white text-sm transition-colors"
+                >Privacy Policy</a
+              >
+              <a
+                href="#"
+                class="text-gray-400 hover:text-white text-sm transition-colors"
+                >Terms of Service</a
+              >
+              <a
+                href="#"
+                class="text-gray-400 hover:text-white text-sm transition-colors"
+                >Cookie Policy</a
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+    <script>
+      let currentExpandedTip = null;
+
+      function toggleTip(tipName) {
+        if (currentExpandedTip === tipName) {
+          closeTip(tipName);
+          return;
+        }
+
+        // Close any currently expanded tip
+        if (currentExpandedTip) {
+          closeTip(currentExpandedTip);
+        }
+
+        // Open the new tip
+        const expandedElement = document.getElementById(tipName + "-expanded");
+        const tipCard = document.querySelector(`[data-tip="${tipName}"]`);
+        const clickIndicator = tipCard.querySelector(".click-indicator");
+
+        if (expandedElement && tipCard) {
+          expandedElement.classList.remove("hidden-expanded");
+          tipCard.classList.add("ring-4", "ring-white", "shadow-3xl");
+          clickIndicator.style.opacity = "0";
+          clickIndicator.style.transform = "translateY(-10px)";
+
+          currentExpandedTip = tipName;
+
+          // Add staggered animation to points and action items
+          setTimeout(() => {
+            const points = expandedElement.querySelectorAll(".point-animation");
+            const actions =
+              expandedElement.querySelectorAll(".action-animation");
+
+            points.forEach((point, index) => {
+              setTimeout(() => {
+                point.style.animation = `slideInLeft 0.3s ease-out`;
+              }, index * 100);
+            });
+
+            actions.forEach((action, index) => {
+              setTimeout(() => {
+                action.style.animation = `slideInLeft 0.3s ease-out`;
+              }, 500 + index * 100);
+            });
+          }, 100);
+        }
+      }
+
+      function closeTip(tipName) {
+        const expandedElement = document.getElementById(tipName + "-expanded");
+        const tipCard = document.querySelector(`[data-tip="${tipName}"]`);
+        const clickIndicator = tipCard.querySelector(".click-indicator");
+
+        if (expandedElement && tipCard) {
+          expandedElement.classList.add("hidden-expanded");
+          tipCard.classList.remove("ring-4", "ring-white", "shadow-3xl");
+          clickIndicator.style.opacity = "1";
+          clickIndicator.style.transform = "translateY(0)";
+
+          if (currentExpandedTip === tipName) {
+            currentExpandedTip = null;
+          }
+        }
+      }
+
+      // Close expanded content when clicking outside
+      document.addEventListener("click", function (event) {
+        if (currentExpandedTip) {
+          const expandedElement = document.getElementById(
+            currentExpandedTip + "-expanded"
+          );
+          const tipCard = document.querySelector(
+            `[data-tip="${currentExpandedTip}"]`
+          );
+
+          if (
+            expandedElement &&
+            !expandedElement.contains(event.target) &&
+            !tipCard.contains(event.target)
+          ) {
+            closeTip(currentExpandedTip);
+          }
+        }
+      });
+
+      // Prevent clicks inside expanded content from bubbling up
+      document
+        .querySelectorAll(".expanded-content")
+        .forEach((expandedContent) => {
+          expandedContent.addEventListener("click", function (event) {
+            event.stopPropagation();
+          });
+        });
+
+      // Initialize page animations
+      document.addEventListener("DOMContentLoaded", function () {
+        // Apply initial fade-in animations
+        const elements = document.querySelectorAll(
+          ".fade-in, .fade-in-delay, .slide-up-delay"
+        );
+        elements.forEach((element) => {
+          element.style.opacity = "0";
+          element.style.transform = "translateY(20px)";
+        });
+
+        // Trigger animations
+        setTimeout(() => {
+          elements.forEach((element, index) => {
+            setTimeout(() => {
+              element.style.transition =
+                "opacity 0.8s ease-out, transform 0.8s ease-out";
+              element.style.opacity = "1";
+              element.style.transform = "translateY(0)";
+            }, index * 150);
+          });
+        }, 100);
+      });
+
+      // Scroll animations
+      function setupScrollAnimations() {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("visible");
+                // Add staggered delays for child elements
+                const children = entry.target.querySelectorAll(
+                  ".fade-up, .fade-left, .fade-right, .scale-up"
+                );
+                children.forEach((child, index) => {
+                  setTimeout(() => {
+                    child.classList.add("visible");
+                  }, index * 100);
+                });
+              }
+            });
+          },
+          {
+            threshold: 0.1,
+            rootMargin: "0px 0px -50px 0px",
+          }
+        );
+
+        document
+          .querySelectorAll(".fade-up, .fade-left, .fade-right, .scale-up")
+          .forEach((el) => {
+            observer.observe(el);
+          });
+      }
+
+      // NAVBAR SECTIONS
+      const mobileMenuToggle = document.getElementById("mobile-menu-toggle");
+      const mobileMenu = document.getElementById("mobile-menu");
+      const menuIcon = document.getElementById("menu-icon");
+
+      mobileMenuToggle.addEventListener("click", function () {
+        mobileMenu.classList.toggle("hidden");
+        if (mobileMenu.classList.contains("hidden")) {
+          menuIcon.className = "fas fa-bars text-xl";
+        } else {
+          menuIcon.className = "fas fa-times text-xl";
+        }
+      });
+
+      // Close mobile menu when clicking on links
+      const mobileLinks = document.querySelectorAll(".mobile-link");
+      mobileLinks.forEach((link) => {
+        link.addEventListener("click", function () {
+          mobileMenu.classList.add("hidden");
+          menuIcon.className = "fas fa-bars text-xl";
+        });
+      });
+
+      // Smooth scrolling for navigation links
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener("click", function (e) {
+          e.preventDefault();
+          const target = document.querySelector(this.getAttribute("href"));
+          if (target) {
+            const offsetTop = target.offsetTop - 80; // Account for fixed header
+            window.scrollTo({
+              top: offsetTop,
+              behavior: "smooth",
+            });
+          }
+        });
+      });
+
+      // Filter functionality
+      const filterButtons = document.querySelectorAll(".filter-btn");
+      const destinationCards = document.querySelectorAll(".destination-card");
+
+      filterButtons.forEach((btn) => {
+        btn.addEventListener("click", function () {
+          // Remove active class from all buttons
+          filterButtons.forEach((b) => b.classList.remove("active"));
+          // Add active class to clicked button
+          this.classList.add("active");
+
+          const filter = this.getAttribute("data-filter");
+
+          destinationCards.forEach((card) => {
+            if (
+              filter === "all" ||
+              card.getAttribute("data-category") === filter
+            ) {
+              card.style.display = "block";
+              setTimeout(() => {
+                card.style.opacity = "1";
+                card.style.transform = "translateY(0)";
+              }, 100);
+            } else {
+              card.style.opacity = "0";
+              card.style.transform = "translateY(20px)";
+              setTimeout(() => {
+                card.style.display = "none";
+              }, 300);
+            }
+          });
+        });
+      });
+
+      // Image gallery navigation
+      document.querySelectorAll(".gallery-nav").forEach((btn) => {
+        btn.addEventListener("click", function (e) {
+          e.stopPropagation();
+          const container = this.closest(".gallery-container");
+          const images = container.querySelectorAll(".gallery-image");
+          const currentImage = container.querySelector(".gallery-image.active");
+          const currentIndex = Array.from(images).indexOf(currentImage);
+          const direction = this.getAttribute("data-direction");
+
+          let nextIndex;
+          if (direction === "next") {
+            nextIndex = (currentIndex + 1) % images.length;
+          } else {
+            nextIndex =
+              currentIndex === 0 ? images.length - 1 : currentIndex - 1;
+          }
+
+          currentImage.classList.remove("active");
+          currentImage.classList.add("hidden");
+          images[nextIndex].classList.remove("hidden");
+          images[nextIndex].classList.add("active");
+        });
+      });
+      // Hotel data
+      const hotels = [
+        {
+          id: 1,
+          name: "Royal Palace Resort",
+          location: "Maldives",
+          category: "Ultra Luxury / VIP",
+          image:
+            "https://images.unsplash.com/photo-1743356174408-a4d2dd23230e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxsdXh1cnklMjByZXNvcnQlMjBtYWxkaXZlcyUyMG92ZXJ3YXRlcnxlbnwxfHx8fDE3NTY5MTI0NTZ8MA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral",
+          images: [
+            "https://images.unsplash.com/photo-1743356174408-a4d2dd23230e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxsdXh1cnklMjByZXNvcnQlMjBtYWxkaXZlcyUyMG92ZXJ3YXRlcnxlbnwxfHx8fDE3NTY5MTI0NTZ8MA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral",
+            "https://images.unsplash.com/photo-1718071101959-34de414a0e0f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxsdXh1cnklMjByZXNvcnQlMjBtYWxkaXZlcyUyMGludGVyaW9yJTIwc3VpdGV8ZW58MXx8fHwxNzU2OTEyNzg1fDA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral",
+            "https://images.unsplash.com/photo-1610372992112-8c16a526b9c8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxtYWxkaXZlcyUyMHJlc29ydCUyMHBvb2wlMjB2aWxsYSUyMGRlY2t8ZW58MXx8fHwxNzU2OTEyNzg5fDA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral",
+            "https://images.unsplash.com/photo-1590547358380-bd9e80e5f9b4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxtYWxkaXZlcyUyMHJlc29ydCUyMHJlc3RhdXJhbnQlMjBkaW5pbmd8ZW58MXx8fHwxNzU2OTEyNzkxfDA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral",
+          ],
+          description:
+            "Experience ultimate luxury with overwater villas and world-class service.",
+          amenities: ["Private Beach", "Spa", "Fine Dining", "Water Sports"],
+        },
+        {
+          id: 2,
+          name: "Grand Mountain Lodge",
+          location: "Swiss Alps",
+          category: "Luxury",
+          image:
+            "https://images.unsplash.com/photo-1740906574195-b38f8c54e51b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxtb3VudGFpbiUyMGxvZGdlJTIwc3dpc3MlMjBhbHBzfGVufDF8fHx8MTc1NjkxMjQ1N3ww&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral",
+          images: [
+            "https://images.unsplash.com/photo-1740906574195-b38f8c54e51b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxtb3VudGFpbiUyMGxvZGdlJTIwc3dpc3MlMjBhbHBzfGVufDF8fHx8MTc1NjkxMjQ1N3ww&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral",
+            "https://images.unsplash.com/photo-1677252982081-78988444e66e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxzd2lzcyUyMG1vdW50YWluJTIwbG9kZ2UlMjBpbnRlcmlvciUyMGx1eHVyeXxlbnwxfHx8fDE3NTY5MTI3OTR8MA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral",
+            "https://images.unsplash.com/photo-1594887452593-2a5a79d2a845?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxzd2lzcyUyMGFscHMlMjBza2klMjByZXNvcnQlMjBzcGElMjB3ZWxsbmVzc3xlbnwxfHx8fDE3NTY5MTI3OTd8MA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral",
+            "https://images.unsplash.com/photo-1728832222215-ee212e91ca98?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxtb3VudGFpbiUyMGxvZGdlJTIwcmVzdGF1cmFudCUyMGZpbmUlMjBkaW5pbmd8ZW58MXx8fHwxNzU2OTEyODAwfDA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral",
+          ],
+          description:
+            "Breathtaking alpine views with premium amenities and cozy luxury.",
+          amenities: [
+            "Ski Access",
+            "Wellness Center",
+            "Gourmet Restaurant",
+            "Concierge",
+          ],
+        },
+        {
+          id: 3,
+          name: "Ocean View Hotel",
+          location: "California Coast",
+          category: "Comfort",
+          image:
+            "https://images.unsplash.com/photo-1648132249480-2f433f2d6e34?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxvY2VhbiUyMHZpZXclMjBob3RlbCUyMGNhbGlmb3JuaWF8ZW58MXx8fHwxNzU2OTEyNDU3fDA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral",
+          images: [
+            "https://images.unsplash.com/photo-1648132249480-2f433f2d6e34?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxvY2VhbiUyMHZpZXclMjBob3RlbCUyMGNhbGlmb3JuaWF8ZW58MXx8fHwxNzU2OTEyNDU3fDA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral",
+            "https://images.unsplash.com/photo-1659044283004-4cb702a82644?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxjYWxpZm9ybmlhJTIwYmVhY2glMjBob3RlbCUyMHJvb20lMjBvY2VhbiUyMHZpZXd8ZW58MXx8fHwxNzU2OTEyODA0fDA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral",
+            "https://images.unsplash.com/photo-1623718649591-311775a30c43?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxiZWFjaCUyMGhvdGVsJTIwcG9vbCUyMGNhbGlmb3JuaWElMjBjb2FzdHxlbnwxfHx8fDE3NTY5MTI4MDd8MA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral",
+            "https://images.unsplash.com/photo-1648126506769-6459f2cd546f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxjYWxpZm9ybmlhJTIwaG90ZWwlMjB0ZXJyYWNlJTIwYmFsY29ueSUyMHN1bnNldHxlbnwxfHx8fDE3NTY5MTI4MTB8MA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral",
+          ],
+          description:
+            "Comfortable seaside accommodations with stunning ocean views.",
+          amenities: ["Ocean View", "Pool", "Restaurant", "Free WiFi"],
+        },
+        {
+          id: 4,
+          name: "City Center Inn",
+          location: "New York",
+          category: "Budget Friendly",
+          image:
+            "https://images.unsplash.com/photo-1561077315-907dd35ebbbf?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxjaXR5JTIwaG90ZWwlMjBuZXclMjB5b3JrJTIwc2t5bGluZXxlbnwxfHx8fDE3NTY5MTI0NTh8MA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral",
+          images: [
+            "https://images.unsplash.com/photo-1561077315-907dd35ebbbf?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxjaXR5JTIwaG90ZWwlMjBuZXclMjB5b3JrJTIwc2t5bGluZXxlbnwxfHx8fDE3NTY5MTI0NTh8MA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral",
+            "https://images.unsplash.com/photo-1749310726959-d8fccfef7ee4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxuZXclMjB5b3JrJTIwY2l0eSUyMGhvdGVsJTIwbG9iYnklMjBtb2Rlcm58ZW58MXx8fHwxNzU2OTEyODE0fDA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral",
+            "https://images.unsplash.com/photo-1644688718955-8e4bfba01c08?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxuZXclMjB5b3JrJTIwY2l0eSUyMGhvdGVsJTIwcm9vbSUyMGJ1c2luZXNzfGVufDF8fHx8MTc1NjkxMjgxN3ww&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral",
+            "https://images.unsplash.com/photo-1612073584622-335da5fadd8a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxtYW5oYXR0YW4lMjBob3RlbCUyMGd5bSUyMGZpdG5lc3MlMjBjZW50ZXJ8ZW58MXx8fHwxNzU2OTEyODIxfDA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral",
+          ],
+          description:
+            "Affordable comfort in the heart of the city with modern amenities.",
+          amenities: [
+            "City Center",
+            "24/7 Reception",
+            "Business Center",
+            "Gym",
+          ],
+        },
+        {
+          id: 5,
+          name: "Tropical Paradise Resort",
+          location: "Bali",
+          category: "Luxury",
+          image:
+            "https://images.unsplash.com/photo-1638061784055-be219609a779?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHx0cm9waWNhbCUyMHJlc29ydCUyMGJhbGklMjBwb29sfGVufDF8fHx8MTc1NjkxMjQ1OXww&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral",
+          images: [
+            "https://images.unsplash.com/photo-1638061784055-be219609a779?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHx0cm9waWNhbCUyMHJlc29ydCUyMGJhbGklMjBwb29sfGVufDF8fHx8MTc1NjkxMjQ1OXww&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral",
+            "https://images.unsplash.com/photo-1728048756766-55208c6feb87?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxiYWxpJTIwdHJvcGljYWwlMjByZXNvcnQlMjB2aWxsYSUyMGludGVyaW9yfGVufDF8fHx8MTc1NjkxMjgyNHww&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral",
+            "https://images.unsplash.com/photo-1596178060671-7a80dc8059ea?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxiYWxpJTIwcmVzb3J0JTIwc3BhJTIwdHJvcGljYWwlMjBtYXNzYWdlfGVufDF8fHx8MTc1NjkxMjgyOXww&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral",
+            "https://images.unsplash.com/photo-1653189382425-14a632e49173?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxiYWxpJTIwdHJvcGljYWwlMjBiZWFjaCUyMHJlc29ydCUyMHN1bnJpc2V8ZW58MXx8fHwxNzU2OTEyODMyfDA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral",
+          ],
+          description:
+            "Luxury resort surrounded by lush tropical gardens and pristine beaches.",
+          amenities: [
+            "Tropical Garden",
+            "Infinity Pool",
+            "Spa Treatments",
+            "Beach Access",
+          ],
+        },
+        {
+          id: 6,
+          name: "Historic Downtown Hotel",
+          location: "Prague",
+          category: "Comfort",
+          image:
+            "https://images.unsplash.com/photo-1745616376202-3d83e6821ca2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxoaXN0b3JpYyUyMGhvdGVsJTIwcHJhZ3VlJTIwYXJjaGl0ZWN0dXJlfGVufDF8fHx8MTc1NjkxMjQ1OHww&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral",
+          images: [
+            "https://images.unsplash.com/photo-1745616376202-3d83e6821ca2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxoaXN0b3JpYyUyMGhvdGVsJTIwcHJhZ3VlJTIwYXJjaGl0ZWN0dXJlfGVufDF8fHx8MTc1NjkxMjQ1OHww&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral",
+            "https://images.unsplash.com/photo-1438954936179-786078772609?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxwcmFndWUlMjBoaXN0b3JpYyUyMGhvdGVsJTIwcm9vbSUyMGVsZWdhbnR8ZW58MXx8fHwxNzU2OTEyODM2fDA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral",
+            "https://images.unsplash.com/photo-1576444668384-4ff13c830a20?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxwcmFndWUlMjBoaXN0b3JpYyUyMGhvdGVsJTIwbG9iYnklMjBjaGFuZGVsaWVyfGVufDF8fHx8MTc1NjkxMjg0MXww&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral",
+            "https://images.unsplash.com/photo-1703438639374-e1bfab3039ae?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxwcmFndWUlMjBob3RlbCUyMHJlc3RhdXJhbnQlMjB0cmFkaXRpb25hbCUyMGN6ZWNofGVufDF8fHx8MTc1NjkxMjg0NXww&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral",
+          ],
+          description:
+            "Charming historic hotel in the heart of Prague's old town.",
+          amenities: [
+            "Historic Building",
+            "Central Location",
+            "Traditional Restaurant",
+            "Tour Desk",
+          ],
+        },
+      ];
+
+      const categories = [
+        "All",
+        "Luxury",
+        "Comfort",
+        "Budget Friendly",
+        "Ultra Luxury / VIP",
+      ];
+
+      // Global state
+      let activeCategory = "All";
+      let currentHotel = null;
+      let currentImageIndex = 0;
+
+      // Initialize the page
+      function init() {
+        renderCategoryFilters();
+        renderHotels();
+        setupCarousel();
+
+        // Initialize Lucide icons
+        lucide.createIcons();
+      }
+
+      // Render category filter buttons
+      function renderCategoryFilters() {
+        const filtersContainer = document.getElementById("categoryFilters");
+        filtersContainer.innerHTML = categories
+          .map(
+            (category) => `
+                <button
+                    onclick="filterByCategory('${category}')"
+                    class="rounded-full px-6 py-3 text-sm font-medium transition-all duration-300 whitespace-nowrap ${
+                      activeCategory === category
+                        ? "bg-gradient-to-r from-orange-500 to-yellow-500 text-white shadow-lg transform scale-105"
+                        : "bg-white/80 backdrop-blur-sm border border-gray-300 text-gray-700 hover:bg-gradient-to-r hover:from-orange-100 hover:to-yellow-100 hover:border-orange-300 hover:shadow-md hover:transform hover:scale-102"
+                    }"
+                >
+                    ${category}
+                </button>
+            `
+          )
+          .join("");
+      }
+
+      // Filter hotels by category
+      function filterByCategory(category) {
+        activeCategory = category;
+        renderCategoryFilters();
+        renderHotels();
+      }
+
+      // Render hotel cards
+      function renderHotels() {
+        const filteredHotels =
+          activeCategory === "All"
+            ? hotels
+            : hotels.filter((hotel) => hotel.category === activeCategory);
+
+        const hotelsGrid = document.getElementById("hotelsGrid");
+        hotelsGrid.innerHTML = filteredHotels
+          .map(
+            (hotel) => `
+                <div class="bg-white/80 backdrop-blur-sm rounded-3xl overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-300 hover:transform hover:-translate-y-2 flex flex-col h-full">
+                    <div class="aspect-video relative overflow-hidden">
+                        <img
+                            src="${hotel.image}"
+                            alt="${hotel.name}"
+                            class="w-full h-full object-cover transition-transform duration-300 hover:scale-110"
+                            loading="lazy"
+                        />
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
+                        <div class="absolute top-4 right-4">
+                            <span class="bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full text-sm text-gray-800 shadow-md">
+                                ${hotel.category}
+                            </span>
+                        </div>
+                    </div>
+                    
+                    <div class="p-6 flex flex-col flex-grow">
+                        <h3 class="text-2xl font-bold text-gray-800 mb-2">${
+                          hotel.name
+                        }</h3>
+                        <p class="text-orange-600 mb-3">${hotel.location}</p>
+                        <p class="text-gray-600 mb-4 flex-grow">${
+                          hotel.description
+                        }</p>
+                        
+                        <div class="mb-6">
+                            <div class="flex flex-wrap gap-2">
+                                ${hotel.amenities
+                                  .slice(0, 3)
+                                  .map(
+                                    (amenity) => `
+                                    <span class="bg-gray-100 px-3 py-1 rounded-full text-sm text-gray-700">
+                                        ${amenity}
+                                    </span>
+                                `
+                                  )
+                                  .join("")}
+                                ${
+                                  hotel.amenities.length > 3
+                                    ? `
+                                    <span class="bg-gray-100 px-3 py-1 rounded-full text-sm text-gray-700">
+                                        +${hotel.amenities.length - 3} more
+                                    </span>
+                                `
+                                    : ""
+                                }
+                            </div>
+                        </div>
+                        
+                        <button
+                            onclick="openModal(${hotel.id})"
+                            class="w-full bg-gradient-to-r from-blue-500 to-cyan-500 hover:from-blue-600 hover:to-cyan-600 text-white py-3 px-6 rounded-full transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-105 font-medium mt-auto"
+                        >
+                            Get In Touch
+                        </button>
+                    </div>
+                </div>
+            `
+          )
+          .join("");
+      }
+
+      // Open modal
+      function openModal(hotelId) {
+        currentHotel = hotelId
+          ? hotels.find((hotel) => hotel.id === hotelId)
+          : null;
+        currentImageIndex = 0;
+
+        const modalTitle = document.getElementById("modalTitle");
+        const hotelInfo = document.getElementById("hotelInfo");
+
+        if (currentHotel) {
+          modalTitle.textContent = `Inquire About ${currentHotel.name}`;
+          hotelInfo.classList.remove("hidden");
+          setupHotelInfo();
+        } else {
+          modalTitle.textContent = "Custom Hotel Inquiry";
+          hotelInfo.classList.add("hidden");
+        }
+
+        document.getElementById("modalOverlay").classList.remove("hidden");
+        document.body.style.overflow = "hidden";
+
+        // Reset form
+        document.getElementById("contactForm").reset();
+
+        // Re-initialize icons for the modal
+        setTimeout(() => {
+          lucide.createIcons();
+        }, 100);
+      }
+
+      // Close modal
+      function closeModal() {
+        document.getElementById("modalOverlay").classList.add("hidden");
+        document.body.style.overflow = "auto";
+        currentHotel = null;
+      }
+
+      // Setup hotel information in modal
+      function setupHotelInfo() {
+        if (!currentHotel) return;
+
+        const carousel = document.getElementById("imageCarousel");
+        const imageCounter = document.getElementById("imageCounter");
+        const description = document.getElementById("hotelDescription");
+        const amenities = document.getElementById("hotelAmenities");
+
+        // Setup carousel images
+        carousel.innerHTML = currentHotel.images
+          .map(
+            (image, index) => `
+                <div class="carousel-slide aspect-video relative">
+                    <img
+                        src="${image}"
+                        alt="${currentHotel.name} - Image ${index + 1}"
+                        class="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
+                        loading="lazy"
+                    />
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent"></div>
+                    ${
+                      index === 0
+                        ? `
+                        <div class="absolute bottom-4 left-4 text-white">
+                            <h3 class="text-xl font-semibold drop-shadow-lg">${currentHotel.name}</h3>
+                            <p class="flex items-center gap-1 drop-shadow-md">
+                                <i data-lucide="map-pin" class="w-4 h-4"></i>
+                                ${currentHotel.location}
+                            </p>
+                        </div>
+                        <div class="absolute top-4 right-4">
+                            <span class="bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full text-sm text-gray-800 shadow-lg">
+                                ${currentHotel.category}
+                            </span>
+                        </div>
+                    `
+                        : ""
+                    }
+                </div>
+            `
+          )
+          .join("");
+
+        // Update image counter
+        imageCounter.textContent = `${currentHotel.images.length} photos`;
+
+        // Update description
+        description.textContent = currentHotel.description;
+
+        // Update amenities
+        amenities.innerHTML =
+          currentHotel.amenities
+            .slice(0, 4)
+            .map(
+              (amenity) => `
+                <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-xs">
+                    ${amenity}
+                </span>
+            `
+            )
+            .join("") +
+          (currentHotel.amenities.length > 4
+            ? `
+                <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-xs">
+                    +${currentHotel.amenities.length - 4} more
+                </span>
+            `
+            : "");
+
+        updateCarouselPosition();
+      }
+
+      // Setup carousel navigation
+      function setupCarousel() {
+        document.getElementById("prevButton").addEventListener("click", () => {
+          if (currentHotel && currentImageIndex > 0) {
+            currentImageIndex--;
+            updateCarouselPosition();
+          }
+        });
+
+        document.getElementById("nextButton").addEventListener("click", () => {
+          if (
+            currentHotel &&
+            currentImageIndex < currentHotel.images.length - 1
+          ) {
+            currentImageIndex++;
+            updateCarouselPosition();
+          }
+        });
+      }
+
+      // Update carousel position
+      function updateCarouselPosition() {
+        if (!currentHotel) return;
+
+        const carousel = document.getElementById("imageCarousel");
+        const translateX = -currentImageIndex * 100;
+        carousel.style.transform = `translateX(${translateX}%)`;
+
+        // Update navigation buttons
+        const prevButton = document.getElementById("prevButton");
+        const nextButton = document.getElementById("nextButton");
+
+        prevButton.style.opacity = currentImageIndex === 0 ? "0.5" : "1";
+        nextButton.style.opacity =
+          currentImageIndex === currentHotel.images.length - 1 ? "0.5" : "1";
+      }
+
+      // Handle form submission
+      document
+        .getElementById("contactForm")
+        .addEventListener("submit", async (e) => {
+          e.preventDefault();
+
+          const submitButton = document.getElementById("submitButton");
+          const submitText = document.getElementById("submitText");
+          const submitLoader = document.getElementById("submitLoader");
+
+          submitButton.disabled = true;
+          submitText.classList.add("hidden");
+          submitLoader.classList.remove("hidden");
+
+          try {
+            // Simulate form submission
+            await new Promise((resolve) => setTimeout(resolve, 2000));
+
+            const formData = new FormData(e.target);
+            const data = Object.fromEntries(formData);
+
+            // Create email content
+            const emailContent = `
+Hotel Inquiry from ${data.name}
+
+Hotel: ${currentHotel ? currentHotel.name : "Custom Request"}
+${currentHotel ? `Location: ${currentHotel.location}` : ""}
+
+Guest Information:
+- Name: ${data.name}
+- Email: ${data.email}
+- Phone: ${data.phone || "Not provided"}
+- Check-in: ${data.checkin}
+- Check-out: ${data.checkout}
+- Number of Guests: ${data.guests}
+- Preferred Contact Method: ${data.contactPreference}
+
+Special Requests:
+${data.requests || "None"}
+
+Please contact this guest to discuss their booking requirements.
+                `;
+
+            console.log("Email would be sent with content:", emailContent);
+
+            showToast(
+              "Your inquiry has been sent! We'll contact you within 24 hours.",
+              "success"
+            );
+
+            // Reset form and close modal
+            e.target.reset();
+            setTimeout(closeModal, 1000);
+          } catch (error) {
+            showToast("Failed to send inquiry. Please try again.", "error");
+          } finally {
+            submitButton.disabled = false;
+            submitText.classList.remove("hidden");
+            submitLoader.classList.add("hidden");
+          }
+        });
+
+      // Toast notification system
+      function showToast(message, type = "info") {
+        const toastContainer = document.getElementById("toastContainer");
+        const toastId = Date.now();
+
+        const toastHtml = `
+                <div id="toast-${toastId}" class="toast bg-white border border-gray-200 rounded-lg shadow-lg p-4 max-w-sm">
+                    <div class="flex items-center">
+                        <div class="flex-shrink-0">
+                            ${
+                              type === "success"
+                                ? '<div class="w-4 h-4 bg-green-500 rounded-full flex items-center justify-center"><i data-lucide="check" class="w-3 h-3 text-white"></i></div>'
+                                : '<div class="w-4 h-4 bg-red-500 rounded-full flex items-center justify-center"><i data-lucide="x" class="w-3 h-3 text-white"></i></div>'
+                            }
+                        </div>
+                        <div class="ml-3">
+                            <p class="text-sm font-medium text-gray-900">${message}</p>
+                        </div>
+                        <button onclick="removeToast(${toastId})" class="ml-4 text-gray-400 hover:text-gray-600">
+                            <i data-lucide="x" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+            `;
+
+        toastContainer.insertAdjacentHTML("beforeend", toastHtml);
+
+        // Initialize icons for the toast
+        lucide.createIcons();
+
+        // Auto remove after 4 seconds
+        setTimeout(() => {
+          removeToast(toastId);
+        }, 4000);
+      }
+
+      function removeToast(toastId) {
+        const toast = document.getElementById(`toast-${toastId}`);
+        if (toast) {
+          toast.classList.add("removing");
+          setTimeout(() => {
+            toast.remove();
+          }, 300);
+        }
+      }
+
+      // Close modal when clicking outside
+      document.getElementById("modalOverlay").addEventListener("click", (e) => {
+        if (e.target === document.getElementById("modalOverlay")) {
+          closeModal();
+        }
+      });
+
+      // Handle keyboard events
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          closeModal();
+        }
+
+        // Carousel navigation
+        if (
+          !document
+            .getElementById("modalOverlay")
+            .classList.contains("hidden") &&
+          currentHotel
+        ) {
+          if (e.key === "ArrowLeft" && currentImageIndex > 0) {
+            currentImageIndex--;
+            updateCarouselPosition();
+          } else if (
+            e.key === "ArrowRight" &&
+            currentImageIndex < currentHotel.images.length - 1
+          ) {
+            currentImageIndex++;
+            updateCarouselPosition();
+          }
+        }
+      });
+
+      // Initialize the application
+      document.addEventListener("DOMContentLoaded", init);
+    </script>
+  </body>
+</html>
