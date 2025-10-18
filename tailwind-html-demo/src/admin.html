@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Panel - Holidaylandia</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      .modal {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.6);
+        z-index: 1000;
+      }
+      .modal.active {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+    </style>
+  </head>
+  <body class="bg-gray-100">
+    <!-- Login Screen -->
+    <div id="login-screen" class="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-500 to-orange-500">
+      <div class="bg-white p-8 rounded-2xl shadow-2xl w-full max-w-md">
+        <div class="text-center mb-8">
+          <h1 class="text-3xl font-bold text-gray-800 mb-2">Admin Panel</h1>
+          <p class="text-gray-600">Holidaylandia Tour Management</p>
+        </div>
+        <form id="login-form" class="space-y-6">
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-2">Username</label>
+            <input
+              type="text"
+              id="username"
+              class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+              required
+            />
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-2">Password</label>
+            <input
+              type="password"
+              id="password"
+              class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+              required
+            />
+          </div>
+          <div id="login-error" class="hidden text-red-600 text-sm text-center"></div>
+          <button
+            type="submit"
+            class="w-full bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-lg font-medium transition-colors"
+          >
+            <i class="fas fa-sign-in-alt mr-2"></i>Login
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Admin Dashboard -->
+    <div id="admin-dashboard" class="hidden">
+      <!-- Header -->
+      <header class="bg-white shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+          <div class="flex justify-between items-center">
+            <div>
+              <h1 class="text-2xl font-bold text-gray-800">Tour Management</h1>
+              <p class="text-sm text-gray-600">Manage your tours and packages</p>
+            </div>
+            <button
+              onclick="logout()"
+              class="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg transition-colors"
+            >
+              <i class="fas fa-sign-out-alt mr-2"></i>Logout
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Action Bar -->
+        <div class="mb-6 flex justify-between items-center">
+          <div class="text-gray-700">
+            <span id="tour-count" class="font-semibold">0</span> tours total
+          </div>
+          <button
+            onclick="openAddTourModal()"
+            class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg transition-colors font-medium"
+          >
+            <i class="fas fa-plus mr-2"></i>Add New Tour
+          </button>
+        </div>
+
+        <!-- Loading Indicator -->
+        <div id="loading" class="text-center py-12">
+          <i class="fas fa-spinner fa-spin text-4xl text-blue-600"></i>
+          <p class="text-gray-600 mt-4">Loading tours...</p>
+        </div>
+
+        <!-- Tours Grid -->
+        <div id="tours-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 hidden"></div>
+
+        <!-- Empty State -->
+        <div id="empty-state" class="hidden text-center py-12">
+          <i class="fas fa-map-marked-alt text-gray-400 text-6xl mb-4"></i>
+          <h3 class="text-xl font-semibold text-gray-600 mb-2">No tours yet</h3>
+          <p class="text-gray-500 mb-6">Start by adding your first tour package</p>
+          <button
+            onclick="openAddTourModal()"
+            class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg transition-colors font-medium"
+          >
+            <i class="fas fa-plus mr-2"></i>Add Your First Tour
+          </button>
+        </div>
+      </main>
+    </div>
+
+    <!-- Add/Edit Tour Modal -->
+    <div id="tour-modal" class="modal">
+      <div class="bg-white rounded-2xl shadow-2xl w-full max-w-2xl mx-4 max-h-[90vh] overflow-y-auto">
+        <div class="p-6 border-b border-gray-200">
+          <div class="flex justify-between items-center">
+            <h2 id="modal-title" class="text-2xl font-bold text-gray-800">Add New Tour</h2>
+            <button onclick="closeModal()" class="text-gray-500 hover:text-gray-700">
+              <i class="fas fa-times text-xl"></i>
+            </button>
+          </div>
+        </div>
+        <form id="tour-form" class="p-6 space-y-6">
+          <input type="hidden" id="tour-id" />
+          
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-2">Tour Name *</label>
+            <input
+              type="text"
+              id="tour-name"
+              class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+              required
+            />
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-2">Location *</label>
+            <input
+              type="text"
+              id="tour-location"
+              class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+              required
+            />
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-2">Category *</label>
+            <select
+              id="tour-category"
+              class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+              required
+            >
+              <option value="">Select a category</option>
+              <option value="Luxury">Luxury</option>
+              <option value="Comfort">Comfort</option>
+              <option value="Budget Friendly">Budget Friendly</option>
+              <option value="Ultra Luxury / VIP">Ultra Luxury / VIP</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-2">Main Image *</label>
+            <input
+              type="file"
+              id="tour-image-file"
+              accept="image/jpeg,image/jpg,image/png,image/webp,image/gif"
+              class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+            />
+            <input type="hidden" id="tour-image" />
+            <div id="main-image-preview" class="mt-2 hidden">
+              <img id="main-preview-img" class="w-full h-48 object-cover rounded-lg" />
+            </div>
+            <p class="text-xs text-gray-500 mt-1">Accepted formats: JPEG, PNG, WebP, GIF (max 5MB)</p>
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-2">Additional Images</label>
+            <input
+              type="file"
+              id="tour-images-files"
+              accept="image/jpeg,image/jpg,image/png,image/webp,image/gif"
+              multiple
+              class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+            />
+            <textarea id="tour-images" class="hidden"></textarea>
+            <div id="additional-images-preview" class="mt-2 grid grid-cols-3 gap-2 hidden"></div>
+            <p class="text-xs text-gray-500 mt-1">Accepted formats: JPEG, PNG, WebP, GIF (max 5MB each)</p>
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-2">Description *</label>
+            <textarea
+              id="tour-description"
+              rows="4"
+              class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+              required
+            ></textarea>
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-2">Amenities (comma-separated)</label>
+            <input
+              type="text"
+              id="tour-amenities"
+              class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+              placeholder="Private Beach, Spa, Fine Dining, Water Sports"
+            />
+          </div>
+
+          <div class="flex gap-4 pt-4">
+            <button
+              type="button"
+              onclick="closeModal()"
+              class="flex-1 px-4 py-3 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors font-medium"
+            >
+              Cancel
+            </button>
+            <button
+              type="submit"
+              class="flex-1 bg-blue-600 hover:bg-blue-700 text-white px-4 py-3 rounded-lg transition-colors font-medium"
+            >
+              <i class="fas fa-save mr-2"></i>Save Tour
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script>
+      const ADMIN_CREDENTIALS = {
+        username: 'holiland',
+        password: 'holi21day21@'
+      };
+
+      let currentEditId = null;
+
+      // Check if already logged in
+      if (sessionStorage.getItem('adminLoggedIn') === 'true') {
+        showDashboard();
+      }
+
+      // Login form handler
+      document.getElementById('login-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const username = document.getElementById('username').value;
+        const password = document.getElementById('password').value;
+        const errorDiv = document.getElementById('login-error');
+
+        if (username === ADMIN_CREDENTIALS.username && password === ADMIN_CREDENTIALS.password) {
+          sessionStorage.setItem('adminLoggedIn', 'true');
+          showDashboard();
+        } else {
+          errorDiv.textContent = 'Invalid username or password';
+          errorDiv.classList.remove('hidden');
+        }
+      });
+
+      function showDashboard() {
+        document.getElementById('login-screen').classList.add('hidden');
+        document.getElementById('admin-dashboard').classList.remove('hidden');
+        loadTours();
+      }
+
+      function logout() {
+        sessionStorage.removeItem('adminLoggedIn');
+        location.reload();
+      }
+
+      async function loadTours() {
+        try {
+          console.log('Loading tours from API...');
+          document.getElementById('loading').classList.remove('hidden');
+          document.getElementById('tours-grid').classList.add('hidden');
+          document.getElementById('empty-state').classList.add('hidden');
+
+          const response = await fetch('/api/tours');
+          const tours = await response.json();
+          console.log(`Loaded ${tours.length} tours:`, tours);
+
+          document.getElementById('loading').classList.add('hidden');
+          document.getElementById('tour-count').textContent = tours.length;
+
+          if (tours.length === 0) {
+            console.log('No tours found, showing empty state');
+            document.getElementById('empty-state').classList.remove('hidden');
+          } else {
+            console.log('Rendering tours grid');
+            renderTours(tours);
+            document.getElementById('tours-grid').classList.remove('hidden');
+          }
+        } catch (error) {
+          console.error('Error loading tours:', error);
+          document.getElementById('loading').innerHTML = `
+            <i class="fas fa-exclamation-triangle text-4xl text-red-600"></i>
+            <p class="text-red-600 mt-4">Error loading tours. Please try again.</p>
+            <p class="text-sm text-gray-600 mt-2">${error.message}</p>
+          `;
+        }
+      }
+
+      function renderTours(tours) {
+        const grid = document.getElementById('tours-grid');
+        grid.innerHTML = tours.map(tour => `
+          <div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-xl transition-shadow">
+            <div class="aspect-video relative overflow-hidden">
+              <img
+                src="${tour.image}"
+                alt="${tour.name}"
+                class="w-full h-full object-cover"
+                onerror="this.src='https://via.placeholder.com/400x300?text=No+Image'"
+              />
+              <div class="absolute top-4 right-4">
+                <span class="bg-blue-600 text-white px-3 py-1 rounded-full text-sm">
+                  ${tour.category}
+                </span>
+              </div>
+            </div>
+            <div class="p-4">
+              <h3 class="text-xl font-bold text-gray-800 mb-2">${tour.name}</h3>
+              <p class="text-orange-600 mb-2">
+                <i class="fas fa-map-marker-alt mr-1"></i>${tour.location}
+              </p>
+              <p class="text-gray-600 text-sm mb-4 line-clamp-2">${tour.description}</p>
+              <div class="flex gap-2">
+                <button
+                  onclick="editTour('${tour.id}')"
+                  class="flex-1 bg-blue-600 hover:bg-blue-700 text-white py-2 rounded-lg transition-colors text-sm"
+                >
+                  <i class="fas fa-edit mr-1"></i>Edit
+                </button>
+                <button
+                  onclick="deleteTour('${tour.id}', '${tour.name.replace(/'/g, "\\'")}')"
+                  class="flex-1 bg-red-600 hover:bg-red-700 text-white py-2 rounded-lg transition-colors text-sm"
+                >
+                  <i class="fas fa-trash mr-1"></i>Delete
+                </button>
+              </div>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      function openAddTourModal() {
+        currentEditId = null;
+        document.getElementById('modal-title').textContent = 'Add New Tour';
+        document.getElementById('tour-form').reset();
+        document.getElementById('tour-id').value = '';
+        document.getElementById('tour-image').value = '';
+        document.getElementById('main-image-preview').classList.add('hidden');
+        document.getElementById('additional-images-preview').classList.add('hidden');
+        document.getElementById('tour-modal').classList.add('active');
+      }
+
+      async function editTour(id) {
+        try {
+          const response = await fetch(`/api/tours?id=${id}`);
+          const tour = await response.json();
+          
+          currentEditId = id;
+          document.getElementById('modal-title').textContent = 'Edit Tour';
+          document.getElementById('tour-id').value = id;
+          document.getElementById('tour-name').value = tour.name;
+          document.getElementById('tour-location').value = tour.location;
+          document.getElementById('tour-category').value = tour.category;
+          document.getElementById('tour-image').value = tour.image;
+          
+          if (tour.image) {
+            document.getElementById('main-preview-img').src = tour.image;
+            document.getElementById('main-image-preview').classList.remove('hidden');
+          }
+          
+          const additionalImages = tour.images ? tour.images.filter(img => img !== tour.image) : [];
+          document.getElementById('tour-images').value = additionalImages.join(', ');
+          
+          if (additionalImages.length > 0) {
+            const previewContainer = document.getElementById('additional-images-preview');
+            previewContainer.innerHTML = '';
+            previewContainer.classList.remove('hidden');
+            additionalImages.forEach(imgUrl => {
+              const img = document.createElement('img');
+              img.src = imgUrl;
+              img.className = 'w-full h-24 object-cover rounded-lg';
+              previewContainer.appendChild(img);
+            });
+          }
+          
+          document.getElementById('tour-description').value = tour.description;
+          document.getElementById('tour-amenities').value = tour.amenities ? tour.amenities.join(', ') : '';
+          document.getElementById('tour-modal').classList.add('active');
+        } catch (error) {
+          alert('Error loading tour details');
+        }
+      }
+
+      async function deleteTour(id, name) {
+        if (!confirm(`Are you sure you want to delete "${name}"?`)) {
+          return;
+        }
+
+        try {
+          const response = await fetch(`/api/tours?id=${id}`, {
+            method: 'DELETE'
+          });
+
+          if (response.ok) {
+            loadTours();
+          } else {
+            alert('Error deleting tour');
+          }
+        } catch (error) {
+          alert('Error deleting tour');
+        }
+      }
+
+      function closeModal() {
+        document.getElementById('tour-modal').classList.remove('active');
+      }
+
+      async function uploadImage(file) {
+        const formData = new FormData();
+        formData.append('image', file);
+        
+        const response = await fetch('/api/upload-image', {
+          method: 'POST',
+          body: formData
+        });
+        
+        if (!response.ok) {
+          const error = await response.json();
+          throw new Error(error.error || 'Failed to upload image');
+        }
+        
+        const result = await response.json();
+        return result.url;
+      }
+
+      document.getElementById('tour-image-file').addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (file) {
+          const reader = new FileReader();
+          reader.onload = (e) => {
+            document.getElementById('main-preview-img').src = e.target.result;
+            document.getElementById('main-image-preview').classList.remove('hidden');
+          };
+          reader.readAsDataURL(file);
+        }
+      });
+
+      document.getElementById('tour-images-files').addEventListener('change', (e) => {
+        const files = Array.from(e.target.files);
+        const previewContainer = document.getElementById('additional-images-preview');
+        previewContainer.innerHTML = '';
+        
+        if (files.length > 0) {
+          previewContainer.classList.remove('hidden');
+          files.forEach(file => {
+            const reader = new FileReader();
+            reader.onload = (e) => {
+              const img = document.createElement('img');
+              img.src = e.target.result;
+              img.className = 'w-full h-24 object-cover rounded-lg';
+              previewContainer.appendChild(img);
+            };
+            reader.readAsDataURL(file);
+          });
+        }
+      });
+
+      document.getElementById('tour-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        console.log('Form submitted');
+
+        try {
+          const submitButton = e.target.querySelector('button[type="submit"]');
+          submitButton.disabled = true;
+          submitButton.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Uploading...';
+
+          let mainImageUrl = document.getElementById('tour-image').value;
+          const mainImageFile = document.getElementById('tour-image-file').files[0];
+          
+          console.log('Main image file:', mainImageFile);
+          console.log('Existing main image URL:', mainImageUrl);
+          
+          if (mainImageFile) {
+            console.log('Uploading main image...');
+            mainImageUrl = await uploadImage(mainImageFile);
+            console.log('Main image uploaded:', mainImageUrl);
+          }
+
+          if (!mainImageUrl) {
+            console.error('No main image URL available');
+            alert('Please select a main image');
+            submitButton.disabled = false;
+            submitButton.innerHTML = '<i class="fas fa-save mr-2"></i>Save Tour';
+            return;
+          }
+
+          const additionalImageFiles = Array.from(document.getElementById('tour-images-files').files);
+          const additionalImageUrls = [];
+          
+          console.log('Additional image files:', additionalImageFiles.length);
+          
+          for (const file of additionalImageFiles) {
+            console.log('Uploading additional image:', file.name);
+            const url = await uploadImage(file);
+            console.log('Additional image uploaded:', url);
+            additionalImageUrls.push(url);
+          }
+
+          const existingImages = document.getElementById('tour-images').value
+            .split(',')
+            .map(url => url.trim())
+            .filter(url => url);
+          
+          const allAdditionalImages = [...existingImages, ...additionalImageUrls];
+
+          const formData = {
+            name: document.getElementById('tour-name').value,
+            location: document.getElementById('tour-location').value,
+            category: document.getElementById('tour-category').value,
+            image: mainImageUrl,
+            images: allAdditionalImages.length > 0 ? allAdditionalImages : [mainImageUrl],
+            description: document.getElementById('tour-description').value,
+            amenities: document.getElementById('tour-amenities').value
+              .split(',')
+              .map(amenity => amenity.trim())
+              .filter(amenity => amenity)
+          };
+
+          const id = document.getElementById('tour-id').value;
+          if (id) {
+            formData.id = id;
+          }
+
+          console.log('Submitting tour data:', formData);
+          console.log('Method:', id ? 'PUT' : 'POST');
+
+          const response = await fetch('/api/tours', {
+            method: id ? 'PUT' : 'POST',
+            headers: {
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(formData)
+          });
+
+          if (response.ok) {
+            const savedTour = await response.json();
+            console.log('Tour saved successfully:', savedTour);
+            alert('Tour saved successfully!');
+            closeModal();
+            loadTours();
+          } else {
+            const errorData = await response.json().catch(() => ({ error: 'Unknown error' }));
+            console.error('Error response:', errorData);
+            alert(`Error saving tour: ${errorData.error || response.statusText}`);
+          }
+          
+          submitButton.disabled = false;
+          submitButton.innerHTML = '<i class="fas fa-save mr-2"></i>Save Tour';
+        } catch (error) {
+          console.error('Error:', error);
+          alert(error.message || 'Error saving tour');
+          const submitButton = e.target.querySelector('button[type="submit"]');
+          submitButton.disabled = false;
+          submitButton.innerHTML = '<i class="fas fa-save mr-2"></i>Save Tour';
+        }
+      });
+    </script>
+  </body>
+</html>

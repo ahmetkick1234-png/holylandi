@@ -1,0 +1,22 @@
+[build]
+  publish = "tailwind-html-demo/src"
+
+[[redirects]]
+  from = "/api/migrate"
+  to = "/.netlify/functions/migrate"
+  status = 200
+
+[[redirects]]
+  from = "/api/tours"
+  to = "/.netlify/functions/tours"
+  status = 200
+
+[[redirects]]
+  from = "/api/upload-image"
+  to = "/.netlify/functions/upload-image"
+  status = 200
+
+[[redirects]]
+  from = "/api/images/*"
+  to = "/.netlify/functions/images/:splat"
+  status = 200
